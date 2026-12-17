@@ -1,0 +1,129 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BiText from '../components/BiText.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import MosaicTile from '../components/MosaicTile.astro';
+import { mosaicItems } from '../data/mosaic';
+
+const categories = [
+  { key: 'all', en: 'ALL', pt: 'TUDO' },
+  { key: 'experiments', en: 'EXPERIMENTS', pt: 'EXPERIMENTOS' },
+  { key: 'visual-data', en: 'VISUAL / DATA', pt: 'VISUAL / DADOS' },
+  { key: 'references', en: 'PERSONAL', pt: 'PESSOAL' },
+  { key: 'field-notes', en: 'FIELD NOTES', pt: 'NOTAS DE CAMPO' },
+];
+---
+
+<BaseLayout
+  titleEn="Mosaic — João Pedro Araújo Bonfim"
+  titlePt="Mosaico — João Pedro Araújo Bonfim"
+  descriptionEn="Visual mosaic of experiments, architecture blueprints, OCR & eval artifacts, and personal engineering references."
+  descriptionPt="Galeria em mosaico com experimentos, diagramas de arquitetura, artefatos visuais e referências pessoais de engenharia."
+  activeSection="mosaico"
+>
+  <nav class="subpage-rail" aria-label="Breadcrumb">
+    <div>
+      <a href="/">HOME</a>
+      <span> / </span>
+      <span><BiText en="MOSAIC" pt="MOSAICO" /></span>
+    </div>
+    <a href="/#mosaico">[← <BiText en="BACK TO HOME" pt="VOLTAR À HOME" />]</a>
+  </nav>
+
+  <section class="editorial-container">
+    <SectionHeader
+      index="04"
+      eyebrowEn="TECHNICAL ARTIFACTS & PERSONAL SIGNAL"
+      eyebrowPt="ARTEFATOS TÉCNICOS & REFERÊNCIAS PESSOAIS"
+      titleEn="Mosaic"
+      titlePt="Mosaico"
+      headingLevel="h1"
+    />
+
+    <div class="filter-row">
+      <div class="filter-bar" role="group" aria-label="Filter mosaic by category">
+        {categories.map((cat, idx) => (
+          <button
+            type="button"
+            class={`filter-btn ${idx === 0 ? 'is-active' : ''}`}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+            data-mosaic-filter={cat.key}
+          >
+            <BiText en={cat.en} pt={cat.pt} />
+          </button>
+        ))}
+      </div>
+      <span class="mosaic-count font-mono" data-mosaic-count>
+        {mosaicItems.length} / {mosaicItems.length}
+      </span>
+    </div>
+
+    <div class="bento-full-grid" data-mosaic-grid>
+      {mosaicItems.map((item) => (
+        <MosaicTile item={item} headingLevel="h2" />
+      ))}
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      const buttons = document.querySelectorAll('[data-mosaic-filter]');
+      const tiles = document.querySelectorAll('[data-mosaic-grid] [data-category]');
+      const counter = document.querySelector('[data-mosaic-count]');
+      const total = tiles.length;
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const selected = btn.getAttribute('data-mosaic-filter');
+          buttons.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+          let visible = 0;
+          tiles.forEach((tile) => {
+            const match = selected === 'all' || tile.getAttribute('data-category') === selected;
+            tile.style.display = match ? '' : 'none';
+            if (match) visible += 1;
+          });
+          if (counter) counter.textContent = `${visible} / ${total}`;
+        });
+      });
+    })();
+  </script>
+</BaseLayout>
+
+<style>
+  .filter-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+
+  .mosaic-count {
+    font-size: 0.74rem;
+    color: var(--ink-secondary);
+  }
+
+  .bento-full-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-flow: dense;
+    gap: 14px;
+  }
+
+  @media (max-width: 920px) {
+    .bento-full-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .bento-full-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,553 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BiText from '../components/BiText.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import { profile } from '../data/profile';
+---
+
+<BaseLayout
+  titleEn="About & Fieldwork — João Pedro Araújo Bonfim"
+  titlePt="Sobre & Em Campo — João Pedro Araújo Bonfim"
+  descriptionEn="Full field track record across AB InBev (BEES), Enel, and Sirtec, FDE capability playbook, FAQ, and CV downloads."
+  descriptionPt="Trajetória completa em AB InBev (BEES), Enel e Sirtec, playbook FDE, FAQ e download de currículos."
+  activeSection="sobre"
+>
+  <nav class="subpage-rail" aria-label="Breadcrumb">
+    <div>
+      <a href="/">HOME</a>
+      <span> / </span>
+      <span><BiText en="ABOUT" pt="SOBRE" /></span>
+    </div>
+    <a href="/#sobre">[← <BiText en="BACK TO HOME" pt="VOLTAR À HOME" />]</a>
+  </nav>
+
+  <!-- Bio, Editorial Portrait & Direct CV -->
+  <section class="editorial-container">
+    <SectionHeader
+      index="03"
+      eyebrowEn="EMBEDDED TRACK RECORD & PERSONAL ARC"
+      eyebrowPt="HISTÓRICO EM CAMPO & TRAJETÓRIA"
+      titleEn="Field Experience & Profile"
+      titlePt="Experiência em Campo & Perfil"
+      headingLevel="h1"
+    />
+
+    <div class="bio-layout">
+      <div class="editorial-spine">
+        {profile.about.fullBio.map((p) => (
+          <p class="bio-p">
+            <BiText en={p.en} pt={p.pt} />
+          </p>
+        ))}
+
+        <div class="cv-row">
+          <a href={profile.contacts.cvEn} class="btn btn-primary" download>
+            CV — English (PDF) ↓
+          </a>
+          <a href={profile.contacts.cvPt} class="btn btn-outline" download>
+            CV — Português BR (PDF) ↓
+          </a>
+          <button
+            type="button"
+            class="btn btn-outline copy-btn"
+            data-copy-email={profile.contacts.email}
+          >
+            <span class="copy-idle">
+              <BiText en="Copy Email" pt="Copiar E-mail" />
+            </span>
+            <span class="copy-done">
+              <BiText en="Email Copied ✓" pt="E-mail Copiado ✓" />
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <aside class="portrait-col">
+        {profile.portrait.disponivel ? (
+          <figure class="portrait-card">
+            <img
+              src={profile.portrait.src}
+              alt={profile.portrait.alt.en}
+              class="portrait-img"
+              loading="eager"
+              decoding="async"
+            />
+            <figcaption class="portrait-cap font-mono">
+              <strong>{profile.shortName}</strong>
+              <span><BiText en={profile.location.en} pt={profile.location.pt} /></span>
+            </figcaption>
+          </figure>
+        ) : (
+          <div class="portrait-placeholder">
+            <span class="placeholder-tag">
+              <BiText en="PORTRAIT SLOT" pt="SLOT DE FOTO" />
+            </span>
+            <div class="portrait-monogram font-display">JP</div>
+            <p class="portrait-hint font-mono">
+              <BiText en={profile.portrait.placeholderHint.en} pt={profile.portrait.placeholderHint.pt} />
+            </p>
+            <span class="portrait-meta font-mono">
+              <BiText en={profile.location.en} pt={profile.location.pt} />
+            </span>
+          </div>
+        )}
+      </aside>
+    </div>
+  </section>
+
+  <!-- Experience Spine -->
+  <section class="editorial-container sub-section">
+    <h2 class="sub-heading font-display">
+      <BiText en="Client Fieldwork & Education" pt="Atuação em Clientes & Formação" />
+    </h2>
+
+    <div class="exp-stack">
+      {profile.timeline.map((entry) => (
+        <article class={`exp-item ${entry.atual ? 'is-current' : ''}`}>
+          <div class="exp-header">
+            <h3 class="exp-role font-display">
+              <BiText en={entry.cargo.en} pt={entry.cargo.pt} />
+            </h3>
+            <span class="date-stamp">
+              <BiText en={entry.periodo.en} pt={entry.periodo.pt} />
+            </span>
+          </div>
+          <div class="exp-org font-mono">
+            {entry.organizacao} · <BiText en={entry.local.en} pt={entry.local.pt} />
+            {entry.escopo && (
+              <>
+                {' · '}
+                <BiText en={entry.escopo.en} pt={entry.escopo.pt} />
+              </>
+            )}
+          </div>
+          <ul class="exp-bullets">
+            {entry.destaques.map((d) => (
+              <li><BiText en={d.en} pt={d.pt} /></li>
+            ))}
+          </ul>
+        </article>
+      ))}
+
+      {profile.education.map((edu) => (
+        <article class="exp-item">
+          <div class="exp-header">
+            <h3 class="exp-role font-display">
+              <BiText en={edu.titulo.en} pt={edu.titulo.pt} />
+            </h3>
+            <span class="date-stamp">
+              <BiText en={edu.periodo.en} pt={edu.periodo.pt} />
+            </span>
+          </div>
+          <div class="exp-org font-mono">
+            <BiText en={edu.instituicao.en} pt={edu.instituicao.pt} />
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Social Proof / Recommendations -->
+  <section class="editorial-container sub-section">
+    <h2 class="sub-heading font-display">
+      <BiText en="Field Recommendations" pt="Recomendações de Campo" />
+    </h2>
+
+    <div class="rec-grid">
+      {profile.testimonials.map((rec) => (
+        <blockquote class={`rec-card ${rec.isPlaceholder ? 'is-placeholder' : ''}`}>
+          {rec.isPlaceholder && (
+            <span class="placeholder-tag">
+              <BiText en="PLACEHOLDER · LINKEDIN QUOTE" pt="PLACEHOLDER · RECOMENDAÇÃO REAL" />
+            </span>
+          )}
+          <p class="rec-quote">
+            “<BiText en={rec.quote.en} pt={rec.quote.pt} />”
+          </p>
+          <footer class="rec-author font-mono">
+            <strong>{rec.autor}</strong>
+            <span>
+              <BiText en={rec.cargo.en} pt={rec.cargo.pt} /> · {rec.empresa}
+            </span>
+          </footer>
+        </blockquote>
+      ))}
+    </div>
+  </section>
+
+  <!-- Typed Playbook Schema Grid -->
+  <section class="editorial-container sub-section">
+    <h2 class="sub-heading font-display">
+      <BiText en="Field Playbook & Capabilities" pt="Playbook de Campo & Competências" />
+    </h2>
+
+    <div class="schema-grid">
+      {profile.stack.map((group) => (
+        <div class="schema-cell">
+          <div class="schema-title font-mono">
+            <span><BiText en={group.titulo.en} pt={group.titulo.pt} /></span>
+            <span class="schema-num">{group.codigo}</span>
+          </div>
+          <div class="schema-items">{group.itens.join(' · ')}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- FAQ Accordion -->
+  <section class="editorial-container sub-section">
+    <h2 class="sub-heading font-display">
+      <BiText en="Common Questions (FAQ)" pt="Perguntas Frequentes (FAQ)" />
+    </h2>
+
+    <div class="faq-list">
+      {profile.faq.map((item, idx) => (
+        <details class="faq-item" open={idx === 0}>
+          <summary class="faq-trigger">
+            <span><BiText en={item.pergunta.en} pt={item.pergunta.pt} /></span>
+            <span class="faq-icon font-mono" aria-hidden="true">+</span>
+          </summary>
+          <div class="faq-answer">
+            <BiText en={item.resposta.en} pt={item.resposta.pt} />
+          </div>
+        </details>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .bio-layout {
+    display: grid;
+    grid-template-columns: 1.55fr 0.78fr;
+    gap: 2.25rem;
+    align-items: start;
+  }
+
+  .bio-p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.68;
+    color: var(--ink-body);
+  }
+
+  .cv-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    padding-top: 0.4rem;
+  }
+
+  .copy-btn .copy-done {
+    display: none;
+  }
+
+  .copy-btn.is-copied .copy-idle {
+    display: none;
+  }
+
+  .copy-btn.is-copied .copy-done {
+    display: inline;
+  }
+
+  .copy-btn.is-copied {
+    border-color: var(--status);
+    color: var(--status);
+  }
+
+  /* Portrait Card & Placeholder */
+  .portrait-card {
+    margin: 0;
+    border: 1px solid var(--ink);
+    background: var(--bg-panel);
+    overflow: hidden;
+  }
+
+  .portrait-img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    filter: grayscale(100%) contrast(1.06);
+  }
+
+  .portrait-cap {
+    padding: 0.8rem 0.95rem;
+    border-top: 1px solid var(--ink);
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    font-size: 0.7rem;
+    color: var(--ink-muted);
+  }
+
+  .portrait-cap strong {
+    color: var(--ink);
+  }
+
+  .portrait-placeholder {
+    border: 1px dashed var(--line-strong);
+    background: var(--bg-panel);
+    padding: 1.25rem;
+    aspect-ratio: 4 / 5;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .portrait-monogram {
+    font-size: 4.5rem;
+    font-weight: 900;
+    color: var(--ink);
+    opacity: 0.2;
+    text-align: center;
+    line-height: 1;
+  }
+
+  .portrait-hint {
+    margin: 0;
+    font-size: 0.71rem;
+    line-height: 1.5;
+    color: var(--ink-secondary);
+  }
+
+  .portrait-meta {
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--line-soft);
+    font-size: 0.68rem;
+    color: var(--ink-muted);
+  }
+
+  .sub-heading {
+    margin: 0 0 1.5rem;
+    font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .exp-stack {
+    border-left: 1px solid var(--line-strong);
+    padding-left: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .exp-item {
+    position: relative;
+  }
+
+  .exp-item::before {
+    content: '';
+    position: absolute;
+    left: -31px;
+    top: 7px;
+    width: 9px;
+    height: 9px;
+    background: var(--ink);
+  }
+
+  .exp-item.is-current::before {
+    background: var(--status-bright);
+    box-shadow: 0 0 0 3px var(--status-soft);
+  }
+
+  .exp-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .exp-role {
+    margin: 0;
+    font-weight: 800;
+    font-size: 1.65rem;
+    color: var(--ink);
+  }
+
+  .exp-org {
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+
+  .exp-bullets {
+    margin: 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.96rem;
+    line-height: 1.62;
+  }
+
+  .exp-bullets li::marker {
+    color: var(--ink);
+  }
+
+  /* Recommendations */
+  .rec-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+
+  .rec-card {
+    margin: 0;
+    padding: 1.35rem 1.4rem;
+    border: 1px solid var(--ink);
+    background: var(--bg-elevated);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .rec-card.is-placeholder {
+    border-style: dashed;
+    background: var(--bg-panel);
+  }
+
+  .rec-quote {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.62;
+    color: var(--ink-body);
+    font-style: italic;
+  }
+
+  .rec-author {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--line-soft);
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+  }
+
+  .rec-author strong {
+    color: var(--ink);
+  }
+
+  .schema-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border: 1px solid var(--ink);
+  }
+
+  .schema-cell {
+    padding: 18px 20px;
+    background: var(--bg-panel);
+  }
+
+  .schema-cell:nth-child(2n) {
+    border-left: 1px solid var(--ink);
+  }
+
+  .schema-cell:nth-child(n + 3) {
+    border-top: 1px solid var(--ink);
+  }
+
+  .schema-title {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .schema-num {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .schema-items {
+    font-family: var(--font-code);
+    font-size: 0.8rem;
+    line-height: 1.72;
+    color: var(--ink-body);
+  }
+
+  .faq-list {
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  .faq-trigger {
+    list-style: none;
+    cursor: pointer;
+    padding: 17px 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  .faq-trigger::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-icon {
+    font-size: 18px;
+    line-height: 1;
+    transition: transform 0.2s ease, color 0.15s ease;
+    flex-shrink: 0;
+  }
+
+  .faq-item[open] .faq-icon {
+    transform: rotate(45deg);
+    color: var(--accent);
+  }
+
+  .faq-answer {
+    padding: 0 4px 18px;
+    font-size: 0.96rem;
+    line-height: 1.66;
+    color: var(--ink-body);
+  }
+
+  @media (max-width: 820px) {
+    .bio-layout,
+    .rec-grid,
+    .schema-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .portrait-placeholder {
+      aspect-ratio: auto;
+      min-height: 220px;
+    }
+
+    .schema-cell:nth-child(2n) {
+      border-left: 0;
+    }
+
+    .schema-cell + .schema-cell {
+      border-top: 1px solid var(--ink);
+    }
+
+    .exp-stack {
+      padding-left: 18px;
+    }
+
+    .exp-item::before {
+      left: -23px;
+    }
+  }
+</style>

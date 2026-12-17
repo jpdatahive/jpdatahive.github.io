@@ -1,0 +1,392 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BiText from '../components/BiText.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import ThesisVisual from '../components/ThesisVisual.astro';
+import { thesis } from '../data/thesis';
+import { projects } from '../data/projects';
+---
+
+<BaseLayout
+  titleEn="Thesis — João Pedro Araújo Bonfim"
+  titlePt="Tese — João Pedro Araújo Bonfim"
+  descriptionEn="Forward Deployed Engineering thesis, principles, deterministic-vs-AI matrix, and field notes."
+  descriptionPt="Tese de Forward Deployed Engineering, princípios, matriz determinístico vs. IA e notas de campo."
+  activeSection="tese"
+>
+  <nav class="subpage-rail" aria-label="Breadcrumb">
+    <div>
+      <a href="/">HOME</a>
+      <span> / </span>
+      <span><BiText en="THESIS" pt="TESE" /></span>
+    </div>
+    <a href="/#tese">[← <BiText en="BACK TO HOME" pt="VOLTAR À HOME" />]</a>
+  </nav>
+
+  <section class="editorial-container">
+    <SectionHeader
+      index="01"
+      eyebrowEn="ENGINEERING MANIFESTO"
+      eyebrowPt="MANIFESTO DE ENGENHARIA"
+      titleEn="Engineering Thesis"
+      titlePt="Tese de Engenharia"
+      headingLevel="h1"
+    />
+
+    <div class="editorial-spine">
+      <p class="byline">
+        <BiText en={thesis.byline.en} pt={thesis.byline.pt} />
+      </p>
+      <p class="lead-p">
+        <BiText en={thesis.positioning.en} pt={thesis.positioning.pt} />
+      </p>
+      {thesis.manifestoParagraphs.map((para) => (
+        <p class="body-p">
+          <BiText en={para.en} pt={para.pt} />
+        </p>
+      ))}
+    </div>
+
+    <ThesisVisual />
+  </section>
+
+  <section class="editorial-container sub-section">
+    <h2 class="sub-heading font-display">
+      <BiText en="Operating Principles" pt="Princípios de Operação" />
+    </h2>
+
+    <div class="principles-grid">
+      {thesis.principles.map((p) => (
+        <article class="principle-card">
+          <span class="p-num font-mono">{p.codigo}</span>
+          <h3 class="font-display">
+            <BiText en={p.titulo.en} pt={p.titulo.pt} />
+          </h3>
+          <p class="p-lead">
+            <BiText en={p.resumo.en} pt={p.resumo.pt} />
+          </p>
+          <p class="p-detail">
+            <BiText en={p.detalhe.en} pt={p.detalhe.pt} />
+          </p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="editorial-container sub-section">
+    <h2 class="sub-heading font-display">
+      <BiText en="Boundary Matrix: Deterministic vs. Applied AI" pt="Matriz de Fronteira: Determinístico vs. IA Aplicada" />
+    </h2>
+    <div class="table-wrap">
+      <table class="ts-table">
+        <thead>
+          <tr>
+            <th><BiText en="Dimension" pt="Dimensão" /></th>
+            <th><BiText en="Deterministic Software" pt="Software Determinístico" /></th>
+            <th><BiText en="Applied AI" pt="IA Aplicada" /></th>
+          </tr>
+        </thead>
+        <tbody>
+          {thesis.decisionMatrix.map((row) => (
+            <tr>
+              <td class="col-dim font-mono"><BiText en={row.dimensao.en} pt={row.dimensao.pt} /></td>
+              <td><BiText en={row.deterministico.en} pt={row.deterministico.pt} /></td>
+              <td class="col-muted"><BiText en={row.ia_aplicada.en} pt={row.ia_aplicada.pt} /></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Published Field Notes (Real Engineering Essays) -->
+  <section id="notes" class="editorial-container sub-section">
+    <div class="notes-head">
+      <h2 class="sub-heading font-display" style="margin:0;">
+        <BiText en="Field Notes & Technical Essays" pt="Notas de Campo & Ensaios Técnicos" />
+      </h2>
+      <span class="date-stamp">
+        <BiText en={`${thesis.fieldNotes.length} PUBLISHED`} pt={`${thesis.fieldNotes.length} PUBLICADO`} />
+      </span>
+    </div>
+
+    <div class="notes-stack">
+      {thesis.fieldNotes.map((note, idx) => (
+        <details class="note-essay" open={idx === 0}>
+          <summary class="note-summary">
+            <div class="note-meta-top font-mono">
+              <span class="note-code">{note.codigo}</span>
+              <span><BiText en={note.data.en} pt={note.data.pt} /></span>
+              <span>·</span>
+              <span><BiText en={note.tempoLeitura.en} pt={note.tempoLeitura.pt} /></span>
+            </div>
+            <h3 class="note-title font-display">
+              <BiText en={note.titulo.en} pt={note.titulo.pt} />
+            </h3>
+            <p class="note-resumo">
+              <BiText en={note.resumo.en} pt={note.resumo.pt} />
+            </p>
+            <div class="note-tags font-mono">{note.tags.join(' · ')}</div>
+          </summary>
+
+          <div class="note-body">
+            {note.corpo.map((p) => (
+              <p class="body-p">
+                <BiText en={p.en} pt={p.pt} />
+              </p>
+            ))}
+
+            {note.snippet && (
+              <div class="snippet-box">
+                <pre class="snippet-code"><code>{note.snippet}</code></pre>
+              </div>
+            )}
+          </div>
+        </details>
+      ))}
+    </div>
+
+    <div class="next-cta">
+      <a href="/fieldwork" class="btn btn-primary">
+        <BiText en={`Explore Fieldwork (${projects.length} Cases) →`} pt={`Ver Projetos em Campo (${projects.length}) →`} />
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .byline {
+    margin: 0;
+    font-size: 0.94rem;
+    font-style: italic;
+    color: var(--ink-secondary);
+  }
+
+  .lead-p {
+    margin: 0;
+    font-size: 1.08rem;
+    font-weight: 500;
+    line-height: 1.66;
+    color: var(--ink);
+  }
+
+  .body-p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.68;
+    color: var(--ink-body);
+  }
+
+  .sub-heading {
+    margin: 0 0 1.35rem;
+    font-size: clamp(1.8rem, 3.2vw, 2.45rem);
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .principles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border: 1px solid var(--ink);
+    background: var(--bg-panel);
+  }
+
+  .principle-card {
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .principle-card + .principle-card {
+    border-left: 1px solid var(--ink);
+  }
+
+  .p-num {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .principle-card h3 {
+    margin: 0;
+    font-size: 1.48rem;
+    font-weight: 800;
+    line-height: 0.98;
+    color: var(--ink);
+  }
+
+  .p-lead {
+    margin: 0;
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.54;
+  }
+
+  .p-detail {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--ink-secondary);
+    line-height: 1.58;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+  }
+
+  .ts-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--ink);
+    background: var(--bg-panel);
+    font-size: 0.92rem;
+  }
+
+  .ts-table th,
+  .ts-table td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .ts-table tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .ts-table th {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: var(--bg-bar);
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .col-dim {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .col-muted {
+    color: var(--ink-secondary);
+  }
+
+  .notes-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.25rem;
+  }
+
+  .notes-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .note-essay {
+    border: 1px solid var(--ink);
+    background: var(--bg-elevated);
+  }
+
+  .note-summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 1.35rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .note-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .note-meta-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.7rem;
+    color: var(--ink-muted);
+  }
+
+  .note-code {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .note-title {
+    margin: 0;
+    font-size: clamp(1.55rem, 2.8vw, 2.05rem);
+    font-weight: 800;
+    line-height: 0.98;
+    color: var(--ink);
+  }
+
+  .note-resumo {
+    margin: 0;
+    font-size: 0.96rem;
+    line-height: 1.58;
+    color: var(--ink-secondary);
+  }
+
+  .note-tags {
+    font-size: 0.68rem;
+    color: var(--ink-muted);
+    padding-top: 0.25rem;
+  }
+
+  .note-body {
+    padding: 1.35rem 1.5rem 1.5rem;
+    border-top: 1px solid var(--line-soft);
+    background: var(--bg-panel);
+    display: flex;
+    flex-direction: column;
+    gap: 1.05rem;
+  }
+
+  .snippet-box {
+    overflow-x: auto;
+    border: 1px solid var(--ink);
+    background: var(--bg-elevated);
+    padding: 1rem 1.15rem;
+  }
+
+  .snippet-code {
+    margin: 0;
+    font-family: var(--font-code);
+    font-size: 0.78rem;
+    line-height: 1.58;
+    color: var(--ink);
+  }
+
+  .snippet-code code {
+    background: transparent;
+    padding: 0;
+    font-size: inherit;
+    color: inherit;
+  }
+
+  .next-cta {
+    margin-top: 2rem;
+  }
+
+  @media (max-width: 820px) {
+    .principles-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .principle-card + .principle-card {
+      border-left: 0;
+      border-top: 1px solid var(--ink);
+    }
+  }
+</style>

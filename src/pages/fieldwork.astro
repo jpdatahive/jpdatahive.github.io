@@ -1,0 +1,243 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BiText from '../components/BiText.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { projects } from '../data/projects';
+
+const prodCount = projects.filter((p) => p.trilha === 'production').length;
+const aiCount = projects.filter((p) => p.trilha === 'applied-ai').length;
+const mlCount = projects.filter((p) => p.trilha === 'decision-ml').length;
+---
+
+<BaseLayout
+  titleEn="Fieldwork — João Pedro Araújo Bonfim"
+  titlePt="Em Campo — João Pedro Araújo Bonfim"
+  descriptionEn="Production client case studies (AB InBev/BEES, Sirtec, Enel) and open-source AI & Decision ML benchmark systems."
+  descriptionPt="Estudos de caso reais em produção (AB InBev/BEES, Sirtec, Enel) e sistemas open-source de IA Aplicada e ML de Decisão."
+  activeSection="fieldwork"
+>
+  <nav class="subpage-rail" aria-label="Breadcrumb">
+    <div>
+      <a href="/">HOME</a>
+      <span> / </span>
+      <span><BiText en="FIELDWORK" pt="EM CAMPO" /></span>
+    </div>
+    <a href="/#fieldwork">[← <BiText en="BACK TO HOME" pt="VOLTAR À HOME" />]</a>
+  </nav>
+
+  <section class="editorial-container">
+    <SectionHeader
+      index="02"
+      eyebrowEn="PRODUCTION DELIVERIES & OPEN-SOURCE SYSTEMS"
+      eyebrowPt="ENTREGAS EM PRODUÇÃO & SISTEMAS OPEN-SOURCE"
+      titleEn="Fieldwork"
+      titlePt="Em Campo"
+      headingLevel="h1"
+    />
+
+    <p class="fw-intro">
+      <BiText
+        en="Real enterprise engagements are labeled Production (NDA-safe architectures & verified operational metrics). Personal reference systems are labeled Open-Source Benchmark and include transparent evaluation scope, trade-offs, and limitations."
+        pt="Entregas corporativas reais são marcadas como Produção (arquiteturas sanitizadas sob NDA e métricas operacionais verificadas). Sistemas pessoais de referência são marcados como Open-Source Benchmark com metodologia de avaliação, trade-offs e limitações explícitas."
+      />
+    </p>
+
+    <div class="filter-row">
+      <div class="filter-bar" role="group" aria-label="Filter fieldwork by track">
+        <button class="filter-btn is-active" data-track-filter="all" aria-pressed="true" type="button">
+          <BiText en={`ALL [0${projects.length}]`} pt={`TODOS [0${projects.length}]`} />
+        </button>
+        <button class="filter-btn" data-track-filter="production" aria-pressed="false" type="button">
+          <BiText en={`PRODUCTION [0${prodCount}]`} pt={`PRODUÇÃO [0${prodCount}]`} />
+        </button>
+        <button class="filter-btn" data-track-filter="applied-ai" aria-pressed="false" type="button">
+          <BiText en={`APPLIED AI [0${aiCount}]`} pt={`IA APLICADA [0${aiCount}]`} />
+        </button>
+        <button class="filter-btn" data-track-filter="decision-ml" aria-pressed="false" type="button">
+          <BiText en={`DECISION ML [0${mlCount}]`} pt={`ML DE DECISÃO [0${mlCount}]`} />
+        </button>
+      </div>
+      <span class="catalog-count font-mono" data-systems-count>
+        {projects.length} / {projects.length}
+      </span>
+    </div>
+
+    <div class="systems-stack" data-systems-grid>
+      {projects.map((project) => (
+        <ProjectCard project={project} headingLevel="h2" />
+      ))}
+    </div>
+  </section>
+
+  <!-- Validation & Outcome Matrix -->
+  <section class="editorial-container sub-section">
+    <h2 class="matrix-heading font-display">
+      <BiText en="Production & Eval Validation Matrix" pt="Matriz de Produção & Validação (Evals)" />
+    </h2>
+
+    <div class="table-wrap">
+      <table class="ts-table">
+        <thead>
+          <tr>
+            <th><BiText en="Case Study" pt="Estudo de Caso" /></th>
+            <th><BiText en="Type" pt="Tipo" /></th>
+            <th><BiText en="Domain" pt="Domínio" /></th>
+            <th><BiText en="Primary Measured Outcome" pt="Resultado Principal" /></th>
+            <th><BiText en="Status" pt="Status" /></th>
+          </tr>
+        </thead>
+        <tbody>
+          {projects.map((p) => (
+            <tr>
+              <td><a href={`/projetos/${p.slug}`}><code>{p.slug}</code></a></td>
+              <td>
+                <span class={`origin-badge ${p.origem === 'production' ? 'origin-production' : 'origin-benchmark'}`}>
+                  {p.origem === 'production' ? (
+                    <BiText en="PROD" pt="PROD" />
+                  ) : (
+                    <BiText en="BENCH" pt="BENCH" />
+                  )}
+                </span>
+              </td>
+              <td><BiText en={p.domain.en} pt={p.domain.pt} /></td>
+              <td><BiText en={p.metrica_destaque.en} pt={p.metrica_destaque.pt} /></td>
+              <td>
+                <span class={p.origem === 'production' ? 'gate-pass' : 'gate-eval'}>
+                  ✓ <BiText en={p.status.en} pt={p.status.pt} />
+                </span>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      const buttons = document.querySelectorAll('[data-track-filter]');
+      const cards = document.querySelectorAll('[data-systems-grid] [data-track]');
+      const counter = document.querySelector('[data-systems-count]');
+      const total = cards.length;
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const selected = btn.getAttribute('data-track-filter');
+          buttons.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+          let visible = 0;
+          cards.forEach((card) => {
+            const match = selected === 'all' || card.getAttribute('data-track') === selected;
+            card.style.display = match ? '' : 'none';
+            if (match) visible += 1;
+          });
+          if (counter) counter.textContent = `${visible} / ${total}`;
+        });
+      });
+    })();
+  </script>
+</BaseLayout>
+
+<style>
+  .fw-intro {
+    margin: -0.5rem 0 1.65rem;
+    font-size: 0.96rem;
+    line-height: 1.64;
+    color: var(--ink-secondary);
+    max-width: 72ch;
+  }
+
+  .filter-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+
+  .catalog-count {
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+  }
+
+  .systems-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .matrix-heading {
+    margin: 0 0 1.15rem;
+    font-size: clamp(1.75rem, 3vw, 2.3rem);
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+  }
+
+  .ts-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--ink);
+    background: var(--bg-panel);
+    font-size: 0.85rem;
+  }
+
+  .ts-table th,
+  .ts-table td {
+    padding: 11px 13px;
+    text-align: left;
+    border-bottom: 1px solid var(--line-soft);
+    vertical-align: middle;
+  }
+
+  .ts-table tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .ts-table th {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: var(--bg-bar);
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .ts-table td a:hover code {
+    color: var(--accent);
+  }
+
+  .gate-pass,
+  .gate-eval {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    padding: 2px 7px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  .gate-pass {
+    color: var(--status);
+    background: var(--status-soft);
+    border: 1px solid var(--status-bright);
+  }
+
+  .gate-eval {
+    color: var(--ink-secondary);
+    background: var(--code-bg);
+    border: 1px solid var(--line-soft);
+  }
+</style>

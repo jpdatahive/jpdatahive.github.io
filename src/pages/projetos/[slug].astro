@@ -1,0 +1,626 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BiText from '../../components/BiText.astro';
+import { projects } from '../../data/projects';
+import type { ProjectItem } from '../../data/types';
+
+export function getStaticPaths() {
+  return projects.map((project, index) => ({
+    params: { slug: project.slug },
+    props: {
+      project,
+      prevProject: index > 0 ? projects[index - 1] : null,
+      nextProject: index < projects.length - 1 ? projects[index + 1] : null,
+    },
+  }));
+}
+
+export interface Props {
+  project: ProjectItem;
+  prevProject: ProjectItem | null;
+  nextProject: ProjectItem | null;
+}
+
+const { project, prevProject, nextProject } = Astro.props;
+const isProd = project.origem === 'production';
+---
+
+<BaseLayout
+  titleEn={`${project.titulo.en} — Fieldwork`}
+  titlePt={`${project.titulo.pt} — Em Campo`}
+  descriptionEn={project.problema.en}
+  descriptionPt={project.problema.pt}
+  activeSection="fieldwork"
+  ogType="article"
+>
+  <nav class="subpage-rail" aria-label="Breadcrumb">
+    <div>
+      <a href="/">HOME</a>
+      <span> / </span>
+      <a href="/fieldwork"><BiText en="FIELDWORK" pt="EM CAMPO" /></a>
+      <span> / </span>
+      <span>{project.id}</span>
+    </div>
+    <a href="/fieldwork">[← <BiText en="ALL FIELDWORK" pt="TODOS OS PROJETOS" />]</a>
+  </nav>
+
+  <section class="editorial-container">
+    <div class="study-meta font-mono">
+      <span class={`origin-badge ${isProd ? 'origin-production' : 'origin-benchmark'}`}>
+        {isProd ? (
+          <BiText en="● PRODUCTION · CLIENT WORK" pt="● PRODUÇÃO · CLIENTE" />
+        ) : (
+          <BiText en="OPEN-SOURCE · BENCHMARK" pt="OPEN-SOURCE · BENCHMARK" />
+        )}
+      </span>
+      <span class="stamp-badge">
+        <span class="status-dot" aria-hidden="true"></span>
+        <BiText en={project.status.en} pt={project.status.pt} />
+      </span>
+      <span class="date-stamp">
+        {project.id} · {project.ano} · <BiText en={project.domain.en} pt={project.domain.pt} />
+      </span>
+    </div>
+
+    <h1 class="study-title font-display">
+      <BiText en={project.titulo.en} pt={project.titulo.pt} />
+    </h1>
+
+    {project.cliente && (
+      <p class="study-client font-mono">
+        <BiText en="CLIENT / ENVIRONMENT:" pt="CLIENTE / AMBIENTE:" />{' '}
+        <strong>{project.cliente}</strong>
+      </p>
+    )}
+
+    <p class="study-problem">
+      <BiText en={project.problema.en} pt={project.problema.pt} />
+    </p>
+
+    <div class="study-actions">
+      {project.links.codigo_nda ? (
+        <span class="nda-badge font-mono">
+          <BiText
+            en="PRIVATE CLIENT CODE (NDA-SAFE ARCHITECTURE)"
+            pt="CÓDIGO PRIVADO SOB NDA (ARQUITETURA SANITIZADA)"
+          />
+        </span>
+      ) : project.links.github ? (
+        <a
+          href={project.links.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary"
+        >
+          <BiText en="GitHub Repository ↗" pt="Repositório GitHub ↗" />
+        </a>
+      ) : null}
+
+      {project.links.demo_externa && (
+        <a
+          href={project.links.demo_externa}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-outline"
+        >
+          <BiText en="Live Demo ↗" pt="Demo Ao Vivo ↗" />
+        </a>
+      )}
+
+      <div class="tag-row">
+        {project.tags.map((tag) => (
+          <code>{tag}</code>
+        ))}
+      </div>
+    </div>
+
+    {project.links.github_placeholder && (
+      <p class="repo-todo font-mono">
+        [PLACEHOLDER] <BiText
+          en={`Verify exact GitHub repository URL (${project.links.github}) in src/data/projects.ts and remove github_placeholder: true.`}
+          pt={`Confirme a URL exata do repositório (${project.links.github}) em src/data/projects.ts e remova github_placeholder: true.`}
+        />
+      </p>
+    )}
+
+    <div class="kpi-strip">
+      {project.estudo.resultados.map((res) => (
+        <div class="kpi-cell">
+          <span class="kpi-value font-display">{res.valor}</span>
+          <span class="kpi-label font-mono">
+            <BiText en={res.rotulo.en} pt={res.rotulo.pt} />
+          </span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Visual Evidence / Real Asset Slot -->
+  {project.estudo.midia && (
+    <section class="editorial-container sub-section">
+      <span class="sec-k font-mono" style="display:block;margin-bottom:0.85rem;">
+        00 · <BiText en="VISUAL EVIDENCE & ARTIFACT" pt="EVIDÊNCIA VISUAL & ARTEFATO" />
+      </span>
+
+      {project.estudo.midia.disponivel ? (
+        <figure class="media-figure">
+          <img
+            src={project.estudo.midia.asset_path}
+            alt={project.estudo.midia.alt?.en || project.titulo.en}
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption class="font-mono">
+            <BiText en={project.estudo.midia.titulo.en} pt={project.estudo.midia.titulo.pt} />
+          </figcaption>
+        </figure>
+      ) : (
+        <div class="placeholder-frame">
+          <span class="placeholder-tag">
+            <BiText en="REAL MEDIA PLACEHOLDER" pt="PLACEHOLDER DE MÍDIA REAL" />
+          </span>
+          <strong class="ph-title font-display">
+            <BiText en={project.estudo.midia.titulo.en} pt={project.estudo.midia.titulo.pt} />
+          </strong>
+          <p class="ph-desc">
+            <BiText en={project.estudo.midia.instrucao.en} pt={project.estudo.midia.instrucao.pt} />
+          </p>
+          <code class="ph-code">{project.estudo.midia.asset_path}</code>
+        </div>
+      )}
+    </section>
+  )}
+
+  <section class="editorial-container sub-section study-two-col">
+    <div class="editorial-spine">
+      <span class="sec-k font-mono">01 · <BiText en="OPERATIONAL CONTEXT" pt="CONTEXTO OPERACIONAL" /></span>
+      <p class="body-p">
+        <BiText en={project.estudo.contexto.en} pt={project.estudo.contexto.pt} />
+      </p>
+    </div>
+
+    <div class="editorial-spine">
+      <span class="sec-k font-mono">02 · <BiText en="ARCHITECTURE" pt="ARQUITETURA" /></span>
+      <p class="body-p">
+        <BiText en={project.arquitetura.en} pt={project.arquitetura.pt} />
+      </p>
+      <p class="metric-note font-mono">
+        ● <BiText en={project.metrica.en} pt={project.metrica.pt} />
+      </p>
+    </div>
+  </section>
+
+  <section class="editorial-container sub-section">
+    <span class="sec-k font-mono" style="display:block;margin-bottom:0.85rem;">
+      03 · <BiText en="SYSTEM DATAFLOW" pt="FLUXO DO SISTEMA" />
+    </span>
+    <div class="diagram-box">
+      <pre class="ascii-diagram"><code>{project.estudo.diagrama_ascii}</code></pre>
+    </div>
+  </section>
+
+  <section class="editorial-container sub-section boundary-grid">
+    <div class="boundary-pane">
+      <div class="pane-head font-mono">
+        <span>04.A · <BiText en="DETERMINISTIC CORE" pt="NÚCLEO DETERMINÍSTICO" /></span>
+        <span class="badge-green"><BiText en="100% TYPED" pt="100% TIPADO" /></span>
+      </div>
+      <ul class="clean-list">
+        {project.estudo.fronteira_deterministica.map((item) => (
+          <li><BiText en={item.en} pt={item.pt} /></li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="boundary-pane boundary-right">
+      <div class="pane-head font-mono">
+        <span>04.B · <BiText en="APPLIED AI EDGE" pt="BORDA DE IA APLICADA" /></span>
+        <span class="badge-red"><BiText en="BOUNDED & AUDITED" pt="DELIMITADA & AUDITADA" /></span>
+      </div>
+      <ul class="clean-list">
+        {project.estudo.fronteira_ia.map((item) => (
+          <li><BiText en={item.en} pt={item.pt} /></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Evaluation Methodology, Trade-offs & Limitations -->
+  {project.estudo.metodologia_eval && (
+    <section class="editorial-container sub-section">
+      <span class="sec-k font-mono" style="display:block;margin-bottom:1rem;">
+        05 · <BiText en="EVALUATION RIGOR, TRADE-OFFS & LIMITATIONS" pt="METODOLOGIA, TRADE-OFFS & LIMITAÇÕES" />
+      </span>
+
+      <div class="method-grid">
+        <div class="method-card">
+          <p class="method-label font-mono"><BiText en="SCOPE & SAMPLE" pt="ESCOPO & AMOSTRA" /></p>
+          <p class="body-p">
+            <BiText en={project.estudo.metodologia_eval.amostra.en} pt={project.estudo.metodologia_eval.amostra.pt} />
+          </p>
+          <p class="method-sub font-mono">
+            <BiText en={project.estudo.metodologia_eval.dataset.en} pt={project.estudo.metodologia_eval.dataset.pt} />
+          </p>
+        </div>
+
+        <div class="method-card">
+          <p class="method-label font-mono"><BiText en="KEY ENGINEERING TRADE-OFFS" pt="TRADE-OFFS DE ENGENHARIA" /></p>
+          <ul class="clean-list">
+            {project.estudo.metodologia_eval.trade_offs.map((item) => (
+              <li><BiText en={item.en} pt={item.pt} /></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div class="limits-box">
+        <p class="method-label font-mono"><BiText en="KNOWN LIMITATIONS & NEXT STEPS" pt="LIMITAÇÕES CONHECIDAS & PRÓXIMOS PASSOS" /></p>
+        <ul class="clean-list">
+          {project.estudo.metodologia_eval.limitacoes.map((item) => (
+            <li><BiText en={item.en} pt={item.pt} /></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <section class="editorial-container sub-section">
+    <div class="editorial-spine">
+      <span class="sec-k font-mono">06 · <BiText en="FIELD LESSONS" pt="LIÇÕES DE CAMPO" /></span>
+      <ul class="clean-list">
+        {project.estudo.licoes.map((item) => (
+          <li><BiText en={item.en} pt={item.pt} /></li>
+        ))}
+      </ul>
+    </div>
+
+    <nav class="study-pager" aria-label="Adjacent systems">
+      {prevProject ? (
+        <a href={`/projetos/${prevProject.slug}`} class="pager-card">
+          <span class="pager-dir font-mono">← <BiText en="PREVIOUS" pt="ANTERIOR" /></span>
+          <span class="pager-title font-display">
+            <BiText en={prevProject.titulo.en} pt={prevProject.titulo.pt} />
+          </span>
+        </a>
+      ) : (
+        <div></div>
+      )}
+
+      {nextProject && (
+        <a href={`/projetos/${nextProject.slug}`} class="pager-card pager-right">
+          <span class="pager-dir font-mono"><BiText en="NEXT" pt="PRÓXIMO" /> →</span>
+          <span class="pager-title font-display">
+            <BiText en={nextProject.titulo.en} pt={nextProject.titulo.pt} />
+          </span>
+        </a>
+      )}
+    </nav>
+  </section>
+</BaseLayout>
+
+<style>
+  .study-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 1rem;
+  }
+
+  .study-title {
+    margin: 0 0 0.7rem;
+    font-size: clamp(2.5rem, 5.2vw, 3.85rem);
+    font-weight: 900;
+    line-height: 0.94;
+    letter-spacing: 0.012em;
+    color: var(--ink);
+  }
+
+  .study-client {
+    margin: 0 0 0.85rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    color: var(--ink-muted);
+  }
+
+  .study-client strong {
+    color: var(--ink);
+  }
+
+  .study-problem {
+    margin: 0 0 1.4rem;
+    font-size: 1.05rem;
+    line-height: 1.62;
+    color: var(--ink-body);
+    max-width: 66ch;
+  }
+
+  .study-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1.4rem;
+  }
+
+  .nda-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 11px;
+    border: 1px solid var(--line-strong);
+    background: var(--bg-panel);
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--ink-secondary);
+  }
+
+  .repo-todo {
+    margin: -0.5rem 0 1.35rem;
+    padding: 0.55rem 0.75rem;
+    border: 1px dashed var(--accent);
+    background: var(--accent-soft);
+    font-size: 0.72rem;
+    color: var(--ink);
+  }
+
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    border: 1px solid var(--ink);
+    background: var(--bg-panel);
+  }
+
+  .kpi-cell {
+    padding: 15px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .kpi-cell + .kpi-cell {
+    border-left: 1px solid var(--ink);
+  }
+
+  .kpi-value {
+    font-size: 2.15rem;
+    font-weight: 900;
+    color: var(--status);
+    line-height: 0.95;
+  }
+
+  .kpi-label {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    color: var(--ink-secondary);
+  }
+
+  .media-figure {
+    margin: 0;
+    border: 1px solid var(--ink);
+    background: var(--bg-elevated);
+    overflow: hidden;
+  }
+
+  .media-figure img {
+    width: 100%;
+    height: auto;
+  }
+
+  .media-figure figcaption {
+    padding: 0.75rem 1rem;
+    border-top: 1px solid var(--line-soft);
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+  }
+
+  .ph-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .ph-desc {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--ink-secondary);
+    max-width: 66ch;
+  }
+
+  .ph-code {
+    align-self: flex-start;
+  }
+
+  .study-two-col {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.25rem;
+  }
+
+  .sec-k {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .body-p {
+    margin: 0;
+    font-size: 0.98rem;
+    line-height: 1.66;
+    color: var(--ink-body);
+  }
+
+  .metric-note {
+    margin: 0;
+    font-size: 0.76rem;
+    color: var(--status);
+    font-weight: 600;
+  }
+
+  .diagram-box {
+    overflow-x: auto;
+    border: 1px solid var(--ink);
+    background: var(--bg-elevated);
+    padding: 18px 20px;
+  }
+
+  .ascii-diagram {
+    margin: 0;
+    font-family: var(--font-code);
+    font-size: 0.8rem;
+    line-height: 1.55;
+    color: var(--ink);
+    white-space: pre;
+  }
+
+  .ascii-diagram code {
+    background: transparent;
+    padding: 0;
+    font-size: inherit;
+    color: inherit;
+  }
+
+  .boundary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border: 1px solid var(--ink);
+    background: var(--bg-panel);
+  }
+
+  .boundary-pane {
+    padding: 18px 20px;
+  }
+
+  .boundary-right {
+    border-left: 1px solid var(--ink);
+  }
+
+  .pane-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.72rem;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--line-soft);
+    color: var(--ink);
+  }
+
+  .badge-green { color: var(--status); font-weight: 600; }
+  .badge-red { color: var(--accent); font-weight: 600; }
+
+  .method-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 1.25rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .method-card,
+  .limits-box {
+    border: 1px solid var(--line-soft);
+    background: var(--bg-elevated);
+    padding: 1.15rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .method-label {
+    margin: 0;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+  }
+
+  .method-sub {
+    margin: 0;
+    padding-top: 0.55rem;
+    border-top: 1px dashed var(--line-soft);
+    font-size: 0.74rem;
+    line-height: 1.55;
+    color: var(--ink-muted);
+  }
+
+  .clean-list {
+    margin: 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    font-size: 0.96rem;
+    line-height: 1.6;
+    color: var(--ink-body);
+  }
+
+  .clean-list li::marker {
+    color: var(--ink);
+  }
+
+  .study-pager {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--line-soft);
+  }
+
+  .pager-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .pager-right {
+    text-align: right;
+  }
+
+  .pager-dir {
+    font-size: 0.72rem;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .pager-title {
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .pager-card:hover .pager-title {
+    color: var(--accent);
+  }
+
+  @media (max-width: 820px) {
+    .study-two-col,
+    .boundary-grid,
+    .method-grid,
+    .study-pager {
+      grid-template-columns: 1fr;
+    }
+
+    .boundary-right {
+      border-left: 0;
+      border-top: 1px solid var(--ink);
+    }
+
+    .kpi-cell + .kpi-cell {
+      border-left: 0;
+      border-top: 1px solid var(--ink);
+    }
+
+    .pager-right {
+      text-align: left;
+    }
+  }
+</style>

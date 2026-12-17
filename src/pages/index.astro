@@ -1,0 +1,596 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BiText from '../components/BiText.astro';
+import JpLogo from '../components/JpLogo.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import DecisionInspector from '../components/DecisionInspector.astro';
+import ThesisVisual from '../components/ThesisVisual.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import MosaicTile from '../components/MosaicTile.astro';
+import { profile } from '../data/profile';
+import { thesis } from '../data/thesis';
+import { featuredProjects, projects } from '../data/projects';
+import { featuredMosaic } from '../data/mosaic';
+---
+
+<BaseLayout
+  titleEn="João Pedro Araújo Bonfim — Forward Deployed Engineer"
+  titlePt="João Pedro Araújo Bonfim — Forward Deployed Engineer"
+  activeSection="home"
+>
+  <!-- ======================================================================
+       00 // HERO — Headline + CTAs + JP Monogram + Impact Strip + Inspector
+       ====================================================================== -->
+  <section class="hero-section">
+    <div class="wide-container hero-top-grid">
+      <div class="hero-copy">
+        <p class="hero-eyebrow font-mono">
+          <BiText en={profile.hero.eyebrow.en} pt={profile.hero.eyebrow.pt} />
+        </p>
+
+        <h1 class="hero-title font-display">
+          <BiText en={profile.hero.headline.en} pt={profile.hero.headline.pt} />
+        </h1>
+
+        <p class="hero-sub">
+          <BiText en={profile.hero.subheadline.en} pt={profile.hero.subheadline.pt} />
+        </p>
+
+        <div class="hero-actions">
+          <a href="/fieldwork" class="btn btn-primary">
+            <BiText en={`Explore Fieldwork (${projects.length}) →`} pt={`Ver Projetos (${projects.length}) →`} />
+          </a>
+          <a href="#contato" class="btn btn-outline">
+            <BiText en="CV & Contact ↓" pt="CV & Contato ↓" />
+          </a>
+        </div>
+
+        <div class="hero-context font-mono">
+          <span class="hero-ctx-lbl"><BiText en="EMBEDDED AT:" pt="ATUAÇÃO:" /></span>
+          <span>{profile.clientsStrip}</span>
+        </div>
+      </div>
+
+      <aside class="hero-mark-col" aria-label="JP Brand Signature">
+        <JpLogo size={235} />
+        <div class="hero-mark-meta font-mono">
+          <strong>{profile.fullName.toUpperCase()}</strong>
+          <span><BiText en={profile.focus.en} pt={profile.focus.pt} /></span>
+          <span class="meta-loc"><BiText en={profile.location.en} pt={profile.location.pt} /></span>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Real Production Impact Strip -->
+    <div class="editorial-container">
+      <div class="impact-strip" aria-label="Measured operational impact">
+        {thesis.impactStats.map((stat) => (
+          <div class="impact-cell">
+            <span class="impact-val font-display">{stat.valor}</span>
+            <span class="impact-lbl font-mono">
+              <BiText en={stat.rotulo.en} pt={stat.rotulo.pt} />
+            </span>
+            <span class="impact-sub font-mono">
+              <BiText en={stat.detalhe.en} pt={stat.detalhe.pt} />
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="editorial-container hero-inspector-wrap">
+      <DecisionInspector />
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       01 // THESIS (#tese) — Pure Thesis + Visual Architecture Demonstration
+       ====================================================================== -->
+  <section id="tese" class="editorial-container home-section section-block">
+    <SectionHeader
+      index="01"
+      titleEn="THESIS"
+      titlePt="TESE"
+      moreHref="/tese"
+      moreLabelEn="Read manifesto & notes →"
+      moreLabelPt="Ler manifesto & notas →"
+    />
+
+    <p class="thesis-p">
+      <BiText en={thesis.positioning.en} pt={thesis.positioning.pt} />
+    </p>
+
+    <div class="principles-compact">
+      {thesis.principles.map((p) => (
+        <div class="p-compact-item">
+          <span class="p-code font-mono">{p.codigo}</span>
+          <strong class="font-display"><BiText en={p.titulo.en} pt={p.titulo.pt} /></strong>
+          <p><BiText en={p.resumo.en} pt={p.resumo.pt} /></p>
+        </div>
+      ))}
+    </div>
+
+    <ThesisVisual />
+  </section>
+
+  <!-- ======================================================================
+       02 // FIELDWORK (#fieldwork) — Production Cases + Open-Source Flagships
+       ====================================================================== -->
+  <section id="fieldwork" class="editorial-container home-section section-block">
+    <SectionHeader
+      index="02"
+      titleEn="FIELDWORK"
+      titlePt="EM CAMPO"
+      moreHref="/fieldwork"
+      moreLabelEn={`View all ${projects.length} →`}
+      moreLabelPt={`Ver todos (${projects.length}) →`}
+    />
+
+    <p class="section-intro">
+      <BiText
+        en="Explicitly separated between live client production deliveries (NDA-safe) and open-source benchmark systems backed by executable Python evals."
+        pt="Separados explicitamente entre entregas reais em produção para clientes (sanitizadas sob NDA) e sistemas open-source com benchmarks reproduzíveis em Python."
+      />
+    </p>
+
+    <div class="systems-stack">
+      {featuredProjects.map((project) => (
+        <ProjectCard project={project} />
+      ))}
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       03 // ABOUT (#sobre) — Always-Readable Vertical Timeline (Mobile-First)
+       ====================================================================== -->
+  <section id="sobre" class="editorial-container home-section section-block">
+    <SectionHeader
+      index="03"
+      titleEn="ABOUT"
+      titlePt="SOBRE"
+      moreHref="/sobre"
+      moreLabelEn="Full bio, FAQ & CV →"
+      moreLabelPt="Bio completa, FAQ & CV →"
+    />
+
+    <p class="about-bio">
+      <BiText en={profile.about.shortBio.en} pt={profile.about.shortBio.pt} />
+    </p>
+
+    <div class="v-timeline" aria-label="Experience timeline">
+      {profile.timeline.map((entry) => (
+        <article class={`v-tl-node ${entry.atual ? 'is-current' : ''}`}>
+          <span class="v-tl-dot" aria-hidden="true"></span>
+
+          <div class="v-tl-head">
+            <div class="v-tl-titles">
+              <strong class="v-tl-role font-display">
+                <BiText en={entry.cargo.en} pt={entry.cargo.pt} />
+              </strong>
+              <span class="v-tl-org font-mono">
+                {entry.organizacao} · <BiText en={entry.local.en} pt={entry.local.pt} />
+                {entry.escopo && (
+                  <>
+                    {' · '}
+                    <BiText en={entry.escopo.en} pt={entry.escopo.pt} />
+                  </>
+                )}
+              </span>
+            </div>
+
+            <span class="v-tl-period font-mono">
+              <BiText en={entry.periodo.en} pt={entry.periodo.pt} />
+            </span>
+          </div>
+
+          <p class="v-tl-summary">
+            <BiText en={entry.resumo.en} pt={entry.resumo.pt} />
+          </p>
+        </article>
+      ))}
+    </div>
+
+    <div class="stack-inline font-mono">
+      <span class="stack-inline-lbl"><BiText en="CORE STACK:" pt="STACK:" /></span>
+      <span>Python · FastAPI · Databricks Apps &amp; SQL · Agentic AI · HITL · Hybrid RAG · OpenCV / OCR · Playwright · Docker</span>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       04 // MOSAIC (#mosaico)
+       ====================================================================== -->
+  <section id="mosaico" class="editorial-container home-section section-block">
+    <SectionHeader
+      index="04"
+      titleEn="MOSAIC"
+      titlePt="MOSAICO"
+      moreHref="/mosaico"
+      moreLabelEn="View all artifacts →"
+      moreLabelPt="Ver todos os artefatos →"
+    />
+
+    <div class="bento-grid">
+      {featuredMosaic.map((item) => (
+        <MosaicTile item={item} />
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Hero */
+  .hero-section {
+    padding-top: 2.5rem;
+    padding-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.35rem;
+  }
+
+  .hero-top-grid {
+    display: grid;
+    grid-template-columns: 1.45fr 0.85fr;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.1rem;
+  }
+
+  .hero-eyebrow {
+    margin: 0;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+  }
+
+  .hero-title {
+    margin: 0;
+    font-size: clamp(3.15rem, 6.2vw, 5.15rem);
+    font-weight: 900;
+    line-height: 0.92;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+    max-width: 19ch;
+  }
+
+  .hero-sub {
+    margin: 0;
+    font-size: 1.02rem;
+    line-height: 1.62;
+    color: var(--ink-body);
+    max-width: 56ch;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    padding-top: 0.25rem;
+  }
+
+  .hero-context {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.07em;
+    color: var(--ink-muted);
+    padding-top: 0.15rem;
+  }
+
+  .hero-ctx-lbl {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .hero-mark-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 1.3rem;
+  }
+
+  .hero-mark-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+    gap: 0.28rem;
+    font-size: 0.73rem;
+    letter-spacing: 0.05em;
+    color: var(--ink-secondary);
+  }
+
+  .hero-mark-meta strong {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .meta-loc {
+    font-size: 0.69rem;
+    color: var(--ink-muted);
+  }
+
+  /* Impact Metrics Strip */
+  .impact-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border: 1px solid var(--ink);
+    background: var(--bg-panel);
+  }
+
+  .impact-cell {
+    padding: 0.95rem 1.05rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.18rem;
+  }
+
+  .impact-cell + .impact-cell {
+    border-left: 1px solid var(--ink);
+  }
+
+  .impact-val {
+    font-size: clamp(1.75rem, 2.8vw, 2.2rem);
+    font-weight: 900;
+    line-height: 0.94;
+    color: var(--ink);
+  }
+
+  .impact-lbl {
+    font-size: 0.67rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--status);
+  }
+
+  .impact-sub {
+    font-size: 0.65rem;
+    color: var(--ink-muted);
+  }
+
+  .hero-inspector-wrap {
+    margin-top: -0.5rem;
+  }
+
+  /* Home Sections spacing */
+  .home-section {
+    padding-top: 3.75rem;
+  }
+
+  .section-intro {
+    margin: -0.75rem 0 1.45rem;
+    font-size: 0.94rem;
+    line-height: 1.62;
+    color: var(--ink-secondary);
+    max-width: 68ch;
+  }
+
+  /* Thesis */
+  .thesis-p {
+    margin: 0 0 2rem;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--ink-body);
+    max-width: 72ch;
+  }
+
+  .principles-compact {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.6rem;
+  }
+
+  .p-compact-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .p-code {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .p-compact-item strong {
+    display: block;
+    font-weight: 800;
+    font-size: 1.48rem;
+    line-height: 0.98;
+    color: var(--ink);
+  }
+
+  .p-compact-item p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.58;
+    color: var(--ink-secondary);
+  }
+
+  /* Fieldwork */
+  .systems-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* About — Always-Readable Vertical Timeline */
+  .about-bio {
+    margin: 0 0 2rem;
+    font-size: 1rem;
+    line-height: 1.68;
+    color: var(--ink-body);
+    max-width: 72ch;
+  }
+
+  .v-timeline {
+    position: relative;
+    margin-left: 7px;
+    padding-left: 28px;
+    border-left: 2px solid var(--line-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-bottom: 1.85rem;
+  }
+
+  .v-tl-node {
+    position: relative;
+    padding: 1rem 1.15rem;
+    border: 1px solid var(--line-soft);
+    background: var(--bg-elevated);
+    transition: border-color 0.15s ease;
+  }
+
+  .v-tl-node:hover {
+    border-color: var(--ink);
+  }
+
+  .v-tl-dot {
+    position: absolute;
+    left: -35px;
+    top: 1.35rem;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--ink);
+  }
+
+  .v-tl-node.is-current .v-tl-dot {
+    background: var(--status);
+    border-color: var(--status);
+    box-shadow: 0 0 0 3px var(--status-soft);
+  }
+
+  .v-tl-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.55rem;
+  }
+
+  .v-tl-titles {
+    display: flex;
+    flex-direction: column;
+    gap: 0.22rem;
+  }
+
+  .v-tl-role {
+    font-size: 1.55rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  .v-tl-org {
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+    line-height: 1.45;
+  }
+
+  .v-tl-period {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    flex-shrink: 0;
+  }
+
+  .v-tl-node.is-current .v-tl-period {
+    color: var(--status);
+  }
+
+  .v-tl-summary {
+    margin: 0;
+    font-size: 0.93rem;
+    line-height: 1.6;
+    color: var(--ink-body);
+  }
+
+  .stack-inline {
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--line-soft);
+    font-size: 0.76rem;
+    color: var(--ink-secondary);
+    line-height: 1.65;
+  }
+
+  .stack-inline-lbl {
+    color: var(--accent);
+    font-weight: 700;
+    margin-right: 0.5rem;
+  }
+
+  /* Mosaic Bento */
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-flow: dense;
+    gap: 14px;
+  }
+
+  @media (max-width: 920px) {
+    .hero-top-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .hero-mark-col {
+      align-items: center;
+      flex-direction: row;
+      justify-content: flex-start;
+      gap: 1.25rem;
+    }
+
+    .hero-mark-meta {
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .impact-strip {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .impact-cell:nth-child(odd) {
+      border-left: 0;
+    }
+
+    .impact-cell:nth-child(n + 3) {
+      border-top: 1px solid var(--ink);
+    }
+
+    .principles-compact {
+      grid-template-columns: 1fr;
+    }
+
+    .bento-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .hero-section {
+      padding-top: 1.75rem;
+    }
+
+    .hero-mark-col {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .bento-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

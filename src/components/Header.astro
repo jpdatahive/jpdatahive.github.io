@@ -1,0 +1,299 @@
+---
+import BiText from './BiText.astro';
+import JpLogo from './JpLogo.astro';
+
+export interface Props {
+  activeSection?: 'home' | 'tese' | 'fieldwork' | 'sobre' | 'mosaico';
+}
+
+const { activeSection = 'home' } = Astro.props;
+const isHome = activeSection === 'home';
+
+/**
+ * On Home, primary nav smoothly scrolls to in-page sections.
+ * On subpages, primary nav links directly to full subpages for consistent mental model.
+ */
+const navItems = [
+  { key: 'tese', href: isHome ? '#tese' : '/tese', en: 'THESIS', pt: 'TESE' },
+  { key: 'fieldwork', href: isHome ? '#fieldwork' : '/fieldwork', en: 'FIELDWORK', pt: 'EM CAMPO' },
+  { key: 'sobre', href: isHome ? '#sobre' : '/sobre', en: 'ABOUT', pt: 'SOBRE' },
+  { key: 'mosaico', href: isHome ? '#mosaico' : '/mosaico', en: 'MOSAIC', pt: 'MOSAICO' },
+] as const;
+---
+
+<header class="site-header" data-home={isHome ? 'true' : 'false'}>
+  <div class="wide-container header-inner">
+    <a href="/" class="brand-link" aria-label="Home — JP // FDE">
+      <JpLogo size={40} variant="header" />
+      <span class="brand-tag font-display">JP // FDE</span>
+    </a>
+
+    <nav class="primary-nav" aria-label="Primary navigation">
+      {navItems.map((item) => {
+        const isActive = activeSection === item.key;
+        return (
+          <a
+            href={item.href}
+            class={`nav-link ${isActive ? 'is-active' : ''}`}
+            data-nav-key={item.key}
+            aria-current={isActive ? 'page' : undefined}
+          >
+            <span class="br">[</span><BiText en={item.en} pt={item.pt} /><span class="br">]</span>
+          </a>
+        );
+      })}
+    </nav>
+
+    <div class="header-controls">
+      <button
+        type="button"
+        class="ctrl-btn ctrl-lang-always"
+        data-lang-toggle
+        aria-label="Toggle language between English and Portuguese"
+      >
+        <span class="br">[</span><span class="lang-opt lang-opt-en">EN</span><span class="ctrl-sep">|</span><span class="lang-opt lang-opt-pt">PT</span><span class="br">]</span>
+      </button>
+
+      <button
+        type="button"
+        class="ctrl-btn ctrl-desktop-only"
+        data-theme-toggle
+        aria-label="Toggle Light and Dark theme"
+      >
+        <span class="br">[</span><span class="theme-label-light">DARK</span><span class="theme-label-dark">LIGHT</span><span class="br">]</span>
+      </button>
+
+      <a href="#contato" class="contact-link ctrl-desktop-only">
+        <span class="br">[</span><span class="status-dot" aria-hidden="true"></span>{' '}<BiText en="CONTACT ↓" pt="CONTATO ↓" /><span class="br">]</span>
+      </a>
+
+      <button
+        type="button"
+        class="mobile-menu-btn"
+        data-mobile-toggle
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="br">[</span>MENU<span class="br">]</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div id="mobile-drawer" class="mobile-drawer" hidden>
+    <div class="wide-container mobile-drawer-inner">
+      <div class="mobile-nav-list">
+        {navItems.map((item) => {
+          const isActive = activeSection === item.key;
+          return (
+            <a
+              href={item.href}
+              class={`mobile-nav-link ${isActive ? 'is-active' : ''}`}
+              data-mobile-link
+            >
+              <span>[<BiText en={item.en} pt={item.pt} />]</span>
+              <span>→</span>
+            </a>
+          );
+        })}
+        <a href="#contato" class="mobile-nav-link" data-mobile-link>
+          <span>
+            <span class="status-dot" aria-hidden="true"></span>{' '}
+            [<BiText en="CONTACT ↓" pt="CONTATO ↓" />]
+          </span>
+          <span>↓</span>
+        </a>
+      </div>
+
+      <div class="mobile-controls">
+        <button type="button" class="ctrl-btn" data-theme-toggle>
+          [<span class="theme-label-light">DARK MODE</span><span class="theme-label-dark">LIGHT MODE</span>]
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: color-mix(in srgb, var(--bg) 94%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .header-inner {
+    min-height: 66px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    justify-self: start;
+    padding-block: 4px;
+    transition: opacity 0.15s ease;
+  }
+
+  .brand-link:hover {
+    opacity: 0.78;
+  }
+
+  .brand-tag {
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+  }
+
+  .primary-nav {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+  }
+
+  .nav-link,
+  .ctrl-btn,
+  .contact-link,
+  .mobile-menu-btn {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    color: var(--ink-muted);
+    transition: color 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .br {
+    opacity: 0.62;
+  }
+
+  .nav-link:hover,
+  .ctrl-btn:hover {
+    color: var(--ink);
+  }
+
+  .nav-link.is-active {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .nav-link.is-active .br {
+    color: var(--accent);
+    opacity: 0.9;
+  }
+
+  .header-controls {
+    display: flex;
+    align-items: center;
+    justify-self: end;
+    gap: 0.95rem;
+  }
+
+  .ctrl-btn,
+  .mobile-menu-btn {
+    background: transparent;
+    border: none;
+    padding: 0.25rem 0;
+  }
+
+  .ctrl-sep {
+    margin-inline: 0.16rem;
+    opacity: 0.5;
+  }
+
+  :global(html[data-lang="en"]) .lang-opt-en,
+  :global(html[data-lang="pt"]) .lang-opt-pt {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  :global(html[data-theme="light"]) .theme-label-dark,
+  :global(:root:not([data-theme="dark"])) .theme-label-dark {
+    display: none;
+  }
+
+  :global(html[data-theme="dark"]) .theme-label-light {
+    display: none;
+  }
+
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    color: var(--status);
+    font-weight: 600;
+  }
+
+  .contact-link:hover {
+    color: var(--accent);
+  }
+
+  .mobile-menu-btn {
+    display: none;
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .mobile-drawer {
+    border-top: 1px solid var(--line-soft);
+    background: var(--bg);
+  }
+
+  .mobile-drawer-inner {
+    padding-block: 1rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .mobile-nav-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mobile-nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--line-soft);
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+  }
+
+  .mobile-nav-link.is-active {
+    color: var(--accent);
+  }
+
+  .mobile-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  @media (max-width: 920px) {
+    .header-inner {
+      grid-template-columns: auto auto;
+    }
+
+    .primary-nav,
+    .ctrl-desktop-only {
+      display: none;
+    }
+
+    .mobile-menu-btn {
+      display: inline-flex;
+      align-items: center;
+    }
+  }
+</style>

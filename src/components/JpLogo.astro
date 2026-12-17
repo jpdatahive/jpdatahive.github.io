@@ -1,0 +1,53 @@
+---
+export interface Props {
+  size?: number;
+  variant?: 'default' | 'header';
+  class?: string;
+  alt?: string;
+}
+
+const {
+  size = 42,
+  variant = 'default',
+  class: className = '',
+  alt = 'JP Monogram',
+} = Astro.props;
+
+const lightSrc = variant === 'header' ? '/assets/jp-logo-header-light.png' : '/assets/jp-logo-light.png';
+const darkSrc = variant === 'header' ? '/assets/jp-logo-header-dark.png' : '/assets/jp-logo-dark.png';
+---
+
+<span class={`jp-logo-wrap ${className}`} style={`width:${size}px;height:${size}px;`}>
+  <img
+    src={lightSrc}
+    alt={alt}
+    width={size}
+    height={size}
+    class="jp-logo-img logo-for-light"
+    loading={variant === 'header' ? 'eager' : 'eager'}
+    decoding="async"
+  />
+  <img
+    src={darkSrc}
+    alt={alt}
+    width={size}
+    height={size}
+    class="jp-logo-img logo-for-dark"
+    loading="lazy"
+    decoding="async"
+  />
+</span>
+
+<style>
+  .jp-logo-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .jp-logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+</style>

@@ -1,0 +1,138 @@
+export interface LocalizedText {
+  en: string;
+  pt: string;
+}
+
+export interface ProjectMetric {
+  valor: string;
+  rotulo: LocalizedText;
+}
+
+export interface ProjectMethodology {
+  amostra: LocalizedText;
+  dataset: LocalizedText;
+  trade_offs: LocalizedText[];
+  limitacoes: LocalizedText[];
+}
+
+export interface ProjectMediaPlaceholder {
+  titulo: LocalizedText;
+  instrucao: LocalizedText;
+  /** Caminho esperado em public/, ex.: '/assets/projects/bees-app.png' */
+  asset_path: string;
+  /** Marque true quando colocar a imagem real em public/ */
+  disponivel: boolean;
+  alt?: LocalizedText;
+}
+
+export interface ProjectStudySection {
+  contexto: LocalizedText;
+  fronteira_deterministica: LocalizedText[];
+  fronteira_ia: LocalizedText[];
+  diagrama_ascii: string;
+  resultados: ProjectMetric[];
+  metodologia_eval?: ProjectMethodology;
+  midia?: ProjectMediaPlaceholder;
+  licoes: LocalizedText[];
+}
+
+/**
+ * Modular Project Slot — supports both real client production case studies
+ * (`origem: 'production'`) and open-source benchmark systems (`origem: 'benchmark'`).
+ */
+export interface ProjectItem {
+  id: string;
+  slug: string;
+  origem: 'production' | 'benchmark';
+  cliente?: string;
+  titulo: LocalizedText;
+  destaque_home: boolean;
+  ano: string;
+  domain: LocalizedText;
+  signal: 'green' | 'red' | 'ink' | 'gray';
+  status: LocalizedText;
+  trilha: 'production' | 'applied-ai' | 'decision-ml';
+  trilha_label: LocalizedText;
+  tags: string[];
+  problema: LocalizedText;
+  arquitetura: LocalizedText;
+  metrica: LocalizedText;
+  metrica_destaque: LocalizedText;
+  metrica_label_1: LocalizedText;
+  metrica_val_1: string;
+  metrica_label_2: LocalizedText;
+  metrica_val_2: string;
+  links: {
+    github?: string;
+    /** true quando o código é privado sob NDA corporativo */
+    codigo_nda?: boolean;
+    /** true enquanto a URL específica do repo ainda precisa ser preenchida */
+    github_placeholder?: boolean;
+    estudo_ou_demo?: string;
+    demo_externa?: string;
+  };
+  estudo: ProjectStudySection;
+}
+
+export type MosaicCategory = 'experiments' | 'visual-data' | 'references' | 'field-notes';
+export type MosaicGridSpan = '1x1' | '2x1' | '1x2' | '2x2';
+
+export interface MosaicItem {
+  id: string;
+  codigo: string;
+  titulo: LocalizedText;
+  legenda: LocalizedText;
+  categoria: MosaicCategory;
+  categoria_label: LocalizedText;
+  destaque_home: boolean;
+  proporcao_grid: MosaicGridSpan;
+  midia:
+    | {
+        tipo: 'component';
+        visual:
+          | 'pipeline-flow'
+          | 'personal-dossier'
+          | 'ocr-matrix'
+          | 'telemetry-grid'
+          | 'decision-tree'
+          | 'latency-chart'
+          | 'media-placeholder';
+        placeholderHint?: LocalizedText;
+        placeholderFile?: string;
+      }
+    | { tipo: 'image'; src: string; alt: LocalizedText };
+  link_opcional?: string;
+}
+
+export interface TimelineEntry {
+  periodo: LocalizedText;
+  atual?: boolean;
+  cargo: LocalizedText;
+  escopo?: LocalizedText;
+  organizacao: string;
+  local: LocalizedText;
+  resumo: LocalizedText;
+  destaques: LocalizedText[];
+  destaque_home: boolean;
+}
+
+export interface StackGroup {
+  codigo: string;
+  titulo: LocalizedText;
+  itens: string[];
+}
+
+export interface FaqItem {
+  pergunta: LocalizedText;
+  resposta: LocalizedText;
+}
+
+export interface TestimonialItem {
+  id: string;
+  isPlaceholder?: boolean;
+  quote: LocalizedText;
+  autor: string;
+  cargo: LocalizedText;
+  empresa: string;
+  linkedin?: string;
+}

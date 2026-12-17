@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BiText from '../components/BiText.astro';
+---
+
+<BaseLayout
+  titleEn="404 — Page Not Found | João Pedro Bonfim"
+  titlePt="404 — Página Não Encontrada | João Pedro Bonfim"
+  descriptionEn="The requested page could not be found."
+  descriptionPt="A página solicitada não foi encontrada."
+  noindex={true}
+>
+  <section class="editorial-container not-found-wrap">
+    <div class="nf-card">
+      <p class="nf-eyebrow font-mono">
+        <BiText en="ERR // 404 · ROUTE NOT FOUND" pt="ERRO // 404 · ROTA NÃO ENCONTRADA" />
+      </p>
+      <h1 class="nf-title font-display">
+        <BiText en="Nothing deployed at this address." pt="Nada publicado neste endereço." />
+      </h1>
+      <p class="nf-desc">
+        <BiText
+          en="The route may have been renamed (for example, /sistemas is now /fieldwork) or the URL may contain a typo."
+          pt="A rota pode ter sido renomeada (por exemplo, /sistemas agora é /fieldwork) ou a URL pode conter algum erro de digitação."
+        />
+      </p>
+      <div class="nf-actions">
+        <a href="/" class="btn btn-primary">
+          <BiText en="← Back to Home" pt="← Voltar à Home" />
+        </a>
+        <a href="/fieldwork" class="btn btn-outline">
+          <BiText en="Explore Fieldwork" pt="Ver Projetos em Campo" />
+        </a>
+        <a href="/sobre" class="btn btn-outline">
+          <BiText en="About & CV" pt="Sobre & CV" />
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found-wrap {
+    padding-block: 4rem 3rem;
+  }
+
+  .nf-card {
+    position: relative;
+    border: 1px solid var(--ink);
+    background: var(--bg-elevated);
+    padding: 2.25rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .nf-card::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    width: 64px;
+    height: 4px;
+    background: var(--accent);
+  }
+
+  .nf-eyebrow {
+    margin: 0;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+
+  .nf-title {
+    margin: 0;
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    font-weight: 900;
+    line-height: 0.94;
+    color: var(--ink);
+  }
+
+  .nf-desc {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.64;
+    color: var(--ink-secondary);
+    max-width: 58ch;
+  }
+
+  .nf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    padding-top: 0.4rem;
+  }
+</style>

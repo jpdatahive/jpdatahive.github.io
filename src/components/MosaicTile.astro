@@ -1,0 +1,436 @@
+---
+import BiText from './BiText.astro';
+import type { MosaicItem } from '../data/types';
+
+export interface Props {
+  item: MosaicItem;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { item, headingLevel = 'h3' } = Astro.props;
+const Heading = headingLevel;
+const spanClass = `span-${item.proporcao_grid}`;
+const Wrapper = item.link_opcional ? 'a' : 'div';
+const wrapperProps = item.link_opcional ? { href: item.link_opcional } : {};
+---
+
+<article class={`mosaic-tile ${spanClass}`} data-category={item.categoria}>
+  <Wrapper class="mosaic-surface" {...wrapperProps}>
+    <div class="mosaic-visual">
+      {item.midia.tipo === 'image' ? (
+        <img
+          src={item.midia.src}
+          alt={`${item.midia.alt.en} / ${item.midia.alt.pt}`}
+          class="mosaic-img"
+          loading="lazy"
+          decoding="async"
+        />
+      ) : item.midia.visual === 'pipeline-flow' ? (
+        <svg viewBox="0 0 540 160" class="mosaic-svg" role="img" aria-label="Deterministic Sandwich Pipeline">
+          <rect x="18" y="52" width="110" height="56" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.2" />
+          <g class="lang-en">
+            <text x="73" y="84" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="500" font-family="JetBrains Mono">PDF / PHOTO</text>
+          </g>
+          <g class="lang-pt">
+            <text x="73" y="84" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="500" font-family="JetBrains Mono">PDF / FOTO</text>
+          </g>
+          <line x1="128" y1="80" x2="170" y2="80" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.2" />
+          <polygon points="170,76 178,80 170,84" fill="currentColor" />
+
+          <rect x="178" y="44" width="136" height="72" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="4 3" />
+          <g class="lang-en">
+            <text x="246" y="73" text-anchor="middle" fill="var(--accent)" font-size="9" font-weight="600" font-family="JetBrains Mono">AI EDGE</text>
+          </g>
+          <g class="lang-pt">
+            <text x="246" y="73" text-anchor="middle" fill="var(--accent)" font-size="9" font-weight="600" font-family="JetBrains Mono">BORDA IA</text>
+          </g>
+          <text x="246" y="94" text-anchor="middle" fill="currentColor" font-size="11" font-weight="600" font-family="JetBrains Mono">OCR + LLM</text>
+
+          <line x1="314" y1="80" x2="356" y2="80" stroke="var(--accent)" stroke-width="1.2" />
+          <polygon points="356,76 364,80 356,84" fill="var(--accent)" />
+
+          <rect x="364" y="44" width="158" height="72" fill="var(--bg)" stroke="currentColor" stroke-width="1.4" />
+          <text x="443" y="74" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="600" font-family="JetBrains Mono">MOD-11 + SQL</text>
+          <circle cx="404" cy="95" r="3.5" fill="var(--status-bright)" />
+          <g class="lang-en">
+            <text x="454" y="98" text-anchor="middle" fill="var(--status)" font-size="9" font-weight="600" font-family="JetBrains Mono">VERIFIED</text>
+          </g>
+          <g class="lang-pt">
+            <text x="454" y="98" text-anchor="middle" fill="var(--status)" font-size="9" font-weight="600" font-family="JetBrains Mono">VALIDADO</text>
+          </g>
+        </svg>
+      ) : item.midia.visual === 'personal-dossier' ? (
+        <div class="vis-dossier">
+          <div class="dossier-top font-mono">
+            <span class="dossier-bar"></span>
+            <span>FIELD DOSSIER // JP</span>
+          </div>
+
+          <dl class="dossier-rows font-mono">
+            <div class="dossier-row">
+              <dt><BiText en="ORIGIN" pt="ORIGEM" /></dt>
+              <dd>Caculé, Bahia (UTC-3)</dd>
+            </div>
+            <div class="dossier-row">
+              <dt><BiText en="ARC" pt="TRAJETÓRIA" /></dt>
+              <dd><BiText en="Electrical Ops → PCP → Applied AI" pt="Elétrica → PCP → IA Aplicada" /></dd>
+            </div>
+            <div class="dossier-row">
+              <dt><BiText en="GLOBAL" pt="GLOBAL" /></dt>
+              <dd>WSP USA Youth Council · EN (C2)</dd>
+            </div>
+            <div class="dossier-row">
+              <dt><BiText en="CRAFT" pt="REFERÊNCIAS" /></dt>
+              <dd>
+                <BiText
+                  en="DDIA · Pragmatic Systems · Akira print precision"
+                  pt="DDIA · Sistemas Pragmáticos · Precisão editorial Akira"
+                />
+              </dd>
+            </div>
+          </dl>
+
+          <p class="dossier-foot font-mono">
+            <BiText
+              en="Build close to the floor. Measure everything."
+              pt="Construir perto do campo. Medir tudo."
+            />
+          </p>
+        </div>
+      ) : item.midia.visual === 'ocr-matrix' ? (
+        <svg viewBox="0 0 260 156" class="mosaic-svg" role="img" aria-label="OCR Confidence Map">
+          <rect x="20" y="16" width="220" height="124" fill="var(--bg)" stroke="currentColor" stroke-opacity="0.35" stroke-width="1" />
+          <rect x="32" y="32" width="132" height="22" fill="var(--status-soft)" stroke="var(--status-bright)" stroke-width="1.2" />
+          <text x="40" y="46" fill="currentColor" font-size="9" font-family="JetBrains Mono">CNPJ 12.345.678</text>
+          <text x="228" y="46" text-anchor="end" fill="var(--status)" font-size="8.5" font-weight="600" font-family="JetBrains Mono">0.99</text>
+
+          <rect x="32" y="64" width="140" height="22" fill="var(--status-soft)" stroke="var(--status-bright)" stroke-width="1.2" />
+          <text x="40" y="78" fill="currentColor" font-size="9" font-family="JetBrains Mono">OS #8841 · PODA</text>
+          <text x="228" y="78" text-anchor="end" fill="var(--status)" font-size="8.5" font-weight="600" font-family="JetBrains Mono">0.98</text>
+
+          <rect x="32" y="98" width="136" height="24" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+          <text x="40" y="114" fill="var(--accent)" font-size="9" font-weight="700" font-family="JetBrains Mono">AUDIT: -R$200k</text>
+          <text x="228" y="114" text-anchor="end" fill="var(--accent)" font-size="8.5" font-weight="700" font-family="JetBrains Mono">FLAG</text>
+        </svg>
+      ) : item.midia.visual === 'latency-chart' ? (
+        <svg viewBox="0 0 260 156" class="mosaic-svg" role="img" aria-label="Eval Regression Curve">
+          <line x1="28" y1="128" x2="236" y2="128" stroke="currentColor" stroke-opacity="0.28" />
+          <line x1="28" y1="54" x2="236" y2="54" stroke="var(--status-bright)" stroke-dasharray="3 3" stroke-opacity="0.65" />
+          <g class="lang-en">
+            <text x="28" y="44" fill="var(--status)" font-size="8.5" font-weight="600" font-family="JetBrains Mono">5 / 5 EVAL GATES PASS</text>
+          </g>
+          <g class="lang-pt">
+            <text x="28" y="44" fill="var(--status)" font-size="8.5" font-weight="600" font-family="JetBrains Mono">5 / 5 EVAL GATES OK</text>
+          </g>
+          <polyline
+            fill="none"
+            stroke="var(--accent)"
+            stroke-width="2"
+            points="36,112 76,98 116,84 156,68 196,56 228,44"
+          />
+          <circle cx="228" cy="44" r="4" fill="var(--accent)" />
+          <text x="34" y="143" fill="var(--ink-muted)" font-size="8" font-family="JetBrains Mono">V1</text>
+          <text x="220" y="143" fill="currentColor" font-size="8" font-weight="600" font-family="JetBrains Mono">V5</text>
+        </svg>
+      ) : item.midia.visual === 'media-placeholder' ? (
+        <div class="vis-placeholder font-mono">
+          <span class="placeholder-tag">
+            <BiText en="REAL ASSET SLOT" pt="SLOT DE MÍDIA REAL" />
+          </span>
+          {item.midia.placeholderFile && (
+            <code class="vis-ph-path">{item.midia.placeholderFile}</code>
+          )}
+          {item.midia.placeholderHint && (
+            <p class="vis-ph-hint">
+              <BiText en={item.midia.placeholderHint.en} pt={item.midia.placeholderHint.pt} />
+            </p>
+          )}
+        </div>
+      ) : item.midia.visual === 'decision-tree' ? (
+        <svg viewBox="0 0 520 154" class="mosaic-svg" role="img" aria-label="HITL Routing Graph">
+          <rect x="20" y="56" width="114" height="42" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.2" />
+          <g class="lang-en">
+            <text x="77" y="81" text-anchor="middle" fill="currentColor" font-size="9.5" font-weight="600" font-family="JetBrains Mono">EXTRACT</text>
+          </g>
+          <g class="lang-pt">
+            <text x="77" y="81" text-anchor="middle" fill="currentColor" font-size="9.5" font-weight="600" font-family="JetBrains Mono">EXTRAÇÃO</text>
+          </g>
+          <line x1="134" y1="77" x2="188" y2="77" stroke="currentColor" stroke-opacity="0.5" />
+          <polygon points="232,42 276,77 232,112 188,77" fill="var(--bg)" stroke="currentColor" stroke-width="1.3" />
+          <text x="232" y="80" text-anchor="middle" fill="currentColor" font-size="8.5" font-weight="600" font-family="JetBrains Mono">MOD-11?</text>
+          <path d="M 276 77 L 314 77 L 314 44 L 352 44" fill="none" stroke="var(--status-bright)" stroke-width="1.4" />
+          <rect x="352" y="24" width="148" height="40" fill="var(--status-soft)" stroke="var(--status-bright)" stroke-width="1.3" />
+          <g class="lang-en">
+            <text x="426" y="48" text-anchor="middle" fill="var(--status)" font-size="9.5" font-weight="700" font-family="JetBrains Mono">ERP CSV EXPORT</text>
+          </g>
+          <g class="lang-pt">
+            <text x="426" y="48" text-anchor="middle" fill="var(--status)" font-size="9.5" font-weight="700" font-family="JetBrains Mono">EXPORTAR ERP CSV</text>
+          </g>
+          <path d="M 276 77 L 314 77 L 314 110 L 352 110" fill="none" stroke="var(--accent)" stroke-width="1.4" />
+          <rect x="352" y="90" width="148" height="40" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3" />
+          <g class="lang-en">
+            <text x="426" y="114" text-anchor="middle" fill="var(--accent)" font-size="9.5" font-weight="700" font-family="JetBrains Mono">HITL QUEUE (0% ERR)</text>
+          </g>
+          <g class="lang-pt">
+            <text x="426" y="114" text-anchor="middle" fill="var(--accent)" font-size="9.2" font-weight="700" font-family="JetBrains Mono">FILA HITL (0% ERRO)</text>
+          </g>
+        </svg>
+      ) : (
+        <div class="vis-checklist font-mono">
+          <div class="chk-row">
+            <span class="chk-ok">●</span>
+            <span><BiText en="CNPJ mod-11 validated" pt="CNPJ mód. 11 validado" /></span>
+          </div>
+          <div class="chk-row">
+            <span class="chk-ok">●</span>
+            <span><BiText en="Idempotent webhooks" pt="Webhooks idempotentes" /></span>
+          </div>
+          <div class="chk-row">
+            <span class="chk-ok">●</span>
+            <span><BiText en="Grounded citations" pt="Citações verificáveis" /></span>
+          </div>
+          <div class="chk-row">
+            <span class="chk-red">●</span>
+            <span><BiText en="0.0% silent writes" pt="0,0% escritas silenciosas" /></span>
+          </div>
+        </div>
+      )}
+    </div>
+
+    <div class="mosaic-caption">
+      <div class="mosaic-caption-top">
+        <Heading class="mosaic-title font-display">
+          <BiText en={item.titulo.en} pt={item.titulo.pt} />
+        </Heading>
+        <span class="mosaic-cat font-mono">
+          <BiText en={item.categoria_label.en} pt={item.categoria_label.pt} />
+          {item.link_opcional && <span class="mosaic-arrow"> ↗</span>}
+        </span>
+      </div>
+      <p class="mosaic-desc">
+        <BiText en={item.legenda.en} pt={item.legenda.pt} />
+      </p>
+    </div>
+  </Wrapper>
+</article>
+
+<style>
+  .mosaic-tile {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--ink);
+    background: var(--bg-panel);
+    overflow: hidden;
+    transition: background-color 0.16s ease, transform 0.16s ease;
+  }
+
+  .mosaic-tile:hover {
+    background: var(--bg-hover);
+    transform: translateY(-2px);
+  }
+
+  .span-1x1 { grid-column: span 1; grid-row: span 1; }
+  .span-2x1 { grid-column: span 2; grid-row: span 1; }
+  .span-1x2 { grid-column: span 1; grid-row: span 2; }
+  .span-2x2 { grid-column: span 2; grid-row: span 2; }
+
+  .mosaic-surface {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .mosaic-visual {
+    flex: 1;
+    min-height: 165px;
+    padding: 1.15rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mosaic-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .mosaic-svg {
+    width: 100%;
+    height: 100%;
+    max-height: 185px;
+    color: var(--ink);
+  }
+
+  /* Personal Dossier Card (replaces meta-design poster) */
+  .vis-dossier {
+    width: 100%;
+    height: 100%;
+    min-height: 270px;
+    padding: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+    background: var(--bg-elevated);
+    border: 1px solid var(--line-soft);
+  }
+
+  .dossier-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+  }
+
+  .dossier-bar {
+    width: 36px;
+    height: 4px;
+    background: var(--accent);
+    display: inline-block;
+  }
+
+  .dossier-rows {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .dossier-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px dashed var(--line-soft);
+  }
+
+  .dossier-row:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .dossier-row dt {
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+
+  .dossier-row dd {
+    margin: 0;
+    font-size: 0.75rem;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  .dossier-foot {
+    margin: 0;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--line-soft);
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--status);
+  }
+
+  /* Media Placeholder Visual */
+  .vis-placeholder {
+    width: 100%;
+    height: 100%;
+    min-height: 140px;
+    padding: 1rem;
+    border: 1px dashed var(--line-strong);
+    background: var(--bg-elevated);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .vis-ph-path {
+    font-size: 0.72rem;
+  }
+
+  .vis-ph-hint {
+    margin: 0;
+    font-size: 0.72rem;
+    line-height: 1.5;
+    color: var(--ink-muted);
+  }
+
+  .vis-checklist {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    font-size: 0.74rem;
+    color: var(--ink);
+  }
+
+  .chk-row {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .chk-ok { color: var(--status-bright); font-size: 0.65rem; }
+  .chk-red { color: var(--accent); font-size: 0.65rem; }
+
+  .mosaic-caption {
+    padding: 0.85rem 1rem 0.95rem;
+    border-top: 1px solid var(--line-soft);
+    background: var(--bg-bar);
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .mosaic-caption-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.65rem;
+  }
+
+  .mosaic-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.28rem;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1;
+  }
+
+  .mosaic-cat {
+    font-size: 0.64rem;
+    letter-spacing: 0.05em;
+    color: var(--ink-secondary);
+    white-space: nowrap;
+  }
+
+  .mosaic-arrow {
+    color: var(--accent);
+  }
+
+  .mosaic-desc {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--ink-secondary);
+    line-height: 1.45;
+  }
+
+  @media (max-width: 920px) {
+    .span-2x1,
+    .span-1x2,
+    .span-2x2 {
+      grid-column: span 1;
+      grid-row: span 1;
+    }
+
+    .vis-dossier { min-height: 220px; }
+  }
+</style>

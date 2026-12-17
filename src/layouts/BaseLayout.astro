@@ -1,0 +1,297 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { profile } from '../data/profile';
+import '../styles/global.css';
+
+export interface Props {
+  titleEn: string;
+  titlePt: string;
+  descriptionEn?: string;
+  descriptionPt?: string;
+  activeSection?: 'home' | 'tese' | 'fieldwork' | 'sobre' | 'mosaico';
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+}
+
+const {
+  titleEn,
+  titlePt,
+  descriptionEn = 'João Pedro Araújo Bonfim — Forward Deployed Engineer. Deterministic rules where it matters. AI where it adds value.',
+  descriptionPt = 'João Pedro Araújo Bonfim — Forward Deployed Engineer. Regras determinísticas onde importa. IA onde gera valor.',
+  activeSection = 'home',
+  ogType = 'website',
+  noindex = false,
+} = Astro.props;
+
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://jpdatahive.github.io';
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString();
+const ogImageUrl = `${siteUrl}/og-image.jpg`;
+
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.fullName,
+  alternateName: profile.shortName,
+  jobTitle: 'Forward Deployed Engineer (Applied AI, Automations & Data Apps)',
+  url: siteUrl,
+  email: `mailto:${profile.contacts.email}`,
+  sameAs: [profile.contacts.github, profile.contacts.linkedin],
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Caculé',
+    addressRegion: 'BA',
+    addressCountry: 'BR',
+  },
+  knowsAbout: [
+    'Forward Deployed Engineering',
+    'Applied AI',
+    'Agentic Workflows',
+    'Databricks Apps',
+    'Python',
+    'FastAPI',
+    'Computer Vision',
+    'Playwright Automation',
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en" data-lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={descriptionEn} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Open Graph / LinkedIn / WhatsApp -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="JP // FDE — João Pedro Bonfim" />
+    <meta property="og:title" content={titleEn} />
+    <meta property="og:description" content={descriptionEn} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="João Pedro Bonfim — Deterministic rules where it matters. AI where it adds value." />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="pt_BR" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={titleEn} />
+    <meta name="twitter:description" content={descriptionEn} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Icons & Theme Color -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <meta name="theme-color" content="#E9E5DA" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#17140F" media="(prefers-color-scheme: dark)" />
+
+    <!-- Typography: Big Shoulders Display + IBM Plex Sans + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <title>{titleEn}</title>
+
+    {activeSection === 'home' && (
+      <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
+    )}
+
+    <!-- Optional Privacy-Friendly Analytics (uncomment after adding your token):
+    <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "YOUR_TOKEN"}'></script>
+    -->
+
+    <!-- Zero-flash initial theme & language hydration -->
+    <script is:inline define:vars={{ titleEn, titlePt, descriptionEn, descriptionPt }}>
+      (function () {
+        const root = document.documentElement;
+        const params = new URLSearchParams(window.location.search);
+        const queryLang = params.get('lang');
+        const savedLang = localStorage.getItem('jp-lang');
+        const lang = queryLang === 'pt' || queryLang === 'en'
+          ? queryLang
+          : (savedLang === 'pt' || savedLang === 'en' ? savedLang : 'en');
+
+        const savedTheme = localStorage.getItem('jp-theme');
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = savedTheme === 'dark' || savedTheme === 'light'
+          ? savedTheme
+          : (prefersDark ? 'dark' : 'light');
+
+        root.setAttribute('data-lang', lang);
+        root.setAttribute('lang', lang === 'pt' ? 'pt-BR' : 'en');
+        root.setAttribute('data-theme', theme);
+        document.title = lang === 'pt' ? titlePt : titleEn;
+        const metaDesc = document.querySelector('meta[name="description"]');
+        if (metaDesc) {
+          metaDesc.setAttribute('content', lang === 'pt' ? descriptionPt : descriptionEn);
+        }
+        window.__JP_PAGE_META__ = { titleEn, titlePt, descriptionEn, descriptionPt };
+      })();
+    </script>
+  </head>
+  <body id="top">
+    <a href="#main-content" class="skip-link">
+      <span class="lang-en">Skip to main content</span>
+      <span class="lang-pt">Pular para o conteúdo principal</span>
+    </a>
+
+    <Header activeSection={activeSection} />
+    <main id="main-content" class="page-main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+
+    <script is:inline>
+      (function () {
+        const root = document.documentElement;
+
+        function applyLang(nextLang) {
+          root.setAttribute('data-lang', nextLang);
+          root.setAttribute('lang', nextLang === 'pt' ? 'pt-BR' : 'en');
+          localStorage.setItem('jp-lang', nextLang);
+
+          try {
+            const url = new URL(window.location.href);
+            url.searchParams.set('lang', nextLang);
+            window.history.replaceState({}, '', url.toString());
+          } catch (_) {}
+
+          const meta = window.__JP_PAGE_META__;
+          if (meta) {
+            document.title = nextLang === 'pt' ? meta.titlePt : meta.titleEn;
+            const metaDesc = document.querySelector('meta[name="description"]');
+            if (metaDesc) {
+              metaDesc.setAttribute('content', nextLang === 'pt' ? meta.descriptionPt : meta.descriptionEn);
+            }
+          }
+          window.dispatchEvent(new CustomEvent('jp:lang-change', { detail: { lang: nextLang } }));
+        }
+
+        function applyTheme(nextTheme) {
+          root.setAttribute('data-theme', nextTheme);
+          localStorage.setItem('jp-theme', nextTheme);
+        }
+
+        document.querySelectorAll('[data-lang-toggle]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const current = root.getAttribute('data-lang') || 'en';
+            applyLang(current === 'en' ? 'pt' : 'en');
+          });
+        });
+
+        document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const current = root.getAttribute('data-theme') || 'light';
+            applyTheme(current === 'light' ? 'dark' : 'light');
+          });
+        });
+
+        // Copy email buttons with live bilingual feedback
+        document.querySelectorAll('[data-copy-email]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const email = btn.getAttribute('data-copy-email') || '';
+            if (!email) return;
+            try {
+              await navigator.clipboard.writeText(email);
+            } catch (_) {
+              const ta = document.createElement('textarea');
+              ta.value = email;
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand('copy');
+              document.body.removeChild(ta);
+            }
+            btn.classList.add('is-copied');
+            setTimeout(() => btn.classList.remove('is-copied'), 2200);
+          });
+        });
+
+        // Mobile drawer with Escape + outside click support
+        const mobileBtn = document.querySelector('[data-mobile-toggle]');
+        const drawer = document.getElementById('mobile-drawer');
+        const headerEl = document.querySelector('.site-header');
+
+        function closeDrawer() {
+          if (!drawer || !mobileBtn) return;
+          drawer.setAttribute('hidden', '');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+        }
+
+        if (mobileBtn && drawer) {
+          mobileBtn.addEventListener('click', () => {
+            const isHidden = drawer.hasAttribute('hidden');
+            if (isHidden) {
+              drawer.removeAttribute('hidden');
+              mobileBtn.setAttribute('aria-expanded', 'true');
+            } else {
+              closeDrawer();
+            }
+          });
+
+          drawer.querySelectorAll('[data-mobile-link]').forEach((link) => {
+            link.addEventListener('click', closeDrawer);
+          });
+
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !drawer.hasAttribute('hidden')) {
+              closeDrawer();
+              mobileBtn.focus();
+            }
+          });
+
+          document.addEventListener('click', (e) => {
+            if (!drawer.hasAttribute('hidden') && headerEl && !headerEl.contains(e.target)) {
+              closeDrawer();
+            }
+          });
+        }
+
+        // Scroll spy on Home page
+        if (headerEl && headerEl.getAttribute('data-home') === 'true') {
+          const sectionMap = [
+            { id: 'tese', navKey: 'tese' },
+            { id: 'fieldwork', navKey: 'fieldwork' },
+            { id: 'sobre', navKey: 'sobre' },
+            { id: 'mosaico', navKey: 'mosaico' },
+          ];
+          const sections = sectionMap
+            .map((item) => ({ el: document.getElementById(item.id), navKey: item.navKey }))
+            .filter((item) => item.el);
+          const navLinks = new Map();
+          document.querySelectorAll('.primary-nav [data-nav-key]').forEach((el) => {
+            navLinks.set(el.getAttribute('data-nav-key'), el);
+          });
+
+          if (sections.length > 0 && 'IntersectionObserver' in window) {
+            const observer = new IntersectionObserver(
+              (entries) => {
+                entries.forEach((entry) => {
+                  if (entry.isIntersecting) {
+                    const matched = sections.find((s) => s.el === entry.target);
+                    if (matched) {
+                      navLinks.forEach((link, key) => {
+                        link.classList.toggle('is-active', key === matched.navKey);
+                      });
+                    }
+                  }
+                });
+              },
+              { rootMargin: '-28% 0px -58% 0px', threshold: 0.05 }
+            );
+            sections.forEach((sec) => observer.observe(sec.el));
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>
