@@ -203,39 +203,9 @@ export const profile = {
 
   /**
    * PROVA SOCIAL / RECOMENDAÇÕES
-   * TODO: Substitua os 2 placeholders abaixo por recomendações reais do LinkedIn
-   * (gestores/colegas de Sirtec, NTT Data/Enel/BEES ou WSP USA) e remova `isPlaceholder: true`.
+   * Adicione recomendações reais do LinkedIn aqui quando disponíveis.
    */
-  testimonials: [
-    {
-      id: 'REC.01',
-      isPlaceholder: true,
-      quote: {
-        en: '[PLACEHOLDER] Paste a short, real quote from a manager or stakeholder (e.g., AB InBev / BEES or NTT Data) highlighting operational ownership, speed to adoption, or production reliability.',
-        pt: '[PLACEHOLDER] Cole uma recomendação curta e real de um gestor ou stakeholder (ex.: AB InBev / BEES ou NTT Data) destacando autonomia operacional, adoção do time ou confiabilidade em produção.',
-      },
-      autor: 'Nome do Gestor / Tech Lead',
-      cargo: {
-        en: 'Engineering Manager / Operations Lead',
-        pt: 'Gerente de Engenharia / Líder Operacional',
-      },
-      empresa: 'NTT Data / AB InBev (BEES)',
-    },
-    {
-      id: 'REC.02',
-      isPlaceholder: true,
-      quote: {
-        en: '[PLACEHOLDER] Paste a real quote from Sirtec or Enel describing the proactive OCR audit (~R$ 200k recovery) or Playwright automation impact (~40h/month saved).',
-        pt: '[PLACEHOLDER] Cole uma recomendação real da Sirtec ou Enel descrevendo o impacto da auditoria OCR (~R$ 200 mil recuperados) ou das automações Playwright (~40h/mês economizadas).',
-      },
-      autor: 'Nome do Stakeholder / Par',
-      cargo: {
-        en: 'Innovation Lead / Operations Coordinator',
-        pt: 'Líder de Inovação / Coordenador de Operações',
-      },
-      empresa: 'Sirtec / Enel',
-    },
-  ] as TestimonialItem[],
+  testimonials: [] as TestimonialItem[],
 
   stack: [
     {

@@ -32,7 +32,7 @@ import { profile } from '../data/profile';
       headingLevel="h1"
     />
 
-    <div class="bio-layout">
+    <div class={`bio-layout ${profile.portrait.disponivel ? '' : 'no-portrait'}`}>
       <div class="editorial-spine">
         {profile.about.fullBio.map((p) => (
           <p class="bio-p">
@@ -62,8 +62,8 @@ import { profile } from '../data/profile';
         </div>
       </div>
 
-      <aside class="portrait-col">
-        {profile.portrait.disponivel ? (
+      {profile.portrait.disponivel && (
+        <aside class="portrait-col">
           <figure class="portrait-card">
             <img
               src={profile.portrait.src}
@@ -77,21 +77,8 @@ import { profile } from '../data/profile';
               <span><BiText en={profile.location.en} pt={profile.location.pt} /></span>
             </figcaption>
           </figure>
-        ) : (
-          <div class="portrait-placeholder">
-            <span class="placeholder-tag">
-              <BiText en="PORTRAIT SLOT" pt="SLOT DE FOTO" />
-            </span>
-            <div class="portrait-monogram font-display">JP</div>
-            <p class="portrait-hint font-mono">
-              <BiText en={profile.portrait.placeholderHint.en} pt={profile.portrait.placeholderHint.pt} />
-            </p>
-            <span class="portrait-meta font-mono">
-              <BiText en={profile.location.en} pt={profile.location.pt} />
-            </span>
-          </div>
-        )}
-      </aside>
+        </aside>
+      )}
     </div>
   </section>
 
@@ -148,32 +135,29 @@ import { profile } from '../data/profile';
   </section>
 
   <!-- Social Proof / Recommendations -->
-  <section class="editorial-container sub-section">
-    <h2 class="sub-heading font-display">
-      <BiText en="Field Recommendations" pt="Recomendações de Campo" />
-    </h2>
+  {profile.testimonials.length > 0 && (
+    <section class="editorial-container sub-section">
+      <h2 class="sub-heading font-display">
+        <BiText en="Field Recommendations" pt="Recomendações de Campo" />
+      </h2>
 
-    <div class="rec-grid">
-      {profile.testimonials.map((rec) => (
-        <blockquote class={`rec-card ${rec.isPlaceholder ? 'is-placeholder' : ''}`}>
-          {rec.isPlaceholder && (
-            <span class="placeholder-tag">
-              <BiText en="PLACEHOLDER · LINKEDIN QUOTE" pt="PLACEHOLDER · RECOMENDAÇÃO REAL" />
-            </span>
-          )}
-          <p class="rec-quote">
-            “<BiText en={rec.quote.en} pt={rec.quote.pt} />”
-          </p>
-          <footer class="rec-author font-mono">
-            <strong>{rec.autor}</strong>
-            <span>
-              <BiText en={rec.cargo.en} pt={rec.cargo.pt} /> · {rec.empresa}
-            </span>
-          </footer>
-        </blockquote>
-      ))}
-    </div>
-  </section>
+      <div class="rec-grid">
+        {profile.testimonials.map((rec) => (
+          <blockquote class="rec-card">
+            <p class="rec-quote">
+              “<BiText en={rec.quote.en} pt={rec.quote.pt} />”
+            </p>
+            <footer class="rec-author font-mono">
+              <strong>{rec.autor}</strong>
+              <span>
+                <BiText en={rec.cargo.en} pt={rec.cargo.pt} /> · {rec.empresa}
+              </span>
+            </footer>
+          </blockquote>
+        ))}
+      </div>
+    </section>
+  )}
 
   <!-- Typed Playbook Schema Grid -->
   <section class="editorial-container sub-section">
@@ -222,6 +206,11 @@ import { profile } from '../data/profile';
     grid-template-columns: 1.55fr 0.78fr;
     gap: 2.25rem;
     align-items: start;
+  }
+
+  .bio-layout.no-portrait {
+    grid-template-columns: 1fr;
+    max-width: 72ch;
   }
 
   .bio-p {
