@@ -194,52 +194,54 @@ import BiText from './BiText.astro';
         dot: 'dot-red',
         href: '/projetos/agentic-doc-triage',
         en: {
-          meta: 'OPEN-SOURCE BENCHMARK · EVAL-GATED',
+          meta: 'OPEN-SOURCE BENCHMARK · CI EVAL GATE',
           inHeading: 'SYSTEM.CHALLENGE',
           outHeading: 'BENCHMARK.OUTCOME',
           inTag: 'DISCOVERY[ERP_TRIAGE]',
-          outTag: 'EVAL[AGENT_HITL_MCP]',
+          outTag: 'EVAL[AGENT_HITL_CI]',
           input: `{
-  "documents": ["invoice.pdf", "os_scan.jpg"],
+  "documents": ["supplier_invoice.pdf", "messy_po.pdf"],
   "business_rule": "zero silent bad writes into ERP",
-  "checks": ["CNPJ mod-11", "ERP contract match"],
-  "interface": "FastAPI + MCP JSON-RPC 2.0"
+  "checks": ["CNPJ mod-11", "box<->unit math", "SKU & ceiling"],
+  "interface": "FastAPI + Jinja2/HTMX + SQLite"
 }`,
           output: `{
+  "golden_cases": 16,
   "routing_accuracy": 1.00,
   "false_auto_approve": 0.00,
-  "self_correction": "bounded_retry(max=2)",
-  "human_loop": "SQLite HITL review queue",
+  "self_correction": "bounded_retry(max=1)",
+  "human_loop": "HITL review + closed ERP batches",
   "eval_gate": "PASSED"
 }`,
           bars: [
-            { label: 'Eval routing', pct: 100, val: '100.0%', color: 'var(--status-bright)' },
-            { label: 'Safe escalation', pct: 100, val: '100.0%', color: 'var(--ink)' },
+            { label: 'CI eval (16/16)', pct: 100, val: '100.0%', color: 'var(--status-bright)' },
+            { label: 'Issue recall', pct: 100, val: '100.0%', color: 'var(--ink)' },
             { label: 'False approve', pct: 0, val: '0.0%', color: 'var(--accent)' },
           ],
         },
         pt: {
-          meta: 'BENCHMARK OPEN-SOURCE · EVAL GATE',
+          meta: 'BENCHMARK OPEN-SOURCE · EVAL CI',
           inHeading: 'DESAFIO.SISTEMA',
           outHeading: 'RESULTADO.BENCHMARK',
           inTag: 'DESCOBERTA[TRIAGEM_ERP]',
-          outTag: 'EVAL[AGENTE_HITL_MCP]',
+          outTag: 'EVAL[AGENTE_HITL_CI]',
           input: `{
-  "documentos": ["nota_fiscal.pdf", "os_scan.jpg"],
+  "documentos": ["nota_fiscal.pdf", "pedido_desestruturado.pdf"],
   "regra_negocio": "zero escritas incorretas silenciosas no ERP",
-  "validacoes": ["CNPJ mód. 11", "contrato ERP ativo"],
-  "interface": "FastAPI + MCP JSON-RPC 2.0"
+  "validacoes": ["CNPJ mód. 11", "caixa<->unidade", "SKU & teto"],
+  "interface": "FastAPI + Jinja2/HTMX + SQLite"
 }`,
           output: `{
+  "casos_golden": 16,
   "acuracia_roteamento": 1.00,
   "falso_auto_approve": 0.00,
-  "autocorrecao": "retry_limitado(max=2)",
-  "revisao_humana": "fila SQLite HITL",
+  "autocorrecao": "retry_limitado(max=1)",
+  "revisao_humana": "fila HITL + lotes ERP fechados",
   "eval_gate": "APROVADO"
 }`,
           bars: [
-            { label: 'Roteamento (eval)', pct: 100, val: '100,0%', color: 'var(--status-bright)' },
-            { label: 'Escalada segura', pct: 100, val: '100,0%', color: 'var(--ink)' },
+            { label: 'Eval CI (16/16)', pct: 100, val: '100,0%', color: 'var(--status-bright)' },
+            { label: 'Recall alertas', pct: 100, val: '100,0%', color: 'var(--ink)' },
             { label: 'Falso approve', pct: 0, val: '0,0%', color: 'var(--accent)' },
           ],
         },

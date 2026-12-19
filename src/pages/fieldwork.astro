@@ -48,15 +48,21 @@ const mlCount = projects.filter((p) => p.trilha === 'decision-ml').length;
         <button class="filter-btn is-active" data-track-filter="all" aria-pressed="true" type="button">
           <BiText en={`ALL [0${projects.length}]`} pt={`TODOS [0${projects.length}]`} />
         </button>
-        <button class="filter-btn" data-track-filter="production" aria-pressed="false" type="button">
-          <BiText en={`PRODUCTION [0${prodCount}]`} pt={`PRODUÇÃO [0${prodCount}]`} />
-        </button>
-        <button class="filter-btn" data-track-filter="applied-ai" aria-pressed="false" type="button">
-          <BiText en={`APPLIED AI [0${aiCount}]`} pt={`IA APLICADA [0${aiCount}]`} />
-        </button>
-        <button class="filter-btn" data-track-filter="decision-ml" aria-pressed="false" type="button">
-          <BiText en={`DECISION ML [0${mlCount}]`} pt={`ML DE DECISÃO [0${mlCount}]`} />
-        </button>
+        {prodCount > 0 && (
+          <button class="filter-btn" data-track-filter="production" aria-pressed="false" type="button">
+            <BiText en={`PRODUCTION [0${prodCount}]`} pt={`PRODUÇÃO [0${prodCount}]`} />
+          </button>
+        )}
+        {aiCount > 0 && (
+          <button class="filter-btn" data-track-filter="applied-ai" aria-pressed="false" type="button">
+            <BiText en={`APPLIED AI [0${aiCount}]`} pt={`IA APLICADA [0${aiCount}]`} />
+          </button>
+        )}
+        {mlCount > 0 && (
+          <button class="filter-btn" data-track-filter="decision-ml" aria-pressed="false" type="button">
+            <BiText en={`DECISION ML [0${mlCount}]`} pt={`ML DE DECISÃO [0${mlCount}]`} />
+          </button>
+        )}
       </div>
       <span class="catalog-count font-mono" data-systems-count>
         {projects.length} / {projects.length}
