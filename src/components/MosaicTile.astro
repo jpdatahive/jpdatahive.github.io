@@ -132,20 +132,6 @@ const wrapperProps = item.link_opcional ? { href: item.link_opcional } : {};
           <text x="34" y="143" fill="var(--ink-muted)" font-size="8" font-family="JetBrains Mono">V1</text>
           <text x="220" y="143" fill="currentColor" font-size="8" font-weight="600" font-family="JetBrains Mono">V5</text>
         </svg>
-      ) : item.midia.visual === 'media-placeholder' ? (
-        <div class="vis-placeholder font-mono">
-          <span class="placeholder-tag">
-            <BiText en="REAL ASSET SLOT" pt="SLOT DE MÍDIA REAL" />
-          </span>
-          {item.midia.placeholderFile && (
-            <code class="vis-ph-path">{item.midia.placeholderFile}</code>
-          )}
-          {item.midia.placeholderHint && (
-            <p class="vis-ph-hint">
-              <BiText en={item.midia.placeholderHint.en} pt={item.midia.placeholderHint.pt} />
-            </p>
-          )}
-        </div>
       ) : item.midia.visual === 'decision-tree' ? (
         <svg viewBox="0 0 520 154" class="mosaic-svg" role="img" aria-label="HITL Routing Graph">
           <rect x="20" y="56" width="114" height="42" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.2" />
@@ -334,32 +320,6 @@ const wrapperProps = item.link_opcional ? { href: item.link_opcional } : {};
     font-size: 0.68rem;
     font-weight: 600;
     color: var(--status);
-  }
-
-  /* Media Placeholder Visual */
-  .vis-placeholder {
-    width: 100%;
-    height: 100%;
-    min-height: 140px;
-    padding: 1rem;
-    border: 1px dashed var(--line-strong);
-    background: var(--bg-elevated);
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 0.5rem;
-  }
-
-  .vis-ph-path {
-    font-size: 0.72rem;
-  }
-
-  .vis-ph-hint {
-    margin: 0;
-    font-size: 0.72rem;
-    line-height: 1.5;
-    color: var(--ink-muted);
   }
 
   .vis-checklist {

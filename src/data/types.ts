@@ -86,8 +86,6 @@ export interface ProjectItem {
     github?: string;
     /** true quando o código é privado sob NDA corporativo */
     codigo_nda?: boolean;
-    /** true enquanto a URL específica do repo ainda precisa ser preenchida */
-    github_placeholder?: boolean;
     estudo_ou_demo?: string;
     demo_externa?: string;
   };
@@ -115,10 +113,7 @@ export interface MosaicItem {
           | 'ocr-matrix'
           | 'telemetry-grid'
           | 'decision-tree'
-          | 'latency-chart'
-          | 'media-placeholder';
-        placeholderHint?: LocalizedText;
-        placeholderFile?: string;
+          | 'latency-chart';
       }
     | { tipo: 'image'; src: string; alt: LocalizedText };
   link_opcional?: string;
@@ -149,7 +144,6 @@ export interface FaqItem {
 
 export interface TestimonialItem {
   id: string;
-  isPlaceholder?: boolean;
   quote: LocalizedText;
   autor: string;
   cargo: LocalizedText;

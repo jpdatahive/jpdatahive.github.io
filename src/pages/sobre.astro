@@ -244,7 +244,7 @@ import { profile } from '../data/profile';
     color: var(--status);
   }
 
-  /* Portrait Card & Placeholder */
+  /* Portrait Card */
   .portrait-card {
     margin: 0;
     border: 1px solid var(--ink);
@@ -271,40 +271,6 @@ import { profile } from '../data/profile';
 
   .portrait-cap strong {
     color: var(--ink);
-  }
-
-  .portrait-placeholder {
-    border: 1px dashed var(--line-strong);
-    background: var(--bg-panel);
-    padding: 1.25rem;
-    aspect-ratio: 4 / 5;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 0.75rem;
-  }
-
-  .portrait-monogram {
-    font-size: 4.5rem;
-    font-weight: 900;
-    color: var(--ink);
-    opacity: 0.2;
-    text-align: center;
-    line-height: 1;
-  }
-
-  .portrait-hint {
-    margin: 0;
-    font-size: 0.71rem;
-    line-height: 1.5;
-    color: var(--ink-secondary);
-  }
-
-  .portrait-meta {
-    padding-top: 0.65rem;
-    border-top: 1px solid var(--line-soft);
-    font-size: 0.68rem;
-    color: var(--ink-muted);
   }
 
   .sub-heading {
@@ -394,11 +360,6 @@ import { profile } from '../data/profile';
     flex-direction: column;
     justify-content: space-between;
     gap: 1rem;
-  }
-
-  .rec-card.is-placeholder {
-    border-style: dashed;
-    background: var(--bg-panel);
   }
 
   .rec-quote {
@@ -516,11 +477,6 @@ import { profile } from '../data/profile';
     .rec-grid,
     .schema-grid {
       grid-template-columns: 1fr;
-    }
-
-    .portrait-placeholder {
-      aspect-ratio: auto;
-      min-height: 220px;
     }
 
     .schema-cell:nth-child(2n) {

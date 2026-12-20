@@ -114,15 +114,6 @@ const isProd = project.origem === 'production';
       </div>
     </div>
 
-    {project.links.github_placeholder && (
-      <p class="repo-todo font-mono">
-        [PLACEHOLDER] <BiText
-          en={`Verify exact GitHub repository URL (${project.links.github}) in src/data/projects.ts and remove github_placeholder: true.`}
-          pt={`Confirme a URL exata do repositório (${project.links.github}) em src/data/projects.ts e remova github_placeholder: true.`}
-        />
-      </p>
-    )}
-
     <div class="kpi-strip">
       {project.estudo.resultados.map((res) => (
         <div class="kpi-cell">
@@ -543,15 +534,6 @@ const isProd = project.origem === 'production';
     font-size: 0.7rem;
     font-weight: 600;
     color: var(--ink-secondary);
-  }
-
-  .repo-todo {
-    margin: -0.5rem 0 1.35rem;
-    padding: 0.55rem 0.75rem;
-    border: 1px dashed var(--accent);
-    background: var(--accent-soft);
-    font-size: 0.72rem;
-    color: var(--ink);
   }
 
   .tag-row {

@@ -3,7 +3,7 @@ import type { MosaicItem } from './types';
 /**
  * MODULAR MOSAIC REGISTRY — Technical Experiments + Personal Signal
  * 4 featured tiles on Home form a crisp 3x2 bento rectangle (2x1 + 1x2 + 1x1 + 1x1 = 6 cells).
- * All 7 items browsable & filterable on /mosaico.
+ * All 6 items browsable & filterable on /mosaico.
  */
 export const mosaicItems: MosaicItem[] = [
   {
