@@ -16,8 +16,8 @@ export const projects: ProjectItem[] = [
     origem: 'production',
     cliente: 'AB InBev (BEES) via NTT Data',
     titulo: {
-      en: 'Self-Service Databricks Ops App & Agentic ERP Sheets',
-      pt: 'Databricks App Self-Service & Fluxo Agêntico para Planilhas ERP',
+      en: 'Self-Service Databricks Ops App (Batch CNPJ, Contracts & Catalog)',
+      pt: 'Databricks App Self-Service (CNPJ em Lote, Contratos & Catálogo)',
     },
     destaque_home: true,
     ano: '2026',
@@ -26,22 +26,22 @@ export const projects: ProjectItem[] = [
     status: { en: 'PRODUCTION · DAILY USE', pt: 'PRODUÇÃO · USO DIÁRIO' },
     trilha: 'production',
     trilha_label: { en: 'PRODUCTION · CLIENT', pt: 'PRODUÇÃO · CLIENTE' },
-    tags: ['Databricks Apps', 'FastAPI', 'Databricks SQL', 'AI Agents'],
+    tags: ['Databricks Apps', 'FastAPI', 'Databricks SQL', 'Self-Service UI'],
     problema: {
-      en: 'Replaced ~30s manual 1-by-1 CNPJ lookups and risky notebook edits for ~10 support analysts with a self-service batch Databricks App + daily agentic PDF-to-ERP pipelines.',
-      pt: 'Substituiu consultas manuais 1 a 1 (~30s) e edições arriscadas em notebooks para ~10 analistas por um Databricks App self-service em lote + fluxos diários de PDFs para ERP com agentes de IA.',
+      en: 'Replaced 1-by-1 formatted CNPJ lookups (~30s each) and manual store-code copying for ~10 support analysts with a 4-module self-service Databricks App (batch lookup + platform upload export, multi-vendor contract intersection, user-to-CNPJ export, and SKU/EAN/description catalog search).',
+      pt: 'Substituiu consultas manuais 1 a 1 de CNPJ com pontuação obrigatória (~30s cada) e cópia manual de código da loja para ~10 analistas por um Databricks App self-service em 4 módulos (consulta em lote com arquivo pronto de carga, interseção de contratos, exportação por ID de usuário e catálogo por SKU/EAN/descrição).',
     },
     arquitetura: {
-      en: 'FastAPI web layer hosted on Databricks Apps querying Unity Catalog via parameterized Databricks SQL, exporting formatted ERP-ready XLSX files, paired with an agentic document-extraction pipeline with deterministic schema checks.',
-      pt: 'Camada web FastAPI hospedada em Databricks Apps consultando Unity Catalog via Databricks SQL parametrizado, exportando XLSX formatados para ERP, somada a pipeline agêntico de extração documental com validação determinística.',
+      en: 'FastAPI web app hosted on Databricks Apps querying Unity Catalog via parameterized Databricks SQL, normalizing raw CNPJs automatically, separating registered vs. unregistered stores, and exporting platform-ready XLSX/CSV files across 4 operational workflows.',
+      pt: 'Aplicação web FastAPI hospedada em Databricks Apps consultando Unity Catalog via Databricks SQL parametrizado, normalizando CNPJs automaticamente, separando cadastrados vs. não cadastrados e exportando arquivos XLSX/CSV prontos para carga nos 4 fluxos operacionais.',
     },
     metrica: {
-      en: 'Single-record (~30s) → thousands in batch · 10/10 support analysts active daily.',
-      pt: 'Consulta 1 a 1 (~30s) → milhares em lote · 10/10 analistas ativos diariamente.',
+      en: '1-by-1 (~30s) → thousands in batch · 4 self-service modules · 10/10 support analysts active daily.',
+      pt: '1 a 1 (~30s) → milhares em lote · 4 módulos self-service · 10/10 analistas ativos diariamente.',
     },
     metrica_destaque: {
-      en: '1 → 1000s BATCH · 10/10 ANALYSTS DAILY',
-      pt: '1 → MILHARES EM LOTE · 10/10 ANALISTAS/DIA',
+      en: '1 → 1000s BATCH · 4 MODULES · 10/10 OPS DAILY',
+      pt: '1 → MILHARES EM LOTE · 4 MÓDULOS · 10/10 OPS/DIA',
     },
     metrica_label_1: { en: 'Batch Scale', pt: 'Escala em Lote' },
     metrica_val_1: '1 → 1000s',
@@ -53,96 +53,90 @@ export const projects: ProjectItem[] = [
     },
     estudo: {
       contexto: {
-        en: 'Support analysts on AB InBev’s BEES operation ran single-record CNPJ lookups taking ~30 seconds each and occasionally edited raw Databricks notebooks to run ad-hoc queries—creating cluster errors, copy-paste drift, and bottlenecks during peak hours. In parallel, recurring unstructured PDFs and images had to be manually transcribed into standardized ERP spreadsheets.',
-        pt: 'Analistas de suporte na operação BEES (AB InBev) executavam consultas manuais 1 a 1 de CNPJ (~30s cada) e recorriam a edições diretas em notebooks Databricks — gerando falhas de cluster, erros de copiar/colar e gargalos em horários de pico. Em paralelo, PDFs e imagens desestruturados precisavam ser transcritos manualmente para planilhas padronizadas de ERP.',
+        en: 'Around 10 support analysts on AB InBev’s BEES operation constantly needed to look up store CNPJs in an operational platform that neither supported bulk queries nor normalized punctuation (-, /, .). Beyond slow 1-by-1 lookups (~30s each), analysts had to copy a specific store code to add/remove users or update store profiles—and had no native way to intersect multi-vendor contracts, export all CNPJs linked to a user ID, or search products by description and EAN.',
+        pt: 'Cerca de 10 analistas de suporte na operação BEES (AB InBev) precisavam consultar CNPJs de lojas constantemente em uma plataforma que não permitia consultas em massa nem normalizava pontuação (-, /, .). Além da consulta lenta 1 a 1 (~30s), era preciso copiar um código específico da loja para adicionar/remover usuários ou ajustar perfis — e não havia forma nativa de cruzar contratos entre distribuidoras, exportar a base de CNPJs de um usuário ou buscar produtos por descrição e EAN.',
       },
       fronteira_deterministica: [
         {
-          en: 'Parameterized Databricks SQL templates preventing query tampering, SQL injection, and notebook misconfiguration.',
-          pt: 'Templates parametrizados de Databricks SQL impedindo alteração acidental de queries e erros de configuração de cluster.',
+          en: 'Automatic CNPJ normalization (stripping/standardizing punctuation) and parameterized Databricks SQL templates over Unity Catalog, flagging registered vs. unregistered CNPJs explicitly.',
+          pt: 'Normalização automática de CNPJ (removendo/padronizando pontuação) e templates parametrizados de Databricks SQL sobre Unity Catalog, sinalizando explicitamente CNPJs cadastrados vs. não cadastrados.',
         },
         {
-          en: 'Strict column contracts, CNPJ formatting/validation, and deterministic XLSX generation matching ERP upload templates.',
-          pt: 'Contratos estritos de colunas, normalização/validação de CNPJ e geração determinística de XLSX no layout exato do ERP.',
+          en: 'Direct generation of platform-ready upload files (store code, user, linked distributor, add/remove user action) and XLSX/CSV exports of a user ID’s entire CNPJ base.',
+          pt: 'Geração direta de arquivos prontos para subir na plataforma (código da loja, usuário, distribuidora atrelada, ação de adicionar/remover usuário) e exportação em XLSX/CSV de toda a base de CNPJs de um ID de usuário.',
         },
         {
-          en: 'Git + CI/CD release discipline keeping operational tools versioned and reproducible.',
-          pt: 'Disciplina de Git + CI/CD mantendo as ferramentas operacionais versionadas e reproduzíveis.',
+          en: 'Deterministic multi-vendor contract intersection (2+ selected distributors × CNPJ list) and indexed catalog search across SKU, product description, and EAN.',
+          pt: 'Interseção determinística de contratos entre 2+ vendors (distribuidoras) selecionados para uma lista de CNPJs, além de busca no catálogo online por SKU, descrição e EAN.',
         },
       ],
       fronteira_ia: [
         {
-          en: 'Daily agentic workflows extracting heterogeneous fields from unstructured PDFs and operational images into structured rows.',
-          pt: 'Fluxos agênticos diários extraindo campos heterogêneos de PDFs e imagens operacionais para linhas estruturadas.',
-        },
-        {
-          en: 'Confidence flagging so ambiguous documents surface for analyst confirmation before ERP import.',
-          pt: 'Sinalização de confiança para que documentos ambíguos passem por confirmação do analista antes da carga no ERP.',
+          en: 'Intentionally kept 100% deterministic inside the Databricks App — exact store codes, contract intersections, and platform upload schemas require zero ambiguity (while separate daily AI agent workflows handle unstructured PDFs and images).',
+          pt: 'Intencionalmente mantido 100% determinístico dentro do Databricks App — códigos de loja, interseções de contrato e layouts de carga exigem precisão exata (enquanto fluxos agênticos separados tratam PDFs e imagens desestruturados no dia a dia).',
         },
       ],
-      diagrama_ascii: `[~10 Support Analysts · Browser UI]
-                 │ Upload Batch CNPJ List / PDFs
-                 ▼
-┌────────────────────────────────────────┐
-│ Databricks App (FastAPI + Guardrails)  │
-└──────────┬──────────────────┬──────────┘
-           │ Parameterized    │ Unstructured Docs
-           ▼                  ▼
-  [Databricks SQL / UC]  [Agentic Extractor + Schema Check]
-           │                  │
-           └────────┬─────────┘
-                    ▼
-        [Validated ERP-Ready XLSX Download]`,
+      diagrama_ascii: `[~10 Support Analysts · Databricks App UI (4 Modules)]
+   ├── 1. Batch CNPJ Lookup (auto-normalize + registered/unregistered check)
+   ├── 2. Multi-Vendor Contract Intersection (2+ distributors × CNPJs)
+   ├── 3. User ID → Full Linked CNPJ Base Export (XLSX / CSV)
+   └── 4. Online Product Catalog Search (SKU · Description · EAN)
+                         │
+                         ▼
+   [FastAPI Backend + Parameterized Databricks SQL / Unity Catalog]
+                         │
+                         ▼
+   [Platform-Ready Upload File (Store Code, User, Distributor, Action)]`,
       diagrama_svg: {
         light: '/assets/projects/bees-databricks-app-architecture-light.svg',
         dark: '/assets/projects/bees-databricks-app-architecture-dark.svg',
         ptLight: '/assets/projects/bees-databricks-app-architecture-pt-light.svg',
         ptDark: '/assets/projects/bees-databricks-app-architecture-pt-dark.svg',
         alt: {
-          en: 'NDA-safe architecture diagram of the AB InBev (BEES) Self-Service Databricks Ops App and Agentic ERP Sheets pipeline.',
-          pt: 'Diagrama de arquitetura sanitizado sob NDA do Databricks App Self-Service e fluxo agêntico para planilhas ERP na AB InBev (BEES).',
+          en: 'NDA-safe architecture diagram of the AB InBev (BEES) 4-module Self-Service Databricks Ops App: Batch CNPJ upload export, multi-vendor contract intersection, user-to-CNPJ export, and online product catalog search.',
+          pt: 'Diagrama de arquitetura sanitizado sob NDA do Databricks App Self-Service de 4 módulos na AB InBev (BEES): consulta em lote de CNPJs com arquivo de carga, interseção de contratos, exportação por usuário e catálogo online.',
         },
         caption: {
-          en: 'NDA-Safe Architecture — Self-Service UI → FastAPI Databricks App → Unity Catalog SQL & Bounded Agentic Extractor → ERP-Ready XLSX',
-          pt: 'Arquitetura Sanitizada (NDA) — UI Self-Service → FastAPI Databricks App → Unity Catalog SQL & Extrator Agêntico Delimitado → XLSX para ERP',
+          en: 'NDA-Safe Architecture — 4 Self-Service Ops Modules → FastAPI + Parameterized Databricks SQL (Unity Catalog) → Platform-Ready Upload & XLSX/CSV',
+          pt: 'Arquitetura Sanitizada (NDA) — 4 Módulos Self-Service → FastAPI + Databricks SQL Parametrizado (Unity Catalog) → Arquivo de Carga & XLSX/CSV',
         },
       },
       resultados: [
-        { valor: '1 → 1000s', rotulo: { en: 'Records per Batch Run', pt: 'Registros por Execução' } },
+        { valor: '1 → 1000s', rotulo: { en: 'CNPJs per Batch Run', pt: 'CNPJs por Execução' } },
+        { valor: '4', rotulo: { en: 'Self-Service Ops Modules', pt: 'Módulos Self-Service' } },
         { valor: '10 / 10', rotulo: { en: 'Analysts Adopted Daily', pt: 'Analistas em Uso Diário' } },
-        { valor: '~30s → 1x', rotulo: { en: 'Lookup Friction Eliminated', pt: 'Atrito de Consulta Eliminado' } },
         { valor: 'LIVE', rotulo: { en: 'Production Status', pt: 'Status em Produção' } },
       ],
       metodologia_eval: {
         amostra: {
-          en: 'Daily production usage across 10/10 support analysts running batch CNPJ lookups (scaling from 1 record per ~30s to thousands per run) and recurring PDF-to-ERP extractions.',
-          pt: 'Uso diário em produção por 10/10 analistas de suporte executando consultas em lote de CNPJ (de 1 registro a cada ~30s para milhares por execução) e extrações recorrentes de PDFs para ERP.',
+          en: 'Daily production usage across ~10 support analysts running bulk CNPJ lookups, multi-vendor contract intersections, user-base exports, and online catalog searches.',
+          pt: 'Uso diário em produção por ~10 analistas de suporte executando consultas em massa de CNPJ, interseções de contratos entre distribuidoras, exportações por usuário e buscas no catálogo.',
         },
         dataset: {
-          en: 'Live enterprise operational traffic (architecture & metrics anonymized under client NDA).',
-          pt: 'Tráfego operacional corporativo real (arquitetura e métricas sanitizadas sob NDA do cliente).',
+          en: 'Live enterprise Unity Catalog tables (store, contract, user, and product catalog schemas anonymized under client NDA).',
+          pt: 'Tabelas corporativas reais no Unity Catalog (schemas de lojas, contratos, usuários e catálogo sanitizados sob NDA do cliente).',
         },
         trade_offs: [
           {
-            en: 'Chose a focused Databricks App (FastAPI) directly on top of Databricks SQL instead of standing up external cloud infrastructure—cutting security approval time and keeping data inside the client perimeter.',
-            pt: 'Optei por um Databricks App focado (FastAPI) direto sobre Databricks SQL em vez de subir infraestrutura externa — reduzindo o tempo de aprovação de segurança e mantendo os dados no perímetro do cliente.',
+            en: 'Built as a focused Databricks App (FastAPI) directly over Databricks SQL instead of external cloud infrastructure—cutting security approval time and keeping all store/contract data inside the client perimeter.',
+            pt: 'Construído como um Databricks App focado (FastAPI) direto sobre Databricks SQL em vez de subir infraestrutura externa — reduzindo aprovações de segurança e mantendo os dados de lojas/contratos no perímetro do cliente.',
           },
           {
-            en: 'Output remained ERP-ready XLSX rather than direct ERP API writes so analysts keep full auditability and sign-off before ledger ingestion.',
-            pt: 'A saída foi mantida em XLSX pronto para ERP em vez de escrita direta via API para preservar auditabilidade e validação humana antes da carga.',
+            en: 'Generated platform-ready upload files (store code, user, distributor, add/remove action) rather than direct write API calls so analysts retain explicit review and upload control.',
+            pt: 'Optei por gerar arquivos prontos para carga na plataforma (código da loja, usuário, distribuidora, ação adicionar/remover) em vez de escrita direta via API para preservar revisão e controle dos analistas.',
           },
         ],
         limitacoes: [
           {
-            en: 'SQL Warehouse warm-up latency and heterogeneous vendor PDF layouts require deterministic schema checks and analyst confirmation on low-confidence rows before ERP upload.',
-            pt: 'Latência inicial do SQL Warehouse e variações de layout em PDFs de fornecedores exigem checagens determinísticas de schema e confirmação humana em casos ambíguos antes da carga no ERP.',
+            en: 'Initial SQL Warehouse cold-start latency on first morning queries and strict adherence to upstream platform upload column formats require schema regression checks whenever platform templates change.',
+            pt: 'Latência inicial de cold-start do SQL Warehouse nas primeiras consultas do dia e dependência do layout de carga da plataforma exigem checagem de schema sempre que o template muda.',
           },
         ],
       },
       licoes: [
         {
-          en: 'Non-technical analysts should never have to touch notebooks or cluster settings—wrapping SQL in a 1-click self-service interface is what turns a script into a daily product.',
-          pt: 'Analistas não técnicos não deveriam mexer em notebooks ou clusters — encapsular SQL numa interface self-service de 1 clique é o que transforma um script em produto diário.',
+          en: 'Watching analysts copy store codes one by one revealed four high-leverage gaps (batch upload files, vendor contract intersection, user-base export, and catalog search) that turned a single utility into a daily operational hub.',
+          pt: 'Acompanhar os analistas copiando códigos de loja um a um revelou quatro gargalos de alto impacto (carga em lote, interseção de contratos, exportação por usuário e busca de catálogo) que transformaram um utilitário em um hub operacional diário.',
         },
       ],
     },
@@ -165,112 +159,112 @@ export const projects: ProjectItem[] = [
     trilha_label: { en: 'PRODUCTION · CLIENT', pt: 'PRODUÇÃO · CLIENTE' },
     tags: ['Python', 'OpenCV', 'PyTesseract', 'ERP Reconciliation'],
     problema: {
-      en: 'Proactively spotted billing discrepancies across 12 months of tree-pruning services and built an OpenCV + PyTesseract pipeline auditing thousands of watermarked field photos — recovering ~R$ 200k.',
-      pt: 'Identificação proativa de divergências de faturamento em 12 meses de poda e criação de pipeline OpenCV + PyTesseract auditando milhares de fotos com marca d’água — recuperando ~R$ 200 mil.',
+      en: 'Collected 2,000+ pruned-tree field photos stamped with operator measurements and built an OpenCV + PyTesseract pipeline normalizing each image and extracting raw watermark text into Excel for billing recalculation and evidence indexing — recovering ~R$ 200k.',
+      pt: 'Coleta de mais de 2.000 fotos de árvores podadas com marca d’água da medição feita pelo operário e criação de script OpenCV + PyTesseract normalizando as imagens e extraindo o texto bruto para Excel, embasando o recálculo e o repositório de evidências — recuperando ~R$ 200 mil.',
     },
     arquitetura: {
-      en: 'Automated OpenCV image preprocessing (ROI crop, adaptive thresholding, watermark isolation) + PyTesseract OCR extraction + deterministic reconciliation against ERP work orders and billing tables.',
-      pt: 'Pré-processamento OpenCV (recorte de ROI, limiarização adaptativa, isolamento de marca d’água) + extração OCR via PyTesseract + conciliação determinística contra ordens de serviço e tabelas de faturamento do ERP.',
+      en: 'Python batch script iterating across 2,000+ field photos with OpenCV image normalization (negative inversion, B&W/grayscale, thresholding) + PyTesseract raw text extraction into Excel for audited billing recalculation, linked directly to an evidence repository per tree.',
+      pt: 'Script Python em lote iterando por mais de 2.000 fotos com normalização OpenCV (negativo, P&B/escala de cinza, limiarização) + extração OCR do texto bruto via PyTesseract direto para planilha Excel, onde o cálculo corrigido era validado e vinculado ao repositório de evidências por árvore.',
     },
     metrica: {
-      en: '~R$ 200k audited billing recovery · 100% 1-year backlog reconciled · Led to Innovation transfer.',
-      pt: '~R$ 200 mil recuperados (auditado) · 100% do backlog de 1 ano conciliado · Motivou transição para Inovação.',
+      en: '~R$ 200k audited billing recovery · 2,000+ field photos processed · Led to Innovation transfer.',
+      pt: '~R$ 200 mil recuperados (auditado) · 2.000+ fotos de campo processadas · Motivou transição para Inovação.',
     },
     metrica_destaque: {
-      en: '~R$ 200k AUDITED RECOVERY · 100% BACKLOG',
-      pt: '~R$ 200 MIL RECUPERADOS · 100% DO BACKLOG',
+      en: '~R$ 200k AUDITED RECOVERY · 2,000+ PHOTOS',
+      pt: '~R$ 200 MIL RECUPERADOS · 2.000+ FOTOS',
     },
     metrica_label_1: { en: 'Audited Recovery', pt: 'Economia Auditada' },
     metrica_val_1: '~R$ 200k',
-    metrica_label_2: { en: 'Backlog Audited', pt: 'Backlog Auditado' },
-    metrica_val_2: '100% (12m)',
+    metrica_label_2: { en: 'Photos Audited', pt: 'Fotos Auditadas' },
+    metrica_val_2: '2,000+',
     links: {
       codigo_nda: true,
       estudo_ou_demo: '/projetos/sirtec-ocr-field-audit',
     },
     estudo: {
       contexto: {
-        en: 'While working in Planning & Control (PCP) outside IT, I noticed tree-pruning field evidence photos carried stamped watermarks (coordinates, timestamps, service IDs) that were only spot-checked manually. Auditing 12 months of thousands of images by hand was operationally impossible, hiding systematic billing leakage.',
-        pt: 'Atuando em Planejamento e Controle (PCP) fora de TI, notei que fotos de evidência de poda continham marcas d’água (coordenadas, data/hora, IDs de serviço) verificadas apenas por amostragem manual. Auditar 12 meses de milhares de imagens na mão era inviável, ocultando desvios sistemáticos de faturamento.',
+        en: 'While working in Planning & Control (PCP) outside IT, I partnered with field leads to collect over 2,000 photos of pruned trees stamped with watermarks containing the measurement recorded by the field operator. Inspecting 2,000+ images manually to audit a full year of tree-pruning billing was operationally impossible, leaving systematic billing discrepancies unverified.',
+        pt: 'Atuando em Planejamento e Controle (PCP) fora de TI, fiz a coleta junto aos responsáveis de mais de 2.000 fotos de árvores já podadas contendo uma marca d’água com a medição feita pelo operário em campo. Conferir manualmente mais de 2.000 imagens para auditar um ano inteiro de serviços de poda era inviável, deixando divergências sistemáticas de faturamento sem comprovação.',
       },
       fronteira_deterministica: [
         {
-          en: 'Regex & schema validation on extracted timestamps, GPS coordinates, and work-order IDs before cross-joining with ERP billing records.',
-          pt: 'Validação por regex e schema sobre data/hora, coordenadas GPS e IDs extraídos antes do cruzamento com o faturamento do ERP.',
+          en: 'Deterministic spreadsheet reconciliation computing the corrected billing value per tree from the extracted measurements after human review.',
+          pt: 'Conciliação determinística em planilha Excel calculando o valor corrigido por árvore a partir das medições extraídas após análise.',
         },
         {
-          en: 'Explicit discrepancy rules flagging duplicate photos, out-of-window dates, and mismatched service counts for finance sign-off.',
-          pt: 'Regras explícitas de divergência sinalizando fotos duplicadas, datas fora da janela e quantitativos incompatíveis para validação financeira.',
+          en: 'Traceable evidence repository where the final Excel audit sheet pointed directly to each tree’s photo evidence and corrected value for finance sign-off.',
+          pt: 'Repositório rastreável de evidências onde a planilha final apontava diretamente para a foto de cada árvore com o respectivo valor corrigido para aprovação financeira.',
         },
       ],
       fronteira_ia: [
         {
-          en: 'OpenCV preprocessing pipeline (grayscale, contrast enhancement, morphological cleanup) tuned for noisy outdoor field photography.',
-          pt: 'Pipeline de pré-processamento OpenCV (escala de cinza, contraste, limpeza morfológica) calibrado para fotos externas ruidosas de campo.',
+          en: 'OpenCV image normalization script iterating over 2,000+ photos (negative inversion, B&W/grayscale conversion, contrast & thresholding) to isolate watermark text from noisy outdoor backgrounds.',
+          pt: 'Script OpenCV iterando sobre mais de 2.000 fotos aplicando normalização (negativo, P&B, contraste e limiarização) para destacar o texto da marca d’água sobre fundos externos ruidosos.',
         },
         {
-          en: 'PyTesseract OCR targeting watermark regions with confidence scoring to isolate unreadable frames for manual inspection.',
-          pt: 'OCR com PyTesseract focado na região da marca d’água com score de confiança para separar quadros ilegíveis para revisão manual.',
+          en: 'PyTesseract OCR extracting raw watermark text directly into structured Excel rows so analysts could audit measurements at scale.',
+          pt: 'OCR com PyTesseract extraindo o texto bruto da marca d’água diretamente para linhas de uma planilha Excel para análise em escala.',
         },
       ],
-      diagrama_ascii: `[Thousands of Watermarked Field Photos (12m)]
-                      │
-                      ▼
-┌───────────────────────────────────────────┐
-│ OpenCV Preprocess (ROI + Thresholding)    │
-└─────────────────────┬─────────────────────┘
-                      ▼
-┌───────────────────────────────────────────┐
-│ PyTesseract OCR + Confidence Filter       │
-└──────────┬────────────────────┬───────────┘
-           │ High Conf          │ Low Conf
-           ▼                    ▼
- [ERP Billing Join & Audit]  [Manual Check]
-           │
-           ▼
-   [~R$ 200k Discrepancies Verified]`,
+      diagrama_ascii: `[2,000+ Pruned-Tree Photos (Operator Measurement Watermark)]
+                          │
+                          ▼
+┌─────────────────────────────────────────────────────────┐
+│ OpenCV Normalization (Negative, B&W, Contrast/Thresh)   │
+└─────────────────────────┬───────────────────────────────┘
+                          ▼
+┌─────────────────────────────────────────────────────────┐
+│ PyTesseract OCR → Raw Text Extracted Directly to Excel  │
+└─────────────────────────┬───────────────────────────────┘
+                          ▼
+┌─────────────────────────────────────────────────────────┐
+│ Analysis & Corrected Billing Calculation in Excel       │
+└─────────────────────────┬───────────────────────────────┘
+                          ▼
+  [Evidence Repository + Indexed Sheet (~R$ 200k Audited)]`,
       diagrama_svg: {
         light: '/assets/projects/sirtec-ocr-audit-architecture-light.svg',
         dark: '/assets/projects/sirtec-ocr-audit-architecture-dark.svg',
         ptLight: '/assets/projects/sirtec-ocr-audit-architecture-pt-light.svg',
         ptDark: '/assets/projects/sirtec-ocr-audit-architecture-pt-dark.svg',
         alt: {
-          en: 'NDA-safe architecture diagram of the Sirtec Computer Vision & OCR Field Billing Audit pipeline reconciling watermarked photos against ERP billing tables.',
-          pt: 'Diagrama de arquitetura sanitizado sob NDA da auditoria de faturamento em campo com OpenCV e PyTesseract na Sirtec conciliada contra o ERP.',
+          en: 'NDA-safe architecture diagram of the Sirtec Computer Vision & OCR Field Billing Audit pipeline normalizing 2,000+ pruned-tree photos and extracting watermark measurements to Excel and an indexed evidence repository.',
+          pt: 'Diagrama de arquitetura sanitizado sob NDA da auditoria OCR na Sirtec normalizando mais de 2.000 fotos de árvores podadas e extraindo medições da marca d’água para Excel e repositório de evidências.',
         },
         caption: {
-          en: 'NDA-Safe Architecture — Watermarked Field Photos → Local OpenCV + PyTesseract OCR → Deterministic ERP Billing Audit (~R$ 200k)',
-          pt: 'Arquitetura Sanitizada (NDA) — Fotos de Campo com Marca d’Água → OpenCV + PyTesseract Local → Auditoria Determinística no ERP (~R$ 200 mil)',
+          en: 'NDA-Safe Architecture — 2,000+ Pruned-Tree Photos → OpenCV Normalization (Negative/B&W) → PyTesseract Raw Text to Excel → Evidence Repo (~R$ 200k)',
+          pt: 'Arquitetura Sanitizada (NDA) — 2.000+ Fotos de Poda → Normalização OpenCV (Negativo/P&B) → OCR PyTesseract para Excel → Repositório de Evidências (~R$ 200 mil)',
         },
       },
       resultados: [
         { valor: '~R$ 200k', rotulo: { en: 'Audited Financial Recovery', pt: 'Recuperação Financeira Auditada' } },
-        { valor: '100%', rotulo: { en: '1-Year Backlog Covered', pt: 'Cobertura do Backlog (1 Ano)' } },
+        { valor: '2,000+', rotulo: { en: 'Field Photos Processed', pt: 'Fotos de Campo Processadas' } },
         { valor: '4x / 16m', rotulo: { en: 'Career Promotions Triggered', pt: 'Promoções em 16 Meses' } },
       ],
       metodologia_eval: {
         amostra: {
-          en: '100% coverage of a 12-month field archive comprising thousands of watermarked tree-pruning photos reconciled against ERP billing tables.',
-          pt: 'Cobertura de 100% de um acervo de 12 meses com milhares de fotos de poda com marca d’água conciliadas contra tabelas de faturamento no ERP.',
+          en: '2,000+ pruned-tree field photos collected with operational leads over a 12-month period, normalized via OpenCV and extracted into an indexed Excel audit workbook.',
+          pt: 'Mais de 2.000 fotos de árvores podadas coletadas junto aos responsáveis em um recorte de 12 meses, normalizadas via OpenCV e extraídas para planilha Excel de auditoria.',
         },
         dataset: {
-          en: 'Real field operations photographic archive reconciled against corporate ERP billing records (verified by finance).',
-          pt: 'Acervo fotográfico real de operações em campo conciliado contra faturamento no ERP corporativo (validado pelo financeiro).',
+          en: 'Real field operations archive of 2,000+ tree-pruning photos with operator measurement watermarks, linked to an evidence repository and validated by finance.',
+          pt: 'Acervo real de campo com mais de 2.000 fotos de poda contendo marca d’água de medição do operário, vinculadas a repositório de evidências e validadas pelo financeiro.',
         },
         trade_offs: [
           {
-            en: 'Used local OpenCV + PyTesseract instead of paid cloud Vision APIs—achieving zero marginal API cost across thousands of images and running completely inside the company workstation.',
-            pt: 'Optei por OpenCV + PyTesseract locais em vez de APIs pagas de visão em nuvem — custo marginal zero sobre milhares de fotos e execução 100% local.',
+            en: 'Used local OpenCV (negative/B&W normalization) + PyTesseract instead of paid cloud Vision APIs—achieving zero marginal API cost across 2,000+ images on a local workstation.',
+            pt: 'Optei por OpenCV (normalização em negativo/P&B) + PyTesseract locais em vez de APIs pagas em nuvem — custo marginal zero sobre mais de 2.000 fotos rodando localmente.',
           },
           {
-            en: 'Flagged low-confidence OCR rows for human verification rather than auto-contesting invoices, ensuring 100% defensible audit reports.',
-            pt: 'Separei registros de OCR com baixa confiança para checagem humana em vez de contestar notas automaticamente, garantindo relatórios 100% defensáveis.',
+            en: 'Exported raw OCR text straight into Excel for human-verified billing recalculation and paired each row with its evidence file in a shared repository, ensuring 100% defensible audit trails.',
+            pt: 'Exportei o texto bruto do OCR direto para o Excel para recálculo validado e vinculei cada linha ao arquivo de evidência em repositório, garantindo 100% de rastreabilidade na auditoria.',
           },
         ],
         limitacoes: [
           {
-            en: 'Severe glare, rain droplets, or cropped stamps on low-res mobile photos still required a small human review bucket (~5–10% of frames).',
-            pt: 'Reflexo intenso, chuva ou carimbos cortados em fotos móveis de baixa resolução ainda exigiam uma pequena fila de revisão manual (~5–10% dos quadros).',
+            en: 'Severe glare, rain droplets, or low-contrast stamps on mobile field photos still required manual verification of ambiguous rows inside the audit spreadsheet.',
+            pt: 'Reflexo intenso, chuva ou baixo contraste em fotos móveis de campo ainda exigiam conferência manual de linhas ambíguas na planilha de auditoria.',
           },
         ],
       },
@@ -300,100 +294,101 @@ export const projects: ProjectItem[] = [
     trilha_label: { en: 'PRODUCTION · CLIENT', pt: 'PRODUÇÃO · CLIENTE' },
     tags: ['Python', 'Playwright', 'Power BI', 'Excel Automation'],
     problema: {
-      en: 'Mapped repetitive legacy web portal routines with business teams and shipped resilient Python + Playwright pipelines saving ~2h/day (~40h/month), paired with centralized Power BI management dashboards.',
-      pt: 'Mapeamento de rotinas repetitivas em portais legados junto às áreas de negócio e entrega de pipelines resilientes em Python + Playwright economizando ~2h/dia (~40h/mês), somados a dashboards Power BI.',
+      en: 'Built 3+ daily headless Python + Playwright automations consuming structured spreadsheets to execute status updates, attach evidence, and update records across corporate portals — saving ~2h/day (~40h/month) alongside Power BI KPI dashboards.',
+      pt: 'Criação de 3+ automações diárias em Python + Playwright headless lendo planilhas estruturadas para executar alterações de status, anexar evidências e atualizar registros em portais corporativos — economizando ~2h/dia (~40h/mês), somadas a dashboards Power BI.',
     },
     arquitetura: {
-      en: 'Headless Python + Playwright automation pipelines with explicit wait states, retry/error logging, and structured CSV/Excel outputs feeding recurring Power BI executive KPI models.',
-      pt: 'Pipelines Python + Playwright com esperas explícitas, retry/logs estruturados e saídas padronizadas alimentando modelos recorrentes de KPIs executivos em Power BI.',
+      en: 'Structured spreadsheet intake → row-by-row headless Python + Playwright execution (status updates, evidence attachments, form submissions) with explicit waits, retry guards, and per-row execution logs, alongside recurring Power BI KPI models.',
+      pt: 'Ingestão de planilha estruturada → execução linha a linha em Python + Playwright headless (alteração de status, upload de evidências e atualizações em portal) com esperas explícitas, retry e logs por registro, em paralelo a modelos de KPIs em Power BI.',
     },
     metrica: {
-      en: '~2 hours/day (~40h/month) reclaimed for business analysts + centralized KPI visibility.',
-      pt: '~2 horas/dia (~40h/mês) devolvidas aos analistas + visibilidade centralizada de KPIs.',
+      en: '3+ daily portal automations · ~2 hours/day (~40h/month) reclaimed for analysts + centralized Power BI KPIs.',
+      pt: '3+ automações diárias em portais · ~2 horas/dia (~40h/mês) devolvidas aos analistas + KPIs centralizados em Power BI.',
     },
     metrica_destaque: {
-      en: '~40H/MO RECLAIMED · DAILY PIPELINES',
-      pt: '~40H/MÊS ECONOMIZADAS · PIPELINES DIÁRIOS',
+      en: '3+ AUTOMATIONS · ~40H/MO RECLAIMED',
+      pt: '3+ AUTOMAÇÕES · ~40H/MÊS ECONOMIZADAS',
     },
     metrica_label_1: { en: 'Time Reclaimed', pt: 'Tempo Economizado' },
     metrica_val_1: '~40h / mo',
-    metrica_label_2: { en: 'Daily Savings', pt: 'Ganho Diário' },
-    metrica_val_2: '~2h / day',
+    metrica_label_2: { en: 'Daily Pipelines', pt: 'Automações Diárias' },
+    metrica_val_2: '3+ flows',
     links: {
       codigo_nda: true,
       estudo_ou_demo: '/projetos/enel-portal-automation-suite',
     },
     estudo: {
       contexto: {
-        en: 'Business teams spent roughly two hours every day navigating slow corporate web portals, downloading fragmented reports, and manually stitching Excel tables ahead of management reviews.',
-        pt: 'Equipes de negócio gastavam cerca de duas horas por dia navegando em portais corporativos lentos, baixando relatórios fragmentados e consolidando planilhas Excel manualmente para ritos gerenciais.',
+        en: 'Analysts across multiple daily processes spent roughly two hours every day taking structured spreadsheets and manually repeating portal actions record by record—updating statuses, uploading evidence attachments, and filling recurring forms across corporate web portals.',
+        pt: 'Analistas em diferentes processos diários gastavam cerca de duas horas por dia pegando planilhas estruturadas e repetindo ações manuais registro a registro em portais corporativos — alterando status, anexando evidências e atualizando formulários.',
       },
       fronteira_deterministica: [
         {
-          en: 'Explicit Playwright selector contracts, timeout/retry guards, and structured execution logs preventing silent partial downloads.',
-          pt: 'Contratos explícitos de seletores Playwright, guardas de timeout/retry e logs estruturados evitando downloads parciais silenciosos.',
+          en: 'Strict spreadsheet schema validation before execution so missing IDs, invalid statuses, or missing evidence file paths are caught before touching the portal.',
+          pt: 'Validação estrita do schema da planilha antes da execução para barrar IDs ausentes, status inválidos ou caminhos de evidência faltantes antes de abrir o portal.',
         },
         {
-          en: 'Deterministic data-cleaning scripts normalizing portal exports before refreshing Power BI semantic models.',
-          pt: 'Scripts determinísticos de limpeza normalizando exportações dos portais antes da atualização dos modelos semânticos no Power BI.',
+          en: 'Explicit Playwright DOM locators, network-idle waits, retry guards, and per-row audit logs recording success/failure for every processed item across 3+ daily automations.',
+          pt: 'Locators DOM explícitos no Playwright, esperas de rede, guardas de retry e logs auditáveis linha a linha registrando sucesso/erro para cada item nas 3+ automações diárias.',
         },
       ],
       fronteira_ia: [
         {
-          en: 'Intentionally kept 100% deterministic — no LLM needed where structured browser workflows and clean data modeling solve the bottleneck faster and cheaper.',
-          pt: 'Intencionalmente mantido 100% determinístico — sem LLM onde automação estruturada de navegador e modelagem limpa resolvem o gargalo mais rápido e barato.',
+          en: 'Intentionally kept 100% deterministic — no LLM needed where structured spreadsheet inputs and resilient headless browser workflows solve the bottleneck faster and with zero hallucination risk.',
+          pt: 'Intencionalmente mantido 100% determinístico — sem LLM onde planilhas estruturadas e automação headless resiliente resolvem o gargalo mais rápido e sem risco de alucinação.',
         },
       ],
-      diagrama_ascii: `[Legacy Corporate Web Portals]
-              │ Scheduled Python + Playwright
-              ▼
-┌────────────────────────────────────┐
-│ Resilient Scraper + Retry + Logs   │
-└─────────────────┬──────────────────┘
-                  ▼
-┌────────────────────────────────────┐
-│ Normalization & Validation Layer   │
-└─────────────────┬──────────────────┘
-                  ▼
-    [Power BI Executive KPI Suite]`,
+      diagrama_ascii: `[Structured Input Spreadsheet + Evidence Files]
+                      │ Row-by-Row Validation
+                      ▼
+┌─────────────────────────────────────────────┐
+│ 3+ Headless Python + Playwright Automations │
+│ (Status Updates · Evidence Uploads · Forms) │
+└──────────┬───────────────────────┬──────────┘
+           │ Per-Row Result        │ Error / Retry
+           ▼                       ▼
+   [Updated Corporate Portals]  [Per-Row Audit Log]
+           │
+           ▼
+   [Power BI Executive KPI Dashboards (~40h/mo)]`,
       diagrama_svg: {
         light: '/assets/projects/enel-portal-automation-architecture-light.svg',
         dark: '/assets/projects/enel-portal-automation-architecture-dark.svg',
         ptLight: '/assets/projects/enel-portal-automation-architecture-pt-light.svg',
         ptDark: '/assets/projects/enel-portal-automation-architecture-pt-dark.svg',
         alt: {
-          en: 'NDA-safe architecture diagram of the Enel deterministic Python and Playwright web portal automation feeding Power BI executive KPI dashboards.',
-          pt: 'Diagrama de arquitetura sanitizado sob NDA da automação determinística em Python e Playwright na Enel alimentando dashboards Power BI.',
+          en: 'NDA-safe architecture diagram of the Enel deterministic Python and Playwright headless automations consuming structured spreadsheets to execute status updates and evidence uploads across corporate portals.',
+          pt: 'Diagrama de arquitetura sanitizado sob NDA das 3+ automações determinísticas em Python e Playwright headless na Enel lendo planilhas estruturadas para atualizar status e anexar evidências em portais.',
         },
         caption: {
-          en: 'NDA-Safe Architecture — Legacy Portals → Python + Playwright (0 LLMs) → Deterministic Normalization → Power BI Executive KPI Suite',
-          pt: 'Arquitetura Sanitizada (NDA) — Portais Legados → Python + Playwright (0 LLMs) → Normalização Determinística → Suíte de KPIs Power BI',
+          en: 'NDA-Safe Architecture — Structured Spreadsheet → 3+ Headless Playwright Flows (Status Updates & Evidence Uploads) → Portal Execution & Per-Row Logs',
+          pt: 'Arquitetura Sanitizada (NDA) — Planilha Estruturada → 3+ Fluxos Playwright Headless (Status & Evidências) → Execução em Portais & Logs por Linha',
         },
       },
       resultados: [
+        { valor: '3+', rotulo: { en: 'Daily Portal Automations', pt: 'Automações Diárias em Portais' } },
         { valor: '~40h/mo', rotulo: { en: 'Manual Ops Hours Saved', pt: 'Horas Manuais Economizadas' } },
-        { valor: '~2h/day', rotulo: { en: 'Daily Routine Eliminated', pt: 'Rotina Diária Eliminada' } },
         { valor: '0 LLMs', rotulo: { en: 'Pragmatic Deterministic Fit', pt: 'Solução 100% Determinística' } },
       ],
       metodologia_eval: {
         amostra: {
-          en: 'Daily recurring corporate web portal extraction and consolidation routines benchmarked against prior manual analyst execution (~2h/day, ~40h/month saved).',
-          pt: 'Rotinas diárias recorrentes de extração e consolidação em portais corporativos medidas contra a execução manual anterior (~2h/dia, ~40h/mês economizadas).',
+          en: '3+ daily recurring spreadsheet-to-portal automation flows (status updates, evidence uploads, and form updates) benchmarked against prior manual analyst execution (~2h/day, ~40h/month saved).',
+          pt: '3+ fluxos diários recorrentes de planilha para portal (alteração de status, upload de evidências e atualizações) medidos contra a execução manual anterior (~2h/dia, ~40h/mês economizadas).',
         },
         dataset: {
-          en: 'Production corporate portal workflows measured against prior manual baseline timing (~2h/day).',
-          pt: 'Rotinas reais em portais corporativos medidas contra o tempo manual anterior (~2h/dia).',
+          en: 'Production operational spreadsheets executed daily against corporate portals, tracked via per-row execution logs and compared to manual baseline timing (~2h/day).',
+          pt: 'Planilhas operacionais reais executadas diariamente em portais corporativos, rastreadas via logs por registro e comparadas ao tempo manual anterior (~2h/dia).',
         },
         trade_offs: [
           {
-            en: 'Chose Playwright over Selenium/pyautogui for reliable network-idle waits and deterministic DOM locators, dramatically reducing flaky breaks.',
-            pt: 'Escolhi Playwright em vez de Selenium/pyautogui pela confiabilidade de esperas de rede e locators determinísticos no DOM, reduzindo quebras intermitentes.',
+            en: 'Chose headless Playwright over Selenium/pyautogui for reliable network-idle waits, file-upload handling, and deterministic DOM locators across 3+ distinct portal workflows.',
+            pt: 'Escolhi Playwright headless em vez de Selenium/pyautogui pela confiabilidade de esperas de rede, upload de arquivos e locators DOM determinísticos nas 3+ rotinas de portais.',
           },
         ],
         limitacoes: [
           {
-            en: 'Upstream portal DOM changes still require periodic selector maintenance; structured failure alerts ensure rapid fixes instead of stale dashboards.',
-            pt: 'Mudanças no DOM dos portais exigem manutenção eventual de seletores; alertas estruturados de falha garantem correção rápida em vez de dashboards desatualizados.',
+            en: 'Upstream portal DOM changes require periodic selector maintenance; per-row failure logs isolate affected items immediately without silently skipping records.',
+            pt: 'Mudanças no DOM dos portais exigem manutenção eventual de seletores; logs de falha por registro isolam imediatamente os itens afetados sem pular linhas silenciosamente.',
           },
         ],
       },

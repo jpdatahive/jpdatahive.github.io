@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 680" role="img" aria-labelledby="diagram-title diagram-desc">
-  <title id="diagram-title">PROD.02 — Auditoria de Faturamento em Campo com CV &amp; OCR</title>
-  <desc id="diagram-desc">NDA-safe production architecture for Sirtec: OpenCV preprocessing and local PyTesseract OCR over watermarked field photos reconciled deterministically against ERP billing tables, recovering ~R$ 200k.</desc>
+  <title id="diagram-title">PROD.02 — Auditoria OCR de Faturamento em Campo (2.000+ Fotos)</title>
+  <desc id="diagram-desc">NDA-safe production architecture for Sirtec: OpenCV normalization (negative, B&amp;W) and local PyTesseract OCR over 2,000+ pruned-tree photos with operator measurement watermarks, exported to Excel for billing recalculation and linked to an indexed evidence repository (~R$ 200k).</desc>
 
   <defs>
     <style>
@@ -25,14 +25,14 @@
       .group-title { font-family: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif; font-size: 16px; font-weight: 800; fill: #F2F0E8; letter-spacing: 0.6px; }
       .group-title-inv { font-family: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif; font-size: 16px; font-weight: 800; fill: #121211; letter-spacing: 0.6px; }
       .sub-mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 500; fill: #9D9A90; }
-      .node-title { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; font-weight: 700; fill: #F2F0E8; }
-      .node-title-inv { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; font-weight: 700; fill: #121211; }
-      .node-title-ok { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; font-weight: 700; fill: #38C182; }
-      .node-title-red { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; font-weight: 700; fill: #F04757; }
-      .node-detail { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 400; fill: #9D9A90; }
-      .node-detail-inv { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 500; fill: #22221F; }
-      .node-detail-ok { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 500; fill: #38C182; }
-      .node-detail-red { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 500; fill: #F04757; }
+      .node-title { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; font-weight: 700; fill: #F2F0E8; }
+      .node-title-inv { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; font-weight: 700; fill: #121211; }
+      .node-title-ok { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; font-weight: 700; fill: #38C182; }
+      .node-title-red { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; font-weight: 700; fill: #F04757; }
+      .node-detail { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 400; fill: #9D9A90; }
+      .node-detail-inv { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 500; fill: #22221F; }
+      .node-detail-ok { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 500; fill: #38C182; }
+      .node-detail-red { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 500; fill: #F04757; }
       .edge-label { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 600; fill: #F2F0E8; }
       .edge-label-ok { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 700; fill: #38C182; }
       .edge-label-red { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 700; fill: #F04757; }
@@ -58,8 +58,8 @@
 
   <g id="header">
     <rect x="20" y="20" width="1400" height="72" class="topbar" />
-    <text x="44" y="55" class="title-display">PROD.02 // AUDITORIA DE FATURAMENTO CV &amp; OCR (~R$ 200 MIL)</text>
-    <text x="44" y="77" class="sub-mono">SIRTEC SISTEMAS ELÉTRICOS · OPENCV + PYTESSERACT LOCAL · 100% DO BACKLOG DE 12 MESES CONCILIADO</text>
+    <text x="44" y="55" class="title-display">PROD.02 // AUDITORIA OCR DE CAMPO (~R$ 200 MIL)</text>
+    <text x="44" y="77" class="sub-mono">SIRTEC SISTEMAS ELÉTRICOS · 2.000+ FOTOS DE PODA · OPENCV (NEG/P&amp;B) -&gt; EXCEL -&gt; REPO EVIDÊNCIAS</text>
     <rect x="1084" y="39" width="312" height="32" rx="3" class="badge-box" />
     <text x="1240" y="60" text-anchor="middle" class="edge-label">[ NDA-SAFE // AUDITADO ]</text>
   </g>
@@ -68,19 +68,19 @@
     
     <rect x="40" y="112" width="280" height="462" class="group-box" />
     <rect x="40" y="112" width="280" height="34" class="group-hdr" />
-    <text x="54" y="135" class="group-title">01 // ACERVO DE CAMPO</text>
+    <text x="54" y="135" class="group-title">01 // COLETA DE CAMPO</text>
 
     <rect x="344" y="112" width="330" height="462" class="group-box-ai" />
     <rect x="344" y="112" width="330" height="34" class="group-hdr-inv" />
-    <text x="358" y="135" class="group-title-inv">02 // CV &amp; OCR LOCAL</text>
+    <text x="358" y="135" class="group-title-inv">02 // SCRIPT OPENCV &amp; OCR</text>
 
     <rect x="698" y="112" width="330" height="462" class="group-box" />
     <rect x="698" y="112" width="330" height="34" class="group-hdr" />
-    <text x="712" y="135" class="group-title">03 // AUDITORIA DETERMINÍSTICA</text>
+    <text x="712" y="135" class="group-title">03 // ANÁLISE &amp; CÁLCULO EXCEL</text>
 
     <rect x="1052" y="112" width="348" height="462" class="group-box" />
     <rect x="1052" y="112" width="348" height="34" class="group-hdr" />
-    <text x="1066" y="135" class="group-title">04 // VALIDAÇÃO FINANCEIRA</text>
+    <text x="1066" y="135" class="group-title">04 // REPOSITÓRIO DE EVIDÊNCIAS</text>
     
   </g>
 
@@ -88,55 +88,53 @@
     
     <path d="M 300 325 L 364 325" class="arrow-main" marker-end="url(#arr-main)" />
     <path d="M 509 295 L 509 360" class="arrow-main" marker-end="url(#arr-main)" />
-    <path d="M 654 420 L 682 420 L 682 255 L 718 255" class="arrow-ok" marker-end="url(#arr-ok)" />
-    <path d="M 654 450 L 718 450" class="arrow-red" marker-end="url(#arr-red)" />
+    <path d="M 654 420 L 682 420 L 682 255 L 718 255" class="arrow-main" marker-end="url(#arr-main)" />
     <path d="M 863 315 L 863 380" class="arrow-main" marker-end="url(#arr-main)" />
     <path d="M 1008 440 L 1034 440 L 1034 265 L 1072 265" class="arrow-ok" marker-end="url(#arr-ok)" />
-    <path d="M 1008 460 L 1072 460" class="arrow-red" marker-end="url(#arr-red)" />
-    <text x="682" y="242" text-anchor="middle" class="edge-label-ok">ALTA CONF</text>
-    <text x="686" y="472" text-anchor="middle" class="edge-label-red">~5-10%</text>
+    <path d="M 1008 455 L 1072 455" class="arrow-ok" marker-end="url(#arr-ok)" />
     
   </g>
 
   <g id="nodes">
-    <rect x="60" y="260" width="240" height="130" rx="4" class="node-primary" />
-    <text x="76" y="288" class="node-title-inv">1. EVIDÊNCIAS DE CAMPO</text>
-    <text x="76" y="310" class="node-detail-inv">12 meses de poda elétrica</text>
-    <text x="76" y="329" class="node-detail-inv">Milhares de fotos móveis</text>
-    <text x="76" y="348" class="node-detail-inv">Marca d'água GPS + data</text>
+    <rect x="60" y="255" width="240" height="140" rx="4" class="node-primary" />
+    <text x="75" y="281" class="node-title-inv">1. 2.000+ FOTOS DE PODA</text>
+    <text x="75" y="301" class="node-detail-inv">Coleta com responsáveis</text>
+    <text x="75" y="319" class="node-detail-inv">Foto da árvore já podada</text>
+    <text x="75" y="337" class="node-detail-inv">Marca d'água da medição</text>
+    <text x="75" y="355" class="node-detail-inv">Acervo de 12 meses</text>
     <rect x="364" y="175" width="290" height="120" rx="4" class="node-ai" />
-    <text x="380" y="203" class="node-title">2A. PRÉ-PROC. OPENCV</text>
-    <text x="380" y="225" class="node-detail">Recorte ROI da marca d'água</text>
-    <text x="380" y="244" class="node-detail">Contraste + limiarização</text>
-    <text x="380" y="263" class="node-detail">100% local · custo R$ 0</text>
+    <text x="379" y="201" class="node-title">2A. NORMALIZAÇÃO OPENCV</text>
+    <text x="379" y="221" class="node-detail">Itera sobre 2.000+ fotos</text>
+    <text x="379" y="239" class="node-detail">Negativo, P&amp;B e contraste</text>
+    <text x="379" y="257" class="node-detail">100% local · custo R$ 0</text>
     <rect x="364" y="360" width="290" height="120" rx="4" class="node-ai" />
-    <text x="380" y="388" class="node-title">2B. OCR PYTESSERACT</text>
-    <text x="380" y="410" class="node-detail">Extrai GPS, data e ID OS</text>
-    <text x="380" y="429" class="node-detail">Score de confiança/quadro</text>
-    <text x="380" y="448" class="node-detail">Isola quadros ilegíveis</text>
+    <text x="379" y="386" class="node-title">2B. EXTRAÇÃO PYTESSERACT</text>
+    <text x="379" y="406" class="node-detail">Extrai texto bruto da foto</text>
+    <text x="379" y="424" class="node-detail">Grava direto em Excel</text>
+    <text x="379" y="442" class="node-detail">Mantém vínculo p/ arquivo</text>
     <rect x="718" y="195" width="290" height="120" rx="4" class="node-det" />
-    <text x="734" y="223" class="node-title">3A. GATE REGEX &amp; SCHEMA</text>
-    <text x="734" y="245" class="node-detail">Valida datas e coordenadas</text>
-    <text x="734" y="264" class="node-detail">Normaliza IDs de serviço</text>
-    <text x="734" y="283" class="node-detail">Rejeita strings inválidas</text>
+    <text x="733" y="221" class="node-title">3A. PLANILHA DE ANÁLISE</text>
+    <text x="733" y="241" class="node-detail">Medições brutas extraídas</text>
+    <text x="733" y="259" class="node-detail">Conferência de ruídos</text>
+    <text x="733" y="277" class="node-detail">Zero glosa sem revisão</text>
     <rect x="718" y="380" width="290" height="120" rx="4" class="node-det" />
-    <text x="734" y="408" class="node-title">3B. CONCILIAÇÃO ERP</text>
-    <text x="734" y="430" class="node-detail">Cruza tabelas de faturamento</text>
-    <text x="734" y="449" class="node-detail">Detecta fotos duplicadas</text>
-    <text x="734" y="468" class="node-detail">Sinaliza datas fora de janela</text>
-    <rect x="1072" y="195" width="308" height="135" rx="4" class="node-ok" />
-    <text x="1088" y="223" class="node-title-ok">4A. RECUPERAÇÃO AUDITADA</text>
-    <text x="1088" y="245" class="node-detail-ok">~R$ 200 mil validados</text>
-    <text x="1088" y="264" class="node-detail-ok">100% do backlog (12 meses)</text>
-    <text x="1088" y="283" class="node-detail-ok">Dossiê defensável p/ fin.</text>
-    <rect x="1072" y="405" width="308" height="115" rx="4" class="node-warn" />
-    <text x="1088" y="433" class="node-title-red">4B. FILA REVISÃO MANUAL</text>
-    <text x="1088" y="455" class="node-detail-red">Reflexo / chuva / corte</text>
-    <text x="1088" y="474" class="node-detail-red">Checagem humana (~5-10%)</text>
-    <text x="1088" y="493" class="node-detail-red">Zero glosa automática</text>
+    <text x="733" y="406" class="node-title">3B. CÁLCULO CORRIGIDO</text>
+    <text x="733" y="426" class="node-detail">Recalcula valor por árvore</text>
+    <text x="733" y="444" class="node-detail">Cálculo determinístico</text>
+    <text x="733" y="462" class="node-detail">Comparado ao faturado</text>
+    <rect x="1072" y="195" width="308" height="130" rx="4" class="node-ok" />
+    <text x="1087" y="221" class="node-title-ok">4A. REPOSITÓRIO INDEXADO</text>
+    <text x="1087" y="241" class="node-detail-ok">Fotos-evidência no repo</text>
+    <text x="1087" y="259" class="node-detail-ok">Planilha aponta p/ árvore</text>
+    <text x="1087" y="277" class="node-detail-ok">Valor corrigido por item</text>
+    <rect x="1072" y="395" width="308" height="120" rx="4" class="node-ok" />
+    <text x="1087" y="421" class="node-title-ok">4B. ~R$ 200 MIL AUDITADOS</text>
+    <text x="1087" y="441" class="node-detail-ok">Validado pelo financeiro</text>
+    <text x="1087" y="459" class="node-detail-ok">100% rastreável em campo</text>
+    <text x="1087" y="477" class="node-detail-ok">Motivou ida p/ Inovação</text>
   </g>
 
   <g id="legend">
-    <rect x="40" y="594" width="1360" height="46" rx="3" class="legend-box" />    <rect x="60" y="608" width="18" height="18" rx="2" class="node-primary" />    <text x="86" y="621" class="legend-text">ACERVO FOTOGRÁFICO</text>    <rect x="390" y="608" width="18" height="18" rx="2" class="node-ai" />    <text x="416" y="621" class="legend-text">PIPELINE CV + OCR LOCAL</text>    <rect x="720" y="608" width="18" height="18" rx="2" class="node-det" />    <text x="746" y="621" class="legend-text">CONCILIAÇÃO ERP</text>    <rect x="1050" y="608" width="18" height="18" rx="2" class="node-ok" />    <text x="1076" y="621" class="legend-text">RESULTADO AUDITADO</text>
+    <rect x="40" y="594" width="1360" height="46" rx="3" class="legend-box" />    <rect x="60" y="608" width="18" height="18" rx="2" class="node-primary" />    <text x="86" y="621" class="legend-text">2.000+ FOTOS DE CAMPO</text>    <rect x="390" y="608" width="18" height="18" rx="2" class="node-ai" />    <text x="416" y="621" class="legend-text">OPENCV (NEG/P&amp;B) + OCR</text>    <rect x="720" y="608" width="18" height="18" rx="2" class="node-det" />    <text x="746" y="621" class="legend-text">ANÁLISE &amp; CÁLCULO EXCEL</text>    <rect x="1050" y="608" width="18" height="18" rx="2" class="node-ok" />    <text x="1076" y="621" class="legend-text">REPO EVIDÊNCIAS &amp; VALOR</text>
   </g>
 </svg>

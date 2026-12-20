@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 680" role="img" aria-labelledby="diagram-title diagram-desc">
-  <title id="diagram-title">PROD.03 — Automação de Portais Corporativos &amp; KPIs Gerenciais</title>
-  <desc id="diagram-desc">NDA-safe production architecture for Enel: 100% deterministic Python and Playwright pipelines with retry guardrails and structured logs feeding Power BI executive dashboards, saving ~40h/month.</desc>
+  <title id="diagram-title">PROD.03 — Suíte de Automações em Portais (3+ Fluxos Playwright Headless)</title>
+  <desc id="diagram-desc">NDA-safe production architecture for Enel: 3+ daily headless Python and Playwright automations reading structured spreadsheets to execute status updates and evidence uploads across corporate portals, saving ~40h/month alongside Power BI dashboards.</desc>
 
   <defs>
     <style>
@@ -25,14 +25,14 @@
       .group-title { font-family: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif; font-size: 16px; font-weight: 800; fill: #141413; letter-spacing: 0.6px; }
       .group-title-inv { font-family: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif; font-size: 16px; font-weight: 800; fill: #F9F8F3; letter-spacing: 0.6px; }
       .sub-mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 500; fill: #6C6960; }
-      .node-title { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; font-weight: 700; fill: #141413; }
-      .node-title-inv { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; font-weight: 700; fill: #F9F8F3; }
-      .node-title-ok { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; font-weight: 700; fill: #0E7A4B; }
-      .node-title-red { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; font-weight: 700; fill: #D11A2A; }
-      .node-detail { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 400; fill: #6C6960; }
-      .node-detail-inv { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 400; fill: #EAE7DC; }
-      .node-detail-ok { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 500; fill: #0E7A4B; }
-      .node-detail-red { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 500; fill: #D11A2A; }
+      .node-title { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; font-weight: 700; fill: #141413; }
+      .node-title-inv { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; font-weight: 700; fill: #F9F8F3; }
+      .node-title-ok { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; font-weight: 700; fill: #0E7A4B; }
+      .node-title-red { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; font-weight: 700; fill: #D11A2A; }
+      .node-detail { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 400; fill: #6C6960; }
+      .node-detail-inv { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 400; fill: #EAE7DC; }
+      .node-detail-ok { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 500; fill: #0E7A4B; }
+      .node-detail-red { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 500; fill: #D11A2A; }
       .edge-label { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 600; fill: #141413; }
       .edge-label-ok { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 700; fill: #0E7A4B; }
       .edge-label-red { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 700; fill: #D11A2A; }
@@ -58,29 +58,29 @@
 
   <g id="header">
     <rect x="20" y="20" width="1400" height="72" class="topbar" />
-    <text x="44" y="55" class="title-display">PROD.03 // AUTOMAÇÃO DE PORTAIS &amp; SUÍTE DE KPIS</text>
-    <text x="44" y="77" class="sub-mono">ENEL VIA NTT DATA · PYTHON + PLAYWRIGHT 100% DETERMINÍSTICO (0 LLMS) · ~40H/MÊS ECONOMIZADAS</text>
+    <text x="44" y="55" class="title-display">PROD.03 // 3+ AUTOMAÇÕES PLAYWRIGHT HEADLESS</text>
+    <text x="44" y="77" class="sub-mono">ENEL VIA NTT DATA · PLANILHA -&gt; ALTERAÇÃO DE STATUS &amp; EVIDÊNCIAS -&gt; ~40H/MÊS ECONOMIZADAS</text>
     <rect x="1084" y="39" width="312" height="32" rx="3" class="badge-box" />
-    <text x="1240" y="60" text-anchor="middle" class="edge-label">[ 0 LLMS // DETERMINÍSTICO ]</text>
+    <text x="1240" y="60" text-anchor="middle" class="edge-label">[ 0 LLMS // 3+ FLUXOS DIÁRIOS ]</text>
   </g>
 
   <g id="layer-groups">
     
     <rect x="40" y="112" width="290" height="462" class="group-box" />
     <rect x="40" y="112" width="290" height="34" class="group-hdr" />
-    <text x="54" y="135" class="group-title">01 // PORTAIS LEGADOS</text>
+    <text x="54" y="135" class="group-title">01 // ENTRADA ESTRUTURADA</text>
 
     <rect x="354" y="112" width="330" height="462" class="group-box" />
-    <rect x="354" y="112" width="330" height="34" class="group-hdr" />
-    <text x="368" y="135" class="group-title">02 // AUTOMAÇÃO PLAYWRIGHT</text>
+    <rect x="354" y="112" width="330" height="34" class="group-hdr-inv" />
+    <text x="368" y="135" class="group-title-inv">02 // 3+ FLUXOS PLAYWRIGHT</text>
 
     <rect x="708" y="112" width="320" height="462" class="group-box" />
     <rect x="708" y="112" width="320" height="34" class="group-hdr" />
-    <text x="722" y="135" class="group-title">03 // NORMALIZAÇÃO DE DADOS</text>
+    <text x="722" y="135" class="group-title">03 // AÇÕES NOS PORTAIS</text>
 
     <rect x="1052" y="112" width="348" height="462" class="group-box" />
     <rect x="1052" y="112" width="348" height="34" class="group-hdr" />
-    <text x="1066" y="135" class="group-title">04 // SUÍTE BI EXECUTIVA</text>
+    <text x="1066" y="135" class="group-title">04 // LOGS &amp; POWER BI</text>
     
   </g>
 
@@ -88,52 +88,53 @@
     
     <path d="M 310 315 L 374 315" class="arrow-main" marker-end="url(#arr-main)" />
     <path d="M 664 255 L 728 255" class="arrow-main" marker-end="url(#arr-main)" />
-    <path d="M 664 435 L 728 435" class="arrow-red" marker-end="url(#arr-red)" />
+    <path d="M 664 435 L 728 435" class="arrow-main" marker-end="url(#arr-main)" />
     <path d="M 1008 255 L 1072 255" class="arrow-ok" marker-end="url(#arr-ok)" />
     <path d="M 1008 435 L 1072 435" class="arrow-red" marker-end="url(#arr-red)" />
-    <text x="696" y="424" text-anchor="middle" class="edge-label-red">DOM</text>
+    <text x="1040" y="424" text-anchor="middle" class="edge-label-red">ERRO</text>
     
   </g>
 
   <g id="nodes">
-    <rect x="60" y="250" width="250" height="130" rx="4" class="node-primary" />
-    <text x="76" y="278" class="node-title-inv">1. PORTAIS CORPORATIVOS</text>
-    <text x="76" y="300" class="node-detail-inv">Portais web legados lentos</text>
-    <text x="76" y="319" class="node-detail-inv">Relatórios diários dispersos</text>
-    <text x="76" y="338" class="node-detail-inv">Rotina manual: ~2h/dia</text>
+    <rect x="60" y="245" width="250" height="140" rx="4" class="node-primary" />
+    <text x="75" y="271" class="node-title-inv">1. PLANILHA ESTRUTURADA</text>
+    <text x="75" y="291" class="node-detail-inv">Dados estruturados/dia</text>
+    <text x="75" y="309" class="node-detail-inv">IDs alvo e novos status</text>
+    <text x="75" y="327" class="node-detail-inv">Arquivos de evidência</text>
+    <text x="75" y="345" class="node-detail-inv">Checagem pré-execução</text>
     <rect x="374" y="195" width="290" height="125" rx="4" class="node-det" />
-    <text x="390" y="223" class="node-title">2A. PYTHON + PLAYWRIGHT</text>
-    <text x="390" y="245" class="node-detail">Execução headless agendada</text>
-    <text x="390" y="264" class="node-detail">Esperas explícitas de rede</text>
-    <text x="390" y="283" class="node-detail">Locators DOM determinísticos</text>
+    <text x="389" y="221" class="node-title">2A. PLAYWRIGHT HEADLESS</text>
+    <text x="389" y="241" class="node-detail">3+ processos diários</text>
+    <text x="389" y="259" class="node-detail">Executa registro a registro</text>
+    <text x="389" y="277" class="node-detail">100% determinístico (0 LLMs)</text>
     <rect x="374" y="380" width="290" height="115" rx="4" class="node-det" />
-    <text x="390" y="408" class="node-title">2B. RETRY &amp; GUARDRAILS</text>
-    <text x="390" y="430" class="node-detail">Políticas de timeout/retry</text>
-    <text x="390" y="449" class="node-detail">Evita downloads parciais</text>
-    <text x="390" y="468" class="node-detail">Logs estruturados de falha</text>
+    <text x="389" y="406" class="node-title">2B. GUARDRAILS &amp; RETRY</text>
+    <text x="389" y="426" class="node-detail">Esperas explícitas de DOM</text>
+    <text x="389" y="444" class="node-detail">Política de retry seguro</text>
+    <text x="389" y="462" class="node-detail">Isola linhas com erro</text>
     <rect x="728" y="195" width="280" height="125" rx="4" class="node-det" />
-    <text x="744" y="223" class="node-title">3A. LIMPEZA &amp; VALIDAÇÃO</text>
-    <text x="744" y="245" class="node-detail">Padroniza CSV/Excel</text>
-    <text x="744" y="264" class="node-detail">Checagem de schema/linhas</text>
-    <text x="744" y="283" class="node-detail">100% determinístico (0 LLMs)</text>
-    <rect x="728" y="380" width="280" height="115" rx="4" class="node-warn" />
-    <text x="744" y="408" class="node-title-red">3B. ALERTAS DE FALHA</text>
-    <text x="744" y="430" class="node-detail-red">Sinaliza quebra de seletor</text>
-    <text x="744" y="449" class="node-detail-red">Correção rápida de DOM</text>
-    <text x="744" y="468" class="node-detail-red">Bloqueia dado defasado</text>
+    <text x="743" y="221" class="node-title">3A. STATUS &amp; EVIDÊNCIAS</text>
+    <text x="743" y="241" class="node-detail">Altera status no portal</text>
+    <text x="743" y="259" class="node-detail">Anexa evidências/arquivos</text>
+    <text x="743" y="277" class="node-detail">Preenche formulários</text>
+    <rect x="728" y="380" width="280" height="115" rx="4" class="node-det" />
+    <text x="743" y="406" class="node-title">3B. CONFERÊNCIA LINHA</text>
+    <text x="743" y="426" class="node-detail">Confirma resposta portal</text>
+    <text x="743" y="444" class="node-detail">Detecta mudança de DOM</text>
+    <text x="743" y="462" class="node-detail">Zero linha pulada</text>
     <rect x="1072" y="195" width="308" height="130" rx="4" class="node-ok" />
-    <text x="1088" y="223" class="node-title-ok">4A. DASHBOARDS POWER BI</text>
-    <text x="1088" y="245" class="node-detail-ok">KPIs gerenciais unificados</text>
-    <text x="1088" y="264" class="node-detail-ok">~40h/mês salvas (~2h/dia)</text>
-    <text x="1088" y="283" class="node-detail-ok">Zero risco de alucinação</text>
-    <rect x="1072" y="380" width="308" height="115" rx="4" class="node-det" />
-    <text x="1088" y="408" class="node-title">4B. MANUTENÇÃO OPS</text>
-    <text x="1088" y="430" class="node-detail">Diagnóstico claro de erros</text>
-    <text x="1088" y="449" class="node-detail">Ritos gerenciais confiáveis</text>
-    <text x="1088" y="468" class="node-detail">Repositório Python limpo</text>
+    <text x="1087" y="221" class="node-title-ok">4A. ~40H/MÊS + POWER BI</text>
+    <text x="1087" y="241" class="node-detail-ok">~2h/dia economizadas</text>
+    <text x="1087" y="259" class="node-detail-ok">3+ automações em uso diário</text>
+    <text x="1087" y="277" class="node-detail-ok">Dashboards gerenciais BI</text>
+    <rect x="1072" y="380" width="308" height="115" rx="4" class="node-warn" />
+    <text x="1087" y="406" class="node-title-red">4B. LOG POR REGISTRO</text>
+    <text x="1087" y="426" class="node-detail-red">Status sucesso/erro/linha</text>
+    <text x="1087" y="444" class="node-detail-red">Manutenção rápida seletor</text>
+    <text x="1087" y="462" class="node-detail-red">Rastreabilidade completa</text>
   </g>
 
   <g id="legend">
-    <rect x="40" y="594" width="1360" height="46" rx="3" class="legend-box" />    <rect x="60" y="608" width="18" height="18" rx="2" class="node-primary" />    <text x="86" y="621" class="legend-text">PORTAIS ORIGEM LEGADOS</text>    <rect x="390" y="608" width="18" height="18" rx="2" class="node-det" />    <text x="416" y="621" class="legend-text">CÓDIGO 100% DETERMINÍSTICO</text>    <rect x="720" y="608" width="18" height="18" rx="2" class="node-warn" />    <text x="746" y="621" class="legend-text">ALERTA DE FALHA / DOM</text>    <rect x="1050" y="608" width="18" height="18" rx="2" class="node-ok" />    <text x="1076" y="621" class="legend-text">RESULTADO BI EM PRODUÇÃO</text>
+    <rect x="40" y="594" width="1360" height="46" rx="3" class="legend-box" />    <rect x="60" y="608" width="18" height="18" rx="2" class="node-primary" />    <text x="86" y="621" class="legend-text">PLANILHA ESTRUTURADA</text>    <rect x="390" y="608" width="18" height="18" rx="2" class="node-det" />    <text x="416" y="621" class="legend-text">PLAYWRIGHT HEADLESS (0 LLMS)</text>    <rect x="720" y="608" width="18" height="18" rx="2" class="node-warn" />    <text x="746" y="621" class="legend-text">LOGS DE ERRO POR LINHA</text>    <rect x="1050" y="608" width="18" height="18" rx="2" class="node-ok" />    <text x="1076" y="621" class="legend-text">RESULTADO PRODUÇÃO + BI</text>
   </g>
 </svg>

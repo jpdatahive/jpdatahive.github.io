@@ -99,13 +99,13 @@ export const profile = {
       organizacao: 'NTT Data Europe & LATAM',
       local: { en: 'Remote', pt: 'Remoto' },
       resumo: {
-        en: 'Built self-service Databricks Apps (FastAPI + Databricks SQL) for ~10 support analysts to run batch CNPJ lookups, plus daily AI agent workflows producing validated ERP-ready spreadsheets.',
-        pt: 'Desenvolvimento de Databricks Apps self-service (FastAPI + Databricks SQL) para ~10 analistas realizarem consultas em lote de CNPJ, além de fluxos diários com agentes de IA gerando planilhas validadas para ERP.',
+        en: 'Built a 4-module self-service Databricks App (FastAPI + Databricks SQL) for ~10 support analysts (batch CNPJ lookup + upload files, multi-vendor contract intersection, user-base export, and catalog search), plus daily AI agent workflows.',
+        pt: 'Desenvolvimento de Databricks App self-service em 4 módulos (FastAPI + Databricks SQL) para ~10 analistas (CNPJ em lote com arquivo de carga, interseção de contratos, exportação por usuário e catálogo online), além de fluxos diários com agentes de IA.',
       },
       destaques: [
         {
-          en: 'Partnered with ~10 support analysts to replace ~30s single-record CNPJ lookups and manual notebook edits with self-service Databricks Apps (FastAPI + Databricks SQL) handling thousands of records in batch.',
-          pt: 'Parceria direta com ~10 analistas de suporte para substituir consultas manuais 1 a 1 (~30s) e edições em notebooks por Databricks Apps self-service (FastAPI + Databricks SQL) processando milhares de registros em lote.',
+          en: 'Partnered with ~10 support analysts to replace 1-by-1 formatted CNPJ lookups and manual store-code copying with a 4-module Databricks App (batch lookup + platform upload export, 2+ vendor contract intersection, user-to-CNPJ XLSX/CSV export, and SKU/EAN/description catalog search).',
+          pt: 'Parceria direta com ~10 analistas de suporte para substituir consultas manuais 1 a 1 de CNPJ e cópia de código da loja por um Databricks App em 4 módulos (consulta em lote com arquivo de carga, interseção de contratos entre 2+ distribuidoras, exportação XLSX/CSV por usuário e catálogo por SKU/EAN/descrição).',
         },
         {
           en: 'Built daily-use AI agent workflows converting unstructured PDFs and images into validated, standardized ERP-ready spreadsheets.',
@@ -131,13 +131,13 @@ export const profile = {
       organizacao: 'NTT Data Europe & LATAM',
       local: { en: 'Remote', pt: 'Remoto' },
       resumo: {
-        en: 'Mapped repetitive corporate web portal workflows and built Python + Playwright automations saving ~2h/day (~40h/month), alongside management Power BI dashboards.',
-        pt: 'Mapeamento de rotinas repetitivas em portais corporativos e criação de automações Python + Playwright economizando ~2h/dia (~40h/mês), junto a dashboards gerenciais em Power BI.',
+        en: 'Built 3+ daily headless Python + Playwright automations executing status updates and evidence uploads from structured spreadsheets (~2h/day / ~40h/month saved), alongside management Power BI dashboards.',
+        pt: 'Criação de 3+ automações diárias em Python + Playwright headless executando alterações de status e upload de evidências a partir de planilhas estruturadas (~2h/dia / ~40h/mês salvas), junto a dashboards gerenciais em Power BI.',
       },
       destaques: [
         {
-          en: 'Mapped repetitive portal workflows with business teams and shipped Python + Playwright pipelines saving ~2 hours/day (~40 hours/month).',
-          pt: 'Mapeamento de rotinas repetitivas em portais junto às áreas de negócio e entrega de pipelines Python + Playwright economizando ~2 horas/dia (~40 horas/mês).',
+          en: 'Built 3+ headless Python + Playwright automations reading structured spreadsheets to perform status updates, evidence attachments, and portal updates across daily analyst processes (~2 hours/day / ~40 hours/month saved).',
+          pt: 'Criação de 3+ automações em Python + Playwright headless lendo planilhas estruturadas para realizar alterações de status, adição de evidências e atualizações em portais nos processos diários dos analistas (~2h/dia / ~40h/mês salvas).',
         },
         {
           en: 'Built and maintained Power BI and Excel dashboards centralizing KPIs for recurring management reviews.',
@@ -164,8 +164,8 @@ export const profile = {
       },
       destaques: [
         {
-          en: 'Identified billing discrepancies across a year of tree-pruning services and built a Computer Vision & OCR audit pipeline (Python, OpenCV, PyTesseract) over thousands of watermarked field photos — recovering ~R$ 200k and leading to a move into Innovation.',
-          pt: 'Identificação de divergências de faturamento em 1 ano de serviços de poda e criação de pipeline de Visão Computacional & OCR (Python, OpenCV, PyTesseract) sobre milhares de fotos com marca d’água — recuperando ~R$ 200 mil e motivando a transição para Inovação.',
+          en: 'Collected 2,000+ pruned-tree field photos stamped with operator measurements and built an OpenCV + PyTesseract pipeline normalizing each image (negative/B&W) and extracting raw text into Excel for billing recalculation and evidence indexing — recovering ~R$ 200k and leading to a move into Innovation.',
+          pt: 'Coleta de mais de 2.000 fotos de árvores podadas com marca d’água de medição do operário e criação de pipeline OpenCV + PyTesseract normalizando as imagens (negativo/P&B) e extraindo o texto bruto para Excel para recálculo e indexação de evidências — recuperando ~R$ 200 mil e motivando a transição para Inovação.',
         },
         {
           en: 'Built a geospatial Django web app plotting ERP work orders on an interactive map for field planning, plus a YOLOv8 PPE safety compliance PoC across ~5 crews.',

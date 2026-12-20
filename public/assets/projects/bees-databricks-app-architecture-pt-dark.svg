@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 680" role="img" aria-labelledby="diagram-title diagram-desc">
-  <title id="diagram-title">PROD.01 — Databricks App Self-Service &amp; Fluxo Agêntico ERP</title>
-  <desc id="diagram-desc">NDA-safe production architecture for AB InBev (BEES): FastAPI Databricks App querying Unity Catalog in batch and agentic PDF extraction with deterministic schema validation outputting ERP-ready XLSX.</desc>
+  <title id="diagram-title">PROD.01 — Databricks App Self-Service (4 Módulos)</title>
+  <desc id="diagram-desc">NDA-safe production architecture for AB InBev (BEES): 4-module FastAPI Databricks App querying Unity Catalog via parameterized Databricks SQL for batch CNPJ lookups, multi-vendor contract intersection, user-to-CNPJ exports, and online product catalog search.</desc>
 
   <defs>
     <style>
@@ -25,14 +25,14 @@
       .group-title { font-family: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif; font-size: 16px; font-weight: 800; fill: #F2F0E8; letter-spacing: 0.6px; }
       .group-title-inv { font-family: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif; font-size: 16px; font-weight: 800; fill: #121211; letter-spacing: 0.6px; }
       .sub-mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 500; fill: #9D9A90; }
-      .node-title { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; font-weight: 700; fill: #F2F0E8; }
-      .node-title-inv { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; font-weight: 700; fill: #121211; }
-      .node-title-ok { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; font-weight: 700; fill: #38C182; }
-      .node-title-red { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; font-weight: 700; fill: #F04757; }
-      .node-detail { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 400; fill: #9D9A90; }
-      .node-detail-inv { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 500; fill: #22221F; }
-      .node-detail-ok { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 500; fill: #38C182; }
-      .node-detail-red { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 500; fill: #F04757; }
+      .node-title { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; font-weight: 700; fill: #F2F0E8; }
+      .node-title-inv { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; font-weight: 700; fill: #121211; }
+      .node-title-ok { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; font-weight: 700; fill: #38C182; }
+      .node-title-red { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; font-weight: 700; fill: #F04757; }
+      .node-detail { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 400; fill: #9D9A90; }
+      .node-detail-inv { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 500; fill: #22221F; }
+      .node-detail-ok { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 500; fill: #38C182; }
+      .node-detail-red { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 500; fill: #F04757; }
       .edge-label { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 600; fill: #F2F0E8; }
       .edge-label-ok { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 700; fill: #38C182; }
       .edge-label-red { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 700; fill: #F04757; }
@@ -58,89 +58,101 @@
 
   <g id="header">
     <rect x="20" y="20" width="1400" height="72" class="topbar" />
-    <text x="44" y="55" class="title-display">PROD.01 // DATABRICKS APP &amp; FLUXO AGÊNTICO ERP</text>
-    <text x="44" y="77" class="sub-mono">AB INBEV (BEES) · ARQUITETURA SANITIZADA SOB NDA · 1 -&gt; MILHARES EM LOTE · 10/10 ANALISTAS/DIA</text>
+    <text x="44" y="55" class="title-display">PROD.01 // DATABRICKS APP SELF-SERVICE (4 MÓDULOS)</text>
+    <text x="44" y="77" class="sub-mono">AB INBEV (BEES) · CNPJ EM LOTE + CONTRATOS + BASE USUÁRIO + CATÁLOGO · 10/10 ANALISTAS/DIA</text>
     <rect x="1084" y="39" width="312" height="32" rx="3" class="badge-box" />
-    <text x="1240" y="60" text-anchor="middle" class="edge-label">[ NDA-SAFE // PRODUÇÃO ]</text>
+    <text x="1240" y="60" text-anchor="middle" class="edge-label">[ 100% DETERMINÍSTICO // PROD ]</text>
   </g>
 
   <g id="layer-groups">
     
-    <rect x="40" y="112" width="290" height="462" class="group-box" />
-    <rect x="40" y="112" width="290" height="34" class="group-hdr" />
-    <text x="54" y="135" class="group-title">01 // ENTRADA SELF-SERVICE</text>
+    <rect x="40" y="112" width="340" height="462" class="group-box" />
+    <rect x="40" y="112" width="340" height="34" class="group-hdr" />
+    <text x="54" y="135" class="group-title">01 // 4 MÓDULOS SELF-SERVICE</text>
 
-    <rect x="354" y="112" width="320" height="462" class="group-box" />
-    <rect x="354" y="112" width="320" height="34" class="group-hdr" />
-    <text x="368" y="135" class="group-title">02 // CAMADA DATABRICKS APP</text>
+    <rect x="404" y="112" width="300" height="462" class="group-box" />
+    <rect x="404" y="112" width="300" height="34" class="group-hdr" />
+    <text x="418" y="135" class="group-title">02 // FASTAPI + NORMALIZAÇÃO</text>
 
-    <rect x="698" y="112" width="340" height="462" class="group-box-ai" />
-    <rect x="698" y="112" width="340" height="34" class="group-hdr-inv" />
-    <text x="712" y="135" class="group-title-inv">03 // EXECUÇÃO SQL &amp; AGÊNTICA</text>
+    <rect x="728" y="112" width="300" height="462" class="group-box" />
+    <rect x="728" y="112" width="300" height="34" class="group-hdr-inv" />
+    <text x="742" y="135" class="group-title-inv">03 // DATABRICKS SQL / UC</text>
 
-    <rect x="1062" y="112" width="338" height="462" class="group-box" />
-    <rect x="1062" y="112" width="338" height="34" class="group-hdr" />
-    <text x="1076" y="135" class="group-title">04 // SAÍDA VALIDADA ERP</text>
+    <rect x="1052" y="112" width="348" height="462" class="group-box" />
+    <rect x="1052" y="112" width="348" height="34" class="group-hdr" />
+    <text x="1066" y="135" class="group-title">04 // SAÍDAS PRONTAS P/ CARGA</text>
     
   </g>
 
   <g id="connectors">
     
-    <path d="M 310 255 L 374 255" class="arrow-main" marker-end="url(#arr-main)" />
-    <path d="M 310 445 L 374 445" class="arrow-main" marker-end="url(#arr-main)" />
-    <path d="M 654 255 L 718 255" class="arrow-main" marker-end="url(#arr-main)" />
-    <path d="M 654 445 L 718 445" class="arrow-main" marker-end="url(#arr-main)" />
-    <path d="M 1018 255 L 1082 255" class="arrow-ok" marker-end="url(#arr-ok)" />
-    <path d="M 1018 445 L 1050 445 L 1050 285 L 1082 285" class="arrow-ok" marker-end="url(#arr-ok)" />
-    <path d="M 1018 475 L 1082 475" class="arrow-red" marker-end="url(#arr-red)" />
-    <text x="1050" y="466" text-anchor="middle" class="edge-label-red">BAIXA CONF</text>
+    <path d="M 360 205 L 392 205 L 392 275 L 424 275" class="arrow-main" marker-end="url(#arr-main)" />
+    <path d="M 360 300 L 424 300" class="arrow-main" marker-end="url(#arr-main)" />
+    <path d="M 360 395 L 392 395 L 392 435 L 424 435" class="arrow-main" marker-end="url(#arr-main)" />
+    <path d="M 360 490 L 392 490 L 392 465 L 424 465" class="arrow-main" marker-end="url(#arr-main)" />
+
+    <path d="M 684 285 L 748 285" class="arrow-main" marker-end="url(#arr-main)" />
+    <path d="M 684 445 L 748 445" class="arrow-main" marker-end="url(#arr-main)" />
+
+    <path d="M 1008 265 L 1072 230" class="arrow-ok" marker-end="url(#arr-ok)" />
+    <path d="M 1008 300 L 1072 345" class="arrow-ok" marker-end="url(#arr-ok)" />
+    <path d="M 1008 445 L 1072 475" class="arrow-ok" marker-end="url(#arr-ok)" />
     
   </g>
 
   <g id="nodes">
-    <rect x="60" y="195" width="250" height="120" rx="4" class="node-primary" />
-    <text x="76" y="223" class="node-title-inv">1A. UPLOAD LOTE CNPJ</text>
-    <text x="76" y="245" class="node-detail-inv">~10 analistas de suporte</text>
-    <text x="76" y="264" class="node-detail-inv">Interface web 1-clique</text>
-    <text x="76" y="283" class="node-detail-inv">1 -&gt; milhares/execução</text>
-    <rect x="60" y="385" width="250" height="120" rx="4" class="node-primary" />
-    <text x="76" y="413" class="node-title-inv">1B. DOCS DESESTRUTURADOS</text>
-    <text x="76" y="435" class="node-detail-inv">PDFs e imagens variadas</text>
-    <text x="76" y="454" class="node-detail-inv">Demanda diária de ops</text>
-    <text x="76" y="473" class="node-detail-inv">Sem notebooks manuais</text>
-    <rect x="374" y="195" width="280" height="120" rx="4" class="node-det" />
-    <text x="390" y="223" class="node-title">2A. FASTAPI + GUARDRAILS</text>
-    <text x="390" y="245" class="node-detail">Hospedado em Databricks Apps</text>
-    <text x="390" y="264" class="node-detail">Normalização/checagem CNPJ</text>
-    <text x="390" y="283" class="node-detail">Parâmetros SQL seguros</text>
-    <rect x="374" y="385" width="280" height="120" rx="4" class="node-det" />
-    <text x="390" y="413" class="node-title">2B. ROTEADOR &amp; SCHEMA</text>
-    <text x="390" y="435" class="node-detail">Contratos estritos de coluna</text>
-    <text x="390" y="454" class="node-detail">Dentro do perímetro cliente</text>
-    <text x="390" y="473" class="node-detail">Versionado via Git + CI/CD</text>
-    <rect x="718" y="195" width="300" height="120" rx="4" class="node-det" />
-    <text x="734" y="223" class="node-title">3A. DATABRICKS SQL / UC</text>
-    <text x="734" y="245" class="node-detail">Consulta em lote Unity Catalog</text>
-    <text x="734" y="264" class="node-detail">Zero edição em notebooks</text>
-    <text x="734" y="283" class="node-detail">Joins 100% determinísticos</text>
-    <rect x="718" y="385" width="300" height="120" rx="4" class="node-ai" />
-    <text x="734" y="413" class="node-title">3B. EXTRATOR AGÊNTICO</text>
-    <text x="734" y="435" class="node-detail">Extração de campos via LLM</text>
-    <text x="734" y="454" class="node-detail">Gate determinístico de schema</text>
-    <text x="734" y="473" class="node-detail">Sinaliza linhas ambíguas</text>
-    <rect x="1082" y="195" width="298" height="130" rx="4" class="node-ok" />
-    <text x="1098" y="223" class="node-title-ok">4A. XLSX PRONTO P/ ERP</text>
-    <text x="1098" y="245" class="node-detail-ok">Layout exato de carga ERP</text>
-    <text x="1098" y="264" class="node-detail-ok">Auditabilidade total</text>
-    <text x="1098" y="283" class="node-detail-ok">10/10 analistas ativos/dia</text>
-    <rect x="1082" y="415" width="298" height="115" rx="4" class="node-warn" />
-    <text x="1098" y="443" class="node-title-red">4B. CONFIRMAÇÃO HUMANA</text>
-    <text x="1098" y="465" class="node-detail-red">Campos ambíguos de PDF</text>
-    <text x="1098" y="484" class="node-detail-red">Revisados antes do ERP</text>
-    <text x="1098" y="503" class="node-detail-red">Zero escrita silenciosa</text>
+    <rect x="60" y="162" width="300" height="82" rx="4" class="node-primary" />
+    <text x="75" y="188" class="node-title-inv">M1. CONSULTA CNPJ EM LOTE</text>
+    <text x="75" y="208" class="node-detail-inv">CNPJs sem exigir - / .</text>
+    <text x="75" y="226" class="node-detail-inv">Cadastrados vs. ausentes</text>
+    <rect x="60" y="258" width="300" height="82" rx="4" class="node-primary" />
+    <text x="75" y="284" class="node-title-inv">M2. INTERSEÇÃO CONTRATOS</text>
+    <text x="75" y="304" class="node-detail-inv">2+ distribuidoras + CNPJs</text>
+    <text x="75" y="322" class="node-detail-inv">CNPJs ativos nos vendors</text>
+    <rect x="60" y="354" width="300" height="82" rx="4" class="node-primary" />
+    <text x="75" y="380" class="node-title-inv">M3. ID USUÁRIO -&gt; CNPJS</text>
+    <text x="75" y="400" class="node-detail-inv">Toda base atrelada ao ID</text>
+    <text x="75" y="418" class="node-detail-inv">Indisponível na plataforma</text>
+    <rect x="60" y="450" width="300" height="82" rx="4" class="node-primary" />
+    <text x="75" y="476" class="node-title-inv">M4. CATÁLOGO ONLINE</text>
+    <text x="75" y="496" class="node-detail-inv">Busca por SKU, Desc ou EAN</text>
+    <text x="75" y="514" class="node-detail-inv">Produtos disponíveis</text>
+    <rect x="424" y="215" width="260" height="130" rx="4" class="node-det" />
+    <text x="439" y="241" class="node-title">2A. NORMALIZAR &amp; ROTEAR</text>
+    <text x="439" y="261" class="node-detail">Normaliza CNPJ na entrada</text>
+    <text x="439" y="279" class="node-detail">Inputs SQL parametrizados</text>
+    <text x="439" y="297" class="node-detail">Databricks Apps (FastAPI)</text>
+    <rect x="424" y="385" width="260" height="120" rx="4" class="node-det" />
+    <text x="439" y="411" class="node-title">2B. ACESSO &amp; GUARDRAILS</text>
+    <text x="439" y="431" class="node-detail">Dentro do perímetro cliente</text>
+    <text x="439" y="449" class="node-detail">~10 analistas ativos/dia</text>
+    <text x="439" y="467" class="node-detail">Zero edição de notebooks</text>
+    <rect x="748" y="215" width="260" height="130" rx="4" class="node-det" />
+    <text x="763" y="241" class="node-title">3A. LOJAS &amp; CONTRATOS</text>
+    <text x="763" y="261" class="node-detail">Código da loja (Unity Cat.)</text>
+    <text x="763" y="279" class="node-detail">Joins de distribuidoras</text>
+    <text x="763" y="297" class="node-detail">1 -&gt; milhares por execução</text>
+    <rect x="748" y="385" width="260" height="120" rx="4" class="node-det" />
+    <text x="763" y="411" class="node-title">3B. USUÁRIOS &amp; CATÁLOGO</text>
+    <text x="763" y="431" class="node-detail">Base de CNPJs por usuário</text>
+    <text x="763" y="449" class="node-detail">Busca SKU / EAN / Desc.</text>
+    <text x="763" y="467" class="node-detail">SQL 100% determinístico</text>
+    <rect x="1072" y="168" width="308" height="112" rx="4" class="node-ok" />
+    <text x="1087" y="194" class="node-title-ok">4A. ARQUIVO P/ PLATAFORMA</text>
+    <text x="1087" y="214" class="node-detail-ok">Cód. loja, usuário, distrib.</text>
+    <text x="1087" y="232" class="node-detail-ok">Ação: adicionar / remover</text>
+    <text x="1087" y="250" class="node-detail-ok">Sobe direto na plataforma</text>
+    <rect x="1072" y="300" width="308" height="102" rx="4" class="node-ok" />
+    <text x="1087" y="326" class="node-title-ok">4B. STATUS &amp; CONTRATOS</text>
+    <text x="1087" y="346" class="node-detail-ok">Cadastrados vs. não cad.</text>
+    <text x="1087" y="364" class="node-detail-ok">Interseção 2+ distribuidoras</text>
+    <rect x="1072" y="422" width="308" height="102" rx="4" class="node-ok" />
+    <text x="1087" y="448" class="node-title-ok">4C. XLSX / CSV &amp; CATÁLOGO</text>
+    <text x="1087" y="468" class="node-detail-ok">Export base completa usuário</text>
+    <text x="1087" y="486" class="node-detail-ok">Consulta SKU/EAN/Descrição</text>
   </g>
 
   <g id="legend">
-    <rect x="40" y="594" width="1360" height="46" rx="3" class="legend-box" />    <rect x="60" y="608" width="18" height="18" rx="2" class="node-primary" />    <text x="86" y="621" class="legend-text">ENTRADA OPS / UI</text>    <rect x="390" y="608" width="18" height="18" rx="2" class="node-det" />    <text x="416" y="621" class="legend-text">CAMADA DETERMINÍSTICA</text>    <rect x="720" y="608" width="18" height="18" rx="2" class="node-ai" />    <text x="746" y="621" class="legend-text">EXTRAÇÃO IA DELIMITADA</text>    <rect x="1050" y="608" width="18" height="18" rx="2" class="node-ok" />    <text x="1076" y="621" class="legend-text">SAÍDA ERP VALIDADA</text>
+    <rect x="40" y="594" width="1360" height="46" rx="3" class="legend-box" />    <rect x="60" y="608" width="18" height="18" rx="2" class="node-primary" />    <text x="86" y="621" class="legend-text">4 MÓDULOS SELF-SERVICE</text>    <rect x="390" y="608" width="18" height="18" rx="2" class="node-det" />    <text x="416" y="621" class="legend-text">FASTAPI + DATABRICKS SQL</text>    <rect x="720" y="608" width="18" height="18" rx="2" class="node-ok" />    <text x="746" y="621" class="legend-text">SAÍDAS PRONTAS P/ CARGA</text>
   </g>
 </svg>
