@@ -93,6 +93,20 @@ export const projects: ProjectItem[] = [
            └────────┬─────────┘
                     ▼
         [Validated ERP-Ready XLSX Download]`,
+      diagrama_svg: {
+        light: '/assets/projects/bees-databricks-app-architecture-light.svg',
+        dark: '/assets/projects/bees-databricks-app-architecture-dark.svg',
+        ptLight: '/assets/projects/bees-databricks-app-architecture-pt-light.svg',
+        ptDark: '/assets/projects/bees-databricks-app-architecture-pt-dark.svg',
+        alt: {
+          en: 'NDA-safe architecture diagram of the AB InBev (BEES) Self-Service Databricks Ops App and Agentic ERP Sheets pipeline.',
+          pt: 'Diagrama de arquitetura sanitizado sob NDA do Databricks App Self-Service e fluxo agêntico para planilhas ERP na AB InBev (BEES).',
+        },
+        caption: {
+          en: 'NDA-Safe Architecture — Self-Service UI → FastAPI Databricks App → Unity Catalog SQL & Bounded Agentic Extractor → ERP-Ready XLSX',
+          pt: 'Arquitetura Sanitizada (NDA) — UI Self-Service → FastAPI Databricks App → Unity Catalog SQL & Extrator Agêntico Delimitado → XLSX para ERP',
+        },
+      },
       resultados: [
         { valor: '1 → 1000s', rotulo: { en: 'Records per Batch Run', pt: 'Registros por Execução' } },
         { valor: '10 / 10', rotulo: { en: 'Analysts Adopted Daily', pt: 'Analistas em Uso Diário' } },
@@ -215,6 +229,20 @@ export const projects: ProjectItem[] = [
            │
            ▼
    [~R$ 200k Discrepancies Verified]`,
+      diagrama_svg: {
+        light: '/assets/projects/sirtec-ocr-audit-architecture-light.svg',
+        dark: '/assets/projects/sirtec-ocr-audit-architecture-dark.svg',
+        ptLight: '/assets/projects/sirtec-ocr-audit-architecture-pt-light.svg',
+        ptDark: '/assets/projects/sirtec-ocr-audit-architecture-pt-dark.svg',
+        alt: {
+          en: 'NDA-safe architecture diagram of the Sirtec Computer Vision & OCR Field Billing Audit pipeline reconciling watermarked photos against ERP billing tables.',
+          pt: 'Diagrama de arquitetura sanitizado sob NDA da auditoria de faturamento em campo com OpenCV e PyTesseract na Sirtec conciliada contra o ERP.',
+        },
+        caption: {
+          en: 'NDA-Safe Architecture — Watermarked Field Photos → Local OpenCV + PyTesseract OCR → Deterministic ERP Billing Audit (~R$ 200k)',
+          pt: 'Arquitetura Sanitizada (NDA) — Fotos de Campo com Marca d’Água → OpenCV + PyTesseract Local → Auditoria Determinística no ERP (~R$ 200 mil)',
+        },
+      },
       resultados: [
         { valor: '~R$ 200k', rotulo: { en: 'Audited Financial Recovery', pt: 'Recuperação Financeira Auditada' } },
         { valor: '100%', rotulo: { en: '1-Year Backlog Covered', pt: 'Cobertura do Backlog (1 Ano)' } },
@@ -328,6 +356,20 @@ export const projects: ProjectItem[] = [
 └─────────────────┬──────────────────┘
                   ▼
     [Power BI Executive KPI Suite]`,
+      diagrama_svg: {
+        light: '/assets/projects/enel-portal-automation-architecture-light.svg',
+        dark: '/assets/projects/enel-portal-automation-architecture-dark.svg',
+        ptLight: '/assets/projects/enel-portal-automation-architecture-pt-light.svg',
+        ptDark: '/assets/projects/enel-portal-automation-architecture-pt-dark.svg',
+        alt: {
+          en: 'NDA-safe architecture diagram of the Enel deterministic Python and Playwright web portal automation feeding Power BI executive KPI dashboards.',
+          pt: 'Diagrama de arquitetura sanitizado sob NDA da automação determinística em Python e Playwright na Enel alimentando dashboards Power BI.',
+        },
+        caption: {
+          en: 'NDA-Safe Architecture — Legacy Portals → Python + Playwright (0 LLMs) → Deterministic Normalization → Power BI Executive KPI Suite',
+          pt: 'Arquitetura Sanitizada (NDA) — Portais Legados → Python + Playwright (0 LLMs) → Normalização Determinística → Suíte de KPIs Power BI',
+        },
+      },
       resultados: [
         { valor: '~40h/mo', rotulo: { en: 'Manual Ops Hours Saved', pt: 'Horas Manuais Economizadas' } },
         { valor: '~2h/day', rotulo: { en: 'Daily Routine Eliminated', pt: 'Rotina Diária Eliminada' } },

@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 680" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">PROD.02 — Computer Vision &amp; OCR Field Billing Audit</title>
+  <desc id="diagram-desc">NDA-safe production architecture for Sirtec: OpenCV preprocessing and local PyTesseract OCR over watermarked field photos reconciled deterministically against ERP billing tables, recovering ~R$ 200k.</desc>
+
+  <defs>
+    <style>
+      .bg-canvas { fill: #F2F0E8; }
+      .frame { fill: #F9F8F3; stroke: #141413; stroke-width: 2; }
+      .topbar { fill: #EAE7DC; stroke: #141413; stroke-width: 1.5; }
+      .group-box { fill: #F2F0E8; stroke: #C9C5B8; stroke-width: 1.5; }
+      .group-box-ai { fill: #EAE7DC; stroke: #141413; stroke-width: 1.5; stroke-dasharray: 7 5; }
+      .group-hdr { fill: #EAE7DC; stroke: #141413; stroke-width: 1.5; }
+      .group-hdr-inv { fill: #141413; stroke: #141413; stroke-width: 1.5; }
+
+      .node-primary { fill: #141413; stroke: #141413; stroke-width: 2; }
+      .node-det { fill: #F9F8F3; stroke: #141413; stroke-width: 2; }
+      .node-ai { fill: #F9F8F3; stroke: #141413; stroke-width: 2; stroke-dasharray: 6 4; }
+      .node-ok { fill: #E7F4EE; stroke: #0E7A4B; stroke-width: 2; }
+      .node-warn { fill: #FBE9EB; stroke: #D11A2A; stroke-width: 1.8; }
+
+      .badge-box { fill: #F9F8F3; stroke: #141413; stroke-width: 1.5; }
+      .legend-box { fill: #EAE7DC; stroke: #141413; stroke-width: 1.5; }
+
+      .title-display { font-family: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif; font-size: 30px; font-weight: 800; fill: #141413; letter-spacing: 1px; }
+      .group-title { font-family: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif; font-size: 16px; font-weight: 800; fill: #141413; letter-spacing: 0.6px; }
+      .group-title-inv { font-family: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif; font-size: 16px; font-weight: 800; fill: #F9F8F3; letter-spacing: 0.6px; }
+      .sub-mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 500; fill: #6C6960; }
+      .node-title { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; font-weight: 700; fill: #141413; }
+      .node-title-inv { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; font-weight: 700; fill: #F9F8F3; }
+      .node-title-ok { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; font-weight: 700; fill: #0E7A4B; }
+      .node-title-red { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; font-weight: 700; fill: #D11A2A; }
+      .node-detail { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 400; fill: #6C6960; }
+      .node-detail-inv { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 400; fill: #EAE7DC; }
+      .node-detail-ok { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 500; fill: #0E7A4B; }
+      .node-detail-red { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 500; fill: #D11A2A; }
+      .edge-label { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 600; fill: #141413; }
+      .edge-label-ok { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 700; fill: #0E7A4B; }
+      .edge-label-red { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 700; fill: #D11A2A; }
+      .legend-text { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 600; fill: #141413; }
+
+      .arrow-main { fill: none; stroke: #141413; stroke-width: 2; }
+      .arrow-ok { fill: none; stroke: #0E7A4B; stroke-width: 2; }
+      .arrow-red { fill: none; stroke: #D11A2A; stroke-width: 2; stroke-dasharray: 6 4; }
+    </style>
+    <marker id="arr-main" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#141413" />
+    </marker>
+    <marker id="arr-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0E7A4B" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D11A2A" />
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1440" height="680" class="bg-canvas" />
+  <rect x="20" y="20" width="1400" height="640" class="frame" />
+
+  <g id="header">
+    <rect x="20" y="20" width="1400" height="72" class="topbar" />
+    <text x="44" y="55" class="title-display">PROD.02 // CV &amp; OCR FIELD BILLING AUDIT (~R$ 200K)</text>
+    <text x="44" y="77" class="sub-mono">SIRTEC SISTEMAS ELÉTRICOS · LOCAL OPENCV + PYTESSERACT · 100% 12-MONTH BACKLOG RECONCILED</text>
+    <rect x="1084" y="39" width="312" height="32" rx="3" class="badge-box" />
+    <text x="1240" y="60" text-anchor="middle" class="edge-label">[ NDA-SAFE // AUDITED ]</text>
+  </g>
+
+  <g id="layer-groups">
+    
+    <rect x="40" y="112" width="280" height="462" class="group-box" />
+    <rect x="40" y="112" width="280" height="34" class="group-hdr" />
+    <text x="54" y="135" class="group-title">01 // FIELD ARCHIVE</text>
+
+    <rect x="344" y="112" width="330" height="462" class="group-box-ai" />
+    <rect x="344" y="112" width="330" height="34" class="group-hdr-inv" />
+    <text x="358" y="135" class="group-title-inv">02 // LOCAL CV &amp; OCR</text>
+
+    <rect x="698" y="112" width="330" height="462" class="group-box" />
+    <rect x="698" y="112" width="330" height="34" class="group-hdr" />
+    <text x="712" y="135" class="group-title">03 // DETERMINISTIC AUDIT</text>
+
+    <rect x="1052" y="112" width="348" height="462" class="group-box" />
+    <rect x="1052" y="112" width="348" height="34" class="group-hdr" />
+    <text x="1066" y="135" class="group-title">04 // FINANCE VERIFICATION</text>
+    
+  </g>
+
+  <g id="connectors">
+    
+    <path d="M 300 325 L 364 325" class="arrow-main" marker-end="url(#arr-main)" />
+    <path d="M 509 295 L 509 360" class="arrow-main" marker-end="url(#arr-main)" />
+    <path d="M 654 420 L 682 420 L 682 255 L 718 255" class="arrow-ok" marker-end="url(#arr-ok)" />
+    <path d="M 654 450 L 718 450" class="arrow-red" marker-end="url(#arr-red)" />
+    <path d="M 863 315 L 863 380" class="arrow-main" marker-end="url(#arr-main)" />
+    <path d="M 1008 440 L 1034 440 L 1034 265 L 1072 265" class="arrow-ok" marker-end="url(#arr-ok)" />
+    <path d="M 1008 460 L 1072 460" class="arrow-red" marker-end="url(#arr-red)" />
+    <text x="682" y="242" text-anchor="middle" class="edge-label-ok">HIGH CONF</text>
+    <text x="686" y="472" text-anchor="middle" class="edge-label-red">~5-10%</text>
+    
+  </g>
+
+  <g id="nodes">
+    <rect x="60" y="260" width="240" height="130" rx="4" class="node-primary" />
+    <text x="76" y="288" class="node-title-inv">1. FIELD EVIDENCE</text>
+    <text x="76" y="310" class="node-detail-inv">12 months of tree-pruning</text>
+    <text x="76" y="329" class="node-detail-inv">Thousands of mobile photos</text>
+    <text x="76" y="348" class="node-detail-inv">GPS + timestamp watermarks</text>
+    <rect x="364" y="175" width="290" height="120" rx="4" class="node-ai" />
+    <text x="380" y="203" class="node-title">2A. OPENCV PREPROCESS</text>
+    <text x="380" y="225" class="node-detail">Watermark ROI isolation</text>
+    <text x="380" y="244" class="node-detail">Grayscale + adaptive thresh</text>
+    <text x="380" y="263" class="node-detail">100% local · R$ 0 API cost</text>
+    <rect x="364" y="360" width="290" height="120" rx="4" class="node-ai" />
+    <text x="380" y="388" class="node-title">2B. PYTESSERACT OCR</text>
+    <text x="380" y="410" class="node-detail">Extracts GPS, date, OS ID</text>
+    <text x="380" y="429" class="node-detail">Per-frame confidence score</text>
+    <text x="380" y="448" class="node-detail">Routes unreadable frames</text>
+    <rect x="718" y="195" width="290" height="120" rx="4" class="node-det" />
+    <text x="734" y="223" class="node-title">3A. REGEX &amp; SCHEMA GATE</text>
+    <text x="734" y="245" class="node-detail">Validates dates &amp; coords</text>
+    <text x="734" y="264" class="node-detail">Normalizes work-order IDs</text>
+    <text x="734" y="283" class="node-detail">Rejects malformed strings</text>
+    <rect x="718" y="380" width="290" height="120" rx="4" class="node-det" />
+    <text x="734" y="408" class="node-title">3B. ERP BILLING JOIN</text>
+    <text x="734" y="430" class="node-detail">Cross-checks billing tables</text>
+    <text x="734" y="449" class="node-detail">Detects duplicate photos</text>
+    <text x="734" y="468" class="node-detail">Flags out-of-window dates</text>
+    <rect x="1072" y="195" width="308" height="135" rx="4" class="node-ok" />
+    <text x="1088" y="223" class="node-title-ok">4A. AUDITED RECOVERY</text>
+    <text x="1088" y="245" class="node-detail-ok">~R$ 200k finance verified</text>
+    <text x="1088" y="264" class="node-detail-ok">100% 1-year backlog covered</text>
+    <text x="1088" y="283" class="node-detail-ok">Defensible audit dossier</text>
+    <rect x="1072" y="405" width="308" height="115" rx="4" class="node-warn" />
+    <text x="1088" y="433" class="node-title-red">4B. MANUAL CHECK QUEUE</text>
+    <text x="1088" y="455" class="node-detail-red">Glare / rain / cropped stamps</text>
+    <text x="1088" y="474" class="node-detail-red">Human review (~5-10%)</text>
+    <text x="1088" y="493" class="node-detail-red">Zero auto-contested bills</text>
+  </g>
+
+  <g id="legend">
+    <rect x="40" y="594" width="1360" height="46" rx="3" class="legend-box" />    <rect x="60" y="608" width="18" height="18" rx="2" class="node-primary" />    <text x="86" y="621" class="legend-text">FIELD PHOTO ARCHIVE</text>    <rect x="390" y="608" width="18" height="18" rx="2" class="node-ai" />    <text x="416" y="621" class="legend-text">LOCAL CV + OCR PIPELINE</text>    <rect x="720" y="608" width="18" height="18" rx="2" class="node-det" />    <text x="746" y="621" class="legend-text">ERP RECONCILIATION</text>    <rect x="1050" y="608" width="18" height="18" rx="2" class="node-ok" />    <text x="1076" y="621" class="legend-text">FINANCE-AUDITED RESULT</text>
+  </g>
+</svg>
