@@ -457,6 +457,20 @@ export const projects: ProjectItem[] = [
                          │
                          ▼
          [Closed ERP Batch · Immutable CSV/XLSX + Audit History]`,
+      diagrama_svg: {
+        light: '/assets/projects/agentic-doc-triage-architecture-light.svg',
+        dark: '/assets/projects/agentic-doc-triage-architecture-dark.svg',
+        ptLight: '/assets/projects/agentic-doc-triage-architecture-pt-light.svg',
+        ptDark: '/assets/projects/agentic-doc-triage-architecture-pt-dark.svg',
+        alt: {
+          en: 'End-to-end architecture diagram of Agentic Document Triage & ERP Reconciliation Pipeline showing LLM extraction boundary, deterministic normalization/validation, bounded self-correction, HITL review, and immutable ERP batch dispatch.',
+          pt: 'Diagrama de arquitetura ponta a ponta do Agentic Document Triage & ERP Reconciliation Pipeline mostrando a fronteira de extração via LLM, normalização/validação determinística, autocorreção limitada, revisão HITL e despacho imutável de lotes ERP.',
+        },
+        caption: {
+          en: 'Architecture Flow — PDF Ingestion → LLM Extraction Boundary → Deterministic Reconciliation & Validation → HITL / Closed ERP Batches',
+          pt: 'Fluxo de Arquitetura — Ingestão PDF → Fronteira de Extração LLM → Conciliação & Validação Determinística → HITL / Lotes ERP Fechados',
+        },
+      },
       resultados: [
         { valor: '0.0%', rotulo: { en: 'False Auto-Approve (Hard Gate)', pt: 'Falso Auto-Approve (Hard Gate)' } },
         { valor: '16 / 16', rotulo: { en: 'Routing & Issue Recall (100%)', pt: 'Roteamento & Recall (100%)' } },
@@ -506,7 +520,10 @@ export const projects: ProjectItem[] = [
           en: 'Live workflow recording from jpdatahive/agentic-doc-triage (Light & Dark Mode).',
           pt: 'Gravação real do fluxo completo de jpdatahive/agentic-doc-triage (Light & Dark Mode).',
         },
-        asset_path: '/assets/projects/agentic-doc-triage-demo.gif',
+        asset_path: '/assets/projects/agentic-doc-triage-demo-en-light.gif',
+        asset_path_dark: '/assets/projects/agentic-doc-triage-demo-en-dark.gif',
+        asset_path_pt: '/assets/projects/agentic-doc-triage-demo-pt-light.gif',
+        asset_path_pt_dark: '/assets/projects/agentic-doc-triage-demo-pt-dark.gif',
         disponivel: true,
         alt: {
           en: 'Animated walkthrough of the Agentic Document Triage & ERP Reconciliation web UI showing multi-PDF upload, HITL queue, split-screen review, ERP batch dispatch, and dark mode audit history.',

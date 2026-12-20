@@ -144,12 +144,62 @@ const isProd = project.origem === 'production';
 
       {project.estudo.midia.disponivel ? (
         <figure class="media-figure">
-          <img
-            src={project.estudo.midia.asset_path}
-            alt={project.estudo.midia.alt?.en || project.titulo.en}
-            loading="lazy"
-            decoding="async"
-          />
+          {project.estudo.midia.asset_path_pt || project.estudo.midia.asset_path_pt_dark ? (
+            <>
+              <img
+                src={project.estudo.midia.asset_path}
+                alt={project.estudo.midia.alt?.en || project.titulo.en}
+                class="lang-en logo-for-light"
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                src={project.estudo.midia.asset_path_dark || project.estudo.midia.asset_path}
+                alt={project.estudo.midia.alt?.en || project.titulo.en}
+                class="lang-en logo-for-dark"
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                src={project.estudo.midia.asset_path_pt || project.estudo.midia.asset_path}
+                alt={project.estudo.midia.alt?.pt || project.titulo.pt}
+                class="lang-pt logo-for-light"
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                src={project.estudo.midia.asset_path_pt_dark || project.estudo.midia.asset_path_pt || project.estudo.midia.asset_path_dark || project.estudo.midia.asset_path}
+                alt={project.estudo.midia.alt?.pt || project.titulo.pt}
+                class="lang-pt logo-for-dark"
+                loading="lazy"
+                decoding="async"
+              />
+            </>
+          ) : project.estudo.midia.asset_path_dark ? (
+            <>
+              <img
+                src={project.estudo.midia.asset_path}
+                alt={project.estudo.midia.alt?.en || project.titulo.en}
+                class="logo-for-light"
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                src={project.estudo.midia.asset_path_dark}
+                alt={project.estudo.midia.alt?.en || project.titulo.en}
+                class="logo-for-dark"
+                loading="lazy"
+                decoding="async"
+              />
+            </>
+          ) : (
+            <img
+              src={project.estudo.midia.asset_path}
+              alt={project.estudo.midia.alt?.en || project.titulo.en}
+              loading="lazy"
+              decoding="async"
+            />
+          )}
           <figcaption class="font-mono">
             <BiText en={project.estudo.midia.titulo.en} pt={project.estudo.midia.titulo.pt} />
           </figcaption>
@@ -194,9 +244,150 @@ const isProd = project.origem === 'production';
     <span class="sec-k font-mono" style="display:block;margin-bottom:0.85rem;">
       03 · <BiText en="SYSTEM DATAFLOW" pt="FLUXO DO SISTEMA" />
     </span>
-    <div class="diagram-box">
-      <pre class="ascii-diagram"><code>{project.estudo.diagrama_ascii}</code></pre>
-    </div>
+    {project.estudo.diagrama_svg ? (
+      <figure class="diagram-figure">
+        {project.estudo.diagrama_svg.ptLight || project.estudo.diagrama_svg.ptDark ? (
+          <>
+            <img
+              src={project.estudo.diagrama_svg.light || project.estudo.diagrama_svg.dark}
+              alt={project.estudo.diagrama_svg.alt.en}
+              class="diagram-img lang-en logo-for-light"
+              loading="lazy"
+              decoding="async"
+            />
+            <img
+              src={project.estudo.diagrama_svg.dark}
+              alt={project.estudo.diagrama_svg.alt.en}
+              class="diagram-img lang-en logo-for-dark"
+              loading="lazy"
+              decoding="async"
+            />
+            <img
+              src={project.estudo.diagrama_svg.ptLight || project.estudo.diagrama_svg.ptDark || project.estudo.diagrama_svg.light || project.estudo.diagrama_svg.dark}
+              alt={project.estudo.diagrama_svg.alt.pt}
+              class="diagram-img lang-pt logo-for-light"
+              loading="lazy"
+              decoding="async"
+            />
+            <img
+              src={project.estudo.diagrama_svg.ptDark || project.estudo.diagrama_svg.ptLight || project.estudo.diagrama_svg.dark}
+              alt={project.estudo.diagrama_svg.alt.pt}
+              class="diagram-img lang-pt logo-for-dark"
+              loading="lazy"
+              decoding="async"
+            />
+          </>
+        ) : project.estudo.diagrama_svg.light ? (
+          <>
+            <img
+              src={project.estudo.diagrama_svg.light}
+              alt={project.estudo.diagrama_svg.alt.en}
+              class="diagram-img logo-for-light"
+              loading="lazy"
+              decoding="async"
+            />
+            <img
+              src={project.estudo.diagrama_svg.dark}
+              alt={project.estudo.diagrama_svg.alt.en}
+              class="diagram-img logo-for-dark"
+              loading="lazy"
+              decoding="async"
+            />
+          </>
+        ) : (
+          <img
+            src={project.estudo.diagrama_svg.dark}
+            alt={project.estudo.diagrama_svg.alt.en}
+            class="diagram-img"
+            loading="lazy"
+            decoding="async"
+          />
+        )}
+        <figcaption class="diagram-cap font-mono">
+          <span>
+            {project.estudo.diagrama_svg.caption ? (
+              <BiText
+                en={project.estudo.diagrama_svg.caption.en}
+                pt={project.estudo.diagrama_svg.caption.pt}
+              />
+            ) : (
+              <BiText
+                en={project.estudo.diagrama_svg.alt.en}
+                pt={project.estudo.diagrama_svg.alt.pt}
+              />
+            )}
+          </span>
+          {project.estudo.diagrama_svg.ptLight || project.estudo.diagrama_svg.ptDark ? (
+            <>
+              <a
+                href={project.estudo.diagrama_svg.light || project.estudo.diagrama_svg.dark}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="diagram-open-link lang-en logo-for-light"
+              >
+                Open full-size SVG ↗
+              </a>
+              <a
+                href={project.estudo.diagrama_svg.dark}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="diagram-open-link lang-en logo-for-dark"
+              >
+                Open full-size SVG ↗
+              </a>
+              <a
+                href={project.estudo.diagrama_svg.ptLight || project.estudo.diagrama_svg.ptDark || project.estudo.diagrama_svg.light || project.estudo.diagrama_svg.dark}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="diagram-open-link lang-pt logo-for-light"
+              >
+                Abrir SVG em tela cheia ↗
+              </a>
+              <a
+                href={project.estudo.diagrama_svg.ptDark || project.estudo.diagrama_svg.ptLight || project.estudo.diagrama_svg.dark}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="diagram-open-link lang-pt logo-for-dark"
+              >
+                Abrir SVG em tela cheia ↗
+              </a>
+            </>
+          ) : project.estudo.diagrama_svg.light ? (
+            <>
+              <a
+                href={project.estudo.diagrama_svg.light}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="diagram-open-link logo-for-light"
+              >
+                <BiText en="Open full-size SVG ↗" pt="Abrir SVG em tela cheia ↗" />
+              </a>
+              <a
+                href={project.estudo.diagrama_svg.dark}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="diagram-open-link logo-for-dark"
+              >
+                <BiText en="Open full-size SVG ↗" pt="Abrir SVG em tela cheia ↗" />
+              </a>
+            </>
+          ) : (
+            <a
+              href={project.estudo.diagrama_svg.dark}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="diagram-open-link"
+            >
+              <BiText en="Open full-size SVG ↗" pt="Abrir SVG em tela cheia ↗" />
+            </a>
+          )}
+        </figcaption>
+      </figure>
+    ) : (
+      <div class="diagram-box">
+        <pre class="ascii-diagram"><code>{project.estudo.diagrama_ascii}</code></pre>
+      </div>
+    )}
   </section>
 
   <section class="editorial-container sub-section boundary-grid">
@@ -469,6 +660,41 @@ const isProd = project.origem === 'production';
     border: 1px solid var(--ink);
     background: var(--bg-elevated);
     padding: 18px 20px;
+  }
+
+  .diagram-figure {
+    margin: 0;
+    border: 1px solid var(--ink);
+    background: var(--bg-elevated);
+    overflow: hidden;
+  }
+
+  .diagram-img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .diagram-cap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-top: 1px solid var(--line-soft);
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+  }
+
+  .diagram-open-link {
+    color: var(--accent);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .diagram-open-link:hover {
+    text-decoration: underline;
   }
 
   .ascii-diagram {

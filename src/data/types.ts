@@ -18,11 +18,30 @@ export interface ProjectMethodology {
 export interface ProjectMediaPlaceholder {
   titulo: LocalizedText;
   instrucao: LocalizedText;
-  /** Caminho esperado em public/, ex.: '/assets/projects/bees-app.png' */
+  /** Caminho esperado em public/, ex.: '/assets/projects/bees-app.png' (usado como EN Light quando houver variantes) */
   asset_path: string;
+  /** Variante dark EN opcional */
+  asset_path_dark?: string;
+  /** Variante light PT-BR opcional */
+  asset_path_pt?: string;
+  /** Variante dark PT-BR opcional */
+  asset_path_pt_dark?: string;
   /** Marque true quando colocar a imagem real em public/ */
   disponivel: boolean;
   alt?: LocalizedText;
+}
+
+export interface ProjectArchitectureDiagram {
+  /** Caminho para versão light EN (opcional) */
+  light?: string;
+  /** Caminho para versão dark EN (ou versão única) */
+  dark: string;
+  /** Caminho para versão light PT-BR (opcional) */
+  ptLight?: string;
+  /** Caminho para versão dark PT-BR (opcional) */
+  ptDark?: string;
+  alt: LocalizedText;
+  caption?: LocalizedText;
 }
 
 export interface ProjectStudySection {
@@ -30,6 +49,7 @@ export interface ProjectStudySection {
   fronteira_deterministica: LocalizedText[];
   fronteira_ia: LocalizedText[];
   diagrama_ascii: string;
+  diagrama_svg?: ProjectArchitectureDiagram;
   resultados: ProjectMetric[];
   metodologia_eval?: ProjectMethodology;
   midia?: ProjectMediaPlaceholder;
