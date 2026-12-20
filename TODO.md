@@ -12,6 +12,9 @@ Lista do que falta para concluir a versão final do portfólio, organizada por p
 - [ ] **Adicionar retrato editorial**
   - Salvar a foto em `public/assets/portrait.jpg`.
   - Alterar `profile.portrait.disponivel` de `false` para `true` em `src/data/profile.ts`.
+- [ ] **Tornar o repositório público e ativar o GitHub Pages**
+  - O job `build` (`npm run check` + `npm run build`) já passa no GitHub Actions, mas o job `deploy` falha porque o repositório está **privado** (no plano gratuito do GitHub, o GitHub Pages só funciona em repositórios públicos).
+  - Quando estiver pronto para publicar: alterar a visibilidade para **Public** em **Settings → General → Danger Zone**, ativar **Settings → Pages → Source: GitHub Actions** e reexecutar o workflow.
 
 ---
 
@@ -48,4 +51,4 @@ Lista do que falta para concluir a versão final do portfólio, organizada por p
 - [x] Remover asset não utilizado (`public/assets/jp-logo-red.png`) e código/CSS residual de placeholders (`github_placeholder`, `isPlaceholder`, `.portrait-placeholder`, `media-placeholder`)
 - [x] Gerar diagramas de arquitetura NDA-safe bilíngues (EN/PT, Light/Dark) em SVG para `PROD.01` (BEES), `PROD.02` (Sirtec) e `PROD.03` (Enel)
 - [x] Atualizar `README.md` e comentário de contagem em `src/data/mosaic.ts`
-- [x] Commit, push para `origin/main` e validação do workflow GitHub Actions / GitHub Pages
+- [x] Commit, push para `origin/main` e validação do `build` (`npm run check` + `npm run build`) no GitHub Actions
