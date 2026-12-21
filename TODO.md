@@ -6,9 +6,6 @@ Lista do que falta para concluir a versão final do portfólio, organizada por p
 
 ## Alta Prioridade (Requer seus arquivos pessoais)
 
-- [ ] **Substituir os PDFs placeholder de currículo**
-  - Substituir `public/cv/Joao_Pedro_Bonfim_CV_EN.pdf` e `public/cv/Joao_Pedro_Bonfim_CV_PT.pdf` pelas versões finais (atualmente ambos são arquivos placeholder de ~810 bytes).
-  - Remover o comentário `TODO` em `src/data/profile.ts` (`profile.contacts`).
 - [ ] **Adicionar retrato editorial**
   - Salvar a foto em `public/assets/portrait.jpg`.
   - Alterar `profile.portrait.disponivel` de `false` para `true` em `src/data/profile.ts`.
@@ -52,3 +49,4 @@ Lista do que falta para concluir a versão final do portfólio, organizada por p
 - [x] Gerar diagramas de arquitetura NDA-safe bilíngues (EN/PT, Light/Dark) em SVG para `PROD.01` (BEES), `PROD.02` (Sirtec) e `PROD.03` (Enel)
 - [x] Atualizar `README.md` e comentário de contagem em `src/data/mosaic.ts`
 - [x] Commit, push para `origin/main` e validação do `build` (`npm run check` + `npm run build`) no GitHub Actions
+- [x] Substituir os PDFs placeholder em `public/cv/` pelas versões finais (EN e PT-BR, 1 página ATS) alinhadas ao portfólio e remover comentário `TODO` em `src/data/profile.ts`
