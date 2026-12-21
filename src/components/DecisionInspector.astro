@@ -1,21 +1,38 @@
 ---
-// Interactive Framed Decision Inspector — Fully Bilingual (EN / PT-BR) + ARIA Accessible
+// Interactive Framed Decision Inspector — 4 Cases, Rich JSON Highlighting,
+// Smooth Transitions, Auto-Rotation with Pause Controls & ARIA Accessibility
 import BiText from './BiText.astro';
 ---
 
-<div class="inspector-frame">
+<div class="inspector-frame" data-inspector-root>
   <div class="inspector-toolbar">
-    <div class="inspector-tabs" role="tablist" aria-label="Production field cases">
+    <div class="inspector-tabs" role="tablist" aria-label="Featured systems and production case studies">
       <button
-        id="tab-bees"
+        id="tab-triage"
         class="inspector-tab is-active"
         role="tab"
         aria-selected="true"
         aria-controls="inspector-panel"
+        data-case="triage"
+        type="button"
+      >
+        <span class="tab-idx font-mono">01</span>
+        <span class="tab-label"><BiText en="Agentic ERP Triage" pt="Triagem Agêntica ERP" /></span>
+        <span class="tab-progress" aria-hidden="true"></span>
+      </button>
+      <button
+        id="tab-bees"
+        class="inspector-tab"
+        role="tab"
+        aria-selected="false"
+        aria-controls="inspector-panel"
+        tabindex="-1"
         data-case="bees"
         type="button"
       >
-        <BiText en="01 · BEES Self-Service Ops" pt="01 · App Self-Service BEES" />
+        <span class="tab-idx font-mono">02</span>
+        <span class="tab-label"><BiText en="BEES Self-Service Ops" pt="App Self-Service BEES" /></span>
+        <span class="tab-progress" aria-hidden="true"></span>
       </button>
       <button
         id="tab-ocr"
@@ -27,24 +44,46 @@ import BiText from './BiText.astro';
         data-case="ocr"
         type="button"
       >
-        <BiText en="02 · Sirtec Audit (-R$200k)" pt="02 · Auditoria Sirtec (-R$200k)" />
+        <span class="tab-idx font-mono">03</span>
+        <span class="tab-label"><BiText en="Sirtec Audit (-R$200k)" pt="Auditoria Sirtec (-R$200k)" /></span>
+        <span class="tab-progress" aria-hidden="true"></span>
       </button>
       <button
-        id="tab-triage"
+        id="tab-enel"
         class="inspector-tab"
         role="tab"
         aria-selected="false"
         aria-controls="inspector-panel"
         tabindex="-1"
-        data-case="triage"
+        data-case="enel"
         type="button"
       >
-        <BiText en="03 · Agentic ERP Triage" pt="03 · Triagem Agêntica ERP" />
+        <span class="tab-idx font-mono">04</span>
+        <span class="tab-label"><BiText en="Enel Portal Automation" pt="Automação Portais Enel" /></span>
+        <span class="tab-progress" aria-hidden="true"></span>
       </button>
     </div>
-    <div class="inspector-meta font-mono" id="inspector-meta">
-      <span class="signal-dot dot-green"></span>
-      <span>PRODUCTION · AB INBEV (BEES)</span>
+
+    <div class="inspector-subbar font-mono">
+      <div class="inspector-meta" id="inspector-meta">
+        <span class="signal-dot dot-red"></span>
+        <span>OPEN-SOURCE PROJECT · CI EVAL GATE</span>
+      </div>
+      <div class="inspector-controls">
+        <span class="inspector-counter" id="inspector-counter">01 / 04</span>
+        <button
+          type="button"
+          class="inspector-play-btn"
+          id="inspector-play-toggle"
+          aria-pressed="false"
+          aria-label="Pause or resume auto-rotation"
+        >
+          <span class="play-icon" id="inspector-play-icon" aria-hidden="true">❚❚</span>
+          <span class="play-text" id="inspector-play-text">
+            <BiText en="AUTO" pt="AUTO" />
+          </span>
+        </button>
+      </div>
     </div>
   </div>
 
@@ -52,26 +91,26 @@ import BiText from './BiText.astro';
     id="inspector-panel"
     class="inspector-grid"
     role="tabpanel"
-    aria-labelledby="tab-bees"
+    aria-labelledby="tab-triage"
     tabindex="0"
   >
-    <div class="inspector-pane">
+    <div class="inspector-pane" id="inspector-pane-in">
       <div class="pane-label font-mono">
-        <span id="inspector-in-heading">FIELD.BOTTLENECK</span>
-        <span id="inspector-in-tag">DISCOVERY[OPS_PAIN]</span>
+        <span id="inspector-in-heading">SYSTEM.CHALLENGE</span>
+        <span id="inspector-in-tag">DISCOVERY[ERP_TRIAGE]</span>
       </div>
       <pre class="code-readout" id="inspector-input"></pre>
     </div>
 
-    <div class="inspector-pane inspector-pane-out">
+    <div class="inspector-pane inspector-pane-out" id="inspector-pane-out">
       <div class="pane-label font-mono">
-        <span id="inspector-out-heading">DEPLOYED.OUTCOME</span>
-        <span id="inspector-out-tag">SHIPPED[SELF_SERVICE_APP]</span>
+        <span id="inspector-out-heading">BENCHMARK.OUTCOME</span>
+        <span id="inspector-out-tag">EVAL[AGENT_HITL_CI]</span>
       </div>
       <pre class="code-readout" id="inspector-output"></pre>
       <div class="prob-bars" id="inspector-bars"></div>
       <div class="inspector-foot font-mono">
-        <a id="inspector-link" href="/projetos/bees-self-service-databricks-app" class="inspector-cta">
+        <a id="inspector-link" href="/projetos/agentic-doc-triage" class="inspector-cta">
           <BiText en="Read full case study →" pt="Ler estudo de caso completo →" />
         </a>
       </div>
@@ -81,120 +120,15 @@ import BiText from './BiText.astro';
 
 <script is:inline>
   (function () {
+    const ORDER = ['triage', 'bees', 'ocr', 'enel'];
+    const INTERVAL_MS = 6500;
+
     const CASES = {
-      bees: {
-        dot: 'dot-green',
-        href: '/projetos/bees-self-service-databricks-app',
-        en: {
-          meta: 'PRODUCTION · AB INBEV (BEES)',
-          inHeading: 'FIELD.BOTTLENECK',
-          outHeading: 'DEPLOYED.OUTCOME',
-          inTag: 'DISCOVERY[OPS_PAIN]',
-          outTag: 'SHIPPED[SELF_SERVICE_APP]',
-          input: `{
-  "client_team": "~10 non-technical support analysts",
-  "bottleneck": "1-by-1 CNPJ lookups (~30s each) + notebook edits",
-  "risk": "cluster errors & copy-paste drift",
-  "fde_framing": "turn SQL logic into a zero-code batch app"
-}`,
-          output: `{
-  "solution": "Self-Service Databricks App (FastAPI + SQL)",
-  "throughput": "thousands of CNPJs / single run",
-  "handoff": "ERP-ready formatted XLSX download",
-  "adoption": "10/10 analysts active daily",
-  "status": "DEPLOYED_DAILY_USE"
-}`,
-          bars: [
-            { label: 'Batch scale', pct: 96, val: '1→1000s', color: 'var(--status-bright)' },
-            { label: 'Team adoption', pct: 100, val: '10/10', color: 'var(--ink)' },
-            { label: 'Manual edits', pct: 4, val: '↓ 96%', color: 'var(--accent)' },
-          ],
-        },
-        pt: {
-          meta: 'PRODUÇÃO · AB INBEV (BEES)',
-          inHeading: 'GARGALO.OPERACIONAL',
-          outHeading: 'ENTREGA.PRODUÇÃO',
-          inTag: 'DESCOBERTA[DOR_OPS]',
-          outTag: 'ENTREGUE[APP_SELF_SERVICE]',
-          input: `{
-  "time_cliente": "~10 analistas de suporte não técnicos",
-  "gargalo": "consultas 1 a 1 de CNPJ (~30s) + edição em notebooks",
-  "risco": "erros de cluster e falhas de copiar/colar",
-  "enquadramento_fde": "transformar SQL em app em lote sem código"
-}`,
-          output: `{
-  "solucao": "Databricks App Self-Service (FastAPI + SQL)",
-  "escala": "milhares de CNPJs em uma execução",
-  "entrega": "download de XLSX pronto para o ERP",
-  "adocao": "10/10 analistas usando diariamente",
-  "status": "PRODUCAO_USO_DIARIO"
-}`,
-          bars: [
-            { label: 'Escala em lote', pct: 96, val: '1→1000s', color: 'var(--status-bright)' },
-            { label: 'Adoção do time', pct: 100, val: '10/10', color: 'var(--ink)' },
-            { label: 'Edições manuais', pct: 4, val: '↓ 96%', color: 'var(--accent)' },
-          ],
-        },
-      },
-      ocr: {
-        dot: 'dot-ink',
-        href: '/projetos/sirtec-ocr-field-audit',
-        en: {
-          meta: 'PRODUCTION AUDIT · SIRTEC UTILITIES',
-          inHeading: 'FIELD.BOTTLENECK',
-          outHeading: 'DEPLOYED.OUTCOME',
-          inTag: 'DISCOVERY[REVENUE_LEAK]',
-          outTag: 'SHIPPED[OCR_AUDIT_ROI]',
-          input: `{
-  "origin": "spotted proactively outside IT (PCP ops)",
-  "evidence": "thousands of watermarked field photos (12m)",
-  "pain_point": "tree-pruning billing unverified at scale",
-  "fde_framing": "automate 100% photo reconciliation"
-}`,
-          output: `{
-  "solution": "Python + OpenCV + PyTesseract Audit",
-  "coverage": "100% of 1-year service backlog",
-  "business_roi": "~BRL 200,000 audited savings",
-  "outcome": "Direct promotion -> Innovation team",
-  "status": "VERIFIED_BY_FINANCE"
-}`,
-          bars: [
-            { label: 'Backlog audited', pct: 100, val: '100%', color: 'var(--status-bright)' },
-            { label: 'Cost recovered', pct: 88, val: 'R$200k', color: 'var(--ink)' },
-            { label: 'Spot-check gap', pct: 8, val: '↓ 92%', color: 'var(--accent)' },
-          ],
-        },
-        pt: {
-          meta: 'AUDITORIA PRODUÇÃO · SIRTEC ENERGIA',
-          inHeading: 'GARGALO.OPERACIONAL',
-          outHeading: 'ENTREGA.PRODUÇÃO',
-          inTag: 'DESCOBERTA[DESVIO_RECEITA]',
-          outTag: 'ENTREGUE[AUDITORIA_OCR]',
-          input: `{
-  "origem": "identificado proativamente fora de TI (PCP)",
-  "evidencia": "milhares de fotos com marca d’água (12 meses)",
-  "dor": "faturamento de poda sem verificação em escala",
-  "enquadramento_fde": "automatizar 100% da conciliação de fotos"
-}`,
-          output: `{
-  "solucao": "Auditoria Python + OpenCV + PyTesseract",
-  "cobertura": "100% do backlog de 1 ano de serviços",
-  "roi_negocio": "~R$ 200.000 auditados e recuperados",
-  "desdobramento": "Promoção direta -> time de Inovação",
-  "status": "VALIDADO_FINANCEIRO"
-}`,
-          bars: [
-            { label: 'Backlog auditado', pct: 100, val: '100%', color: 'var(--status-bright)' },
-            { label: 'Valor recuperado', pct: 88, val: 'R$200k', color: 'var(--ink)' },
-            { label: 'Ponto cego', pct: 8, val: '↓ 92%', color: 'var(--accent)' },
-          ],
-        },
-      },
       triage: {
         dot: 'dot-red',
         href: '/projetos/agentic-doc-triage',
         en: {
-          meta: 'OPEN-SOURCE BENCHMARK · CI EVAL GATE',
+          meta: 'OPEN-SOURCE PROJECT · CI EVAL GATE',
           inHeading: 'SYSTEM.CHALLENGE',
           outHeading: 'BENCHMARK.OUTCOME',
           inTag: 'DISCOVERY[ERP_TRIAGE]',
@@ -220,7 +154,7 @@ import BiText from './BiText.astro';
           ],
         },
         pt: {
-          meta: 'BENCHMARK OPEN-SOURCE · EVAL CI',
+          meta: 'PROJETO OPEN-SOURCE · EVAL CI',
           inHeading: 'DESAFIO.SISTEMA',
           outHeading: 'RESULTADO.BENCHMARK',
           inTag: 'DESCOBERTA[TRIAGEM_ERP]',
@@ -246,23 +180,215 @@ import BiText from './BiText.astro';
           ],
         },
       },
+      bees: {
+        dot: 'dot-green',
+        href: '/projetos/bees-self-service-databricks-app',
+        en: {
+          meta: 'PRODUCTION CASE · AB INBEV (BEES)',
+          inHeading: 'FIELD.BOTTLENECK',
+          outHeading: 'DEPLOYED.OUTCOME',
+          inTag: 'DISCOVERY[OPS_PAIN]',
+          outTag: 'SHIPPED[SELF_SERVICE_APP]',
+          input: `{
+  "client_team": "~10 non-technical support analysts",
+  "bottleneck": "1-by-1 CNPJ lookups (~30s each) + notebook edits",
+  "risk": "cluster errors & copy-paste drift",
+  "fde_framing": "turn SQL logic into a zero-code batch app"
+}`,
+          output: `{
+  "solution": "Self-Service Databricks App (FastAPI + SQL)",
+  "modules": 4,
+  "throughput": "thousands of CNPJs / single run",
+  "handoff": "ERP-ready formatted XLSX download",
+  "adoption": "10/10 analysts active daily",
+  "status": "DEPLOYED_DAILY_USE"
+}`,
+          bars: [
+            { label: 'Batch scale', pct: 96, val: '1→1000s', color: 'var(--status-bright)' },
+            { label: 'Team adoption', pct: 100, val: '10/10', color: 'var(--ink)' },
+            { label: 'Manual edits', pct: 4, val: '↓ 96%', color: 'var(--accent)' },
+          ],
+        },
+        pt: {
+          meta: 'ESTUDO DE CASO · AB INBEV (BEES)',
+          inHeading: 'GARGALO.OPERACIONAL',
+          outHeading: 'ENTREGA.PRODUÇÃO',
+          inTag: 'DESCOBERTA[DOR_OPS]',
+          outTag: 'ENTREGUE[APP_SELF_SERVICE]',
+          input: `{
+  "time_cliente": "~10 analistas de suporte não técnicos",
+  "gargalo": "consultas 1 a 1 de CNPJ (~30s) + edição em notebooks",
+  "risco": "erros de cluster e falhas de copiar/colar",
+  "enquadramento_fde": "transformar SQL em app em lote sem código"
+}`,
+          output: `{
+  "solucao": "Databricks App Self-Service (FastAPI + SQL)",
+  "modulos": 4,
+  "escala": "milhares de CNPJs em uma execução",
+  "entrega": "download de XLSX pronto para o ERP",
+  "adocao": "10/10 analistas usando diariamente",
+  "status": "PRODUCAO_USO_DIARIO"
+}`,
+          bars: [
+            { label: 'Escala em lote', pct: 96, val: '1→1000s', color: 'var(--status-bright)' },
+            { label: 'Adoção do time', pct: 100, val: '10/10', color: 'var(--ink)' },
+            { label: 'Edições manuais', pct: 4, val: '↓ 96%', color: 'var(--accent)' },
+          ],
+        },
+      },
+      ocr: {
+        dot: 'dot-ink',
+        href: '/projetos/sirtec-ocr-field-audit',
+        en: {
+          meta: 'PRODUCTION CASE · SIRTEC UTILITIES',
+          inHeading: 'FIELD.BOTTLENECK',
+          outHeading: 'DEPLOYED.OUTCOME',
+          inTag: 'DISCOVERY[REVENUE_LEAK]',
+          outTag: 'SHIPPED[OCR_AUDIT_ROI]',
+          input: `{
+  "origin": "spotted proactively outside IT (PCP ops)",
+  "evidence": "2,000+ watermarked field photos (12m)",
+  "pain_point": "tree-pruning billing unverified at scale",
+  "fde_framing": "automate 100% photo reconciliation"
+}`,
+          output: `{
+  "solution": "Python + OpenCV + PyTesseract Audit",
+  "photos_processed": 2000,
+  "business_roi": "~BRL 200,000 audited savings",
+  "outcome": "Direct promotion -> Innovation team",
+  "status": "VERIFIED_BY_FINANCE"
+}`,
+          bars: [
+            { label: 'Backlog audited', pct: 100, val: '100%', color: 'var(--status-bright)' },
+            { label: 'Cost recovered', pct: 88, val: 'R$200k', color: 'var(--ink)' },
+            { label: 'Spot-check gap', pct: 8, val: '↓ 92%', color: 'var(--accent)' },
+          ],
+        },
+        pt: {
+          meta: 'ESTUDO DE CASO · SIRTEC ENERGIA',
+          inHeading: 'GARGALO.OPERACIONAL',
+          outHeading: 'ENTREGA.PRODUÇÃO',
+          inTag: 'DESCOBERTA[DESVIO_RECEITA]',
+          outTag: 'ENTREGUE[AUDITORIA_OCR]',
+          input: `{
+  "origem": "identificado proativamente fora de TI (PCP)",
+  "evidencia": "2.000+ fotos com marca d’água (12 meses)",
+  "dor": "faturamento de poda sem verificação em escala",
+  "enquadramento_fde": "automatizar 100% da conciliação de fotos"
+}`,
+          output: `{
+  "solucao": "Auditoria Python + OpenCV + PyTesseract",
+  "fotos_processadas": 2000,
+  "roi_negocio": "~R$ 200.000 auditados e recuperados",
+  "desdobramento": "Promoção direta -> time de Inovação",
+  "status": "VALIDADO_FINANCEIRO"
+}`,
+          bars: [
+            { label: 'Backlog auditado', pct: 100, val: '100%', color: 'var(--status-bright)' },
+            { label: 'Valor recuperado', pct: 88, val: 'R$200k', color: 'var(--ink)' },
+            { label: 'Ponto cego', pct: 8, val: '↓ 92%', color: 'var(--accent)' },
+          ],
+        },
+      },
+      enel: {
+        dot: 'dot-green',
+        href: '/projetos/enel-portal-automation-suite',
+        en: {
+          meta: 'PRODUCTION CASE · ENEL UTILITIES',
+          inHeading: 'FIELD.BOTTLENECK',
+          outHeading: 'DEPLOYED.OUTCOME',
+          inTag: 'DISCOVERY[MANUAL_PORTALS]',
+          outTag: 'SHIPPED[PLAYWRIGHT_RPA]',
+          input: `{
+  "daily_load": "~2h/day manual portal updates from sheets",
+  "actions": ["status updates", "evidence uploads", "forms"],
+  "risk": "silent skipped rows & repetitive analyst toil",
+  "fde_framing": "deterministic headless automation, zero LLMs"
+}`,
+          output: `{
+  "solution": "3+ Headless Python + Playwright Flows + Power BI",
+  "hours_saved_mo": 40,
+  "auditability": "schema check + per-row execution logs",
+  "llm_calls": 0,
+  "status": "DEPLOYED_DAILY_USE"
+}`,
+          bars: [
+            { label: 'Time saved', pct: 85, val: '~40h/mo', color: 'var(--status-bright)' },
+            { label: 'Daily flows', pct: 100, val: '3+ flows', color: 'var(--ink)' },
+            { label: 'LLM overhead', pct: 0, val: '0 LLMs', color: 'var(--accent)' },
+          ],
+        },
+        pt: {
+          meta: 'ESTUDO DE CASO · ENEL ENERGIA',
+          inHeading: 'GARGALO.OPERACIONAL',
+          outHeading: 'ENTREGA.PRODUÇÃO',
+          inTag: 'DESCOBERTA[PORTAIS_MANUAIS]',
+          outTag: 'ENTREGUE[PLAYWRIGHT_RPA]',
+          input: `{
+  "carga_diaria": "~2h/dia atualizando portais via planilhas",
+  "acoes": ["alterar status", "anexar evidências", "formulários"],
+  "risco": "linhas puladas em silêncio e trabalho repetitivo",
+  "enquadramento_fde": "automação headless determinística, zero LLMs"
+}`,
+          output: `{
+  "solucao": "3+ Fluxos Python + Playwright Headless + Power BI",
+  "horas_salvas_mes": 40,
+  "auditabilidade": "validação de schema + log por registro",
+  "chamadas_llm": 0,
+  "status": "PRODUCAO_USO_DIARIO"
+}`,
+          bars: [
+            { label: 'Tempo salvo', pct: 85, val: '~40h/mês', color: 'var(--status-bright)' },
+            { label: 'Fluxos diários', pct: 100, val: '3+ fluxos', color: 'var(--ink)' },
+            { label: 'Custo de LLM', pct: 0, val: '0 LLMs', color: 'var(--accent)' },
+          ],
+        },
+      },
     };
 
+    const STATUS_TOKENS = new Set([
+      '"DEPLOYED_DAILY_USE"',
+      '"VERIFIED_BY_FINANCE"',
+      '"PASSED"',
+      '"PRODUCAO_USO_DIARIO"',
+      '"VALIDADO_FINANCEIRO"',
+      '"APROVADO"',
+    ]);
+
     function highlight(raw) {
-      return raw
+      const escaped = raw
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
-        .replace(/"([^"]+)":/g, '<span class="tok-key">"$1"</span>:')
-        .replace(
-          /: ("(?:DEPLOYED_DAILY_USE|VERIFIED_BY_FINANCE|PASSED|PRODUCAO_USO_DIARIO|VALIDADO_FINANCEIRO|APROVADO)")/g,
-          ': <span class="tok-ok">$1</span>'
-        )
-        .replace(/: ("[^"]*")/g, ': <span class="tok-str">$1</span>')
-        .replace(/: (true|false|\d+(?:\.\d+)?)/g, ': <span class="tok-num">$1</span>');
+        .replace(/>/g, '&gt;');
+      return escaped.replace(
+        /("(?:\\.|[^"\\])*")(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d+)?|[{}[\],:]/g,
+        (match, str, colon, boolOrNull) => {
+          if (str) {
+            if (colon) {
+              return `<span class="tok-key">${str}</span><span class="tok-punc">${colon}</span>`;
+            }
+            if (STATUS_TOKENS.has(str)) {
+              return `<span class="tok-ok">${str}</span>`;
+            }
+            return `<span class="tok-str">${str}</span>`;
+          }
+          if (boolOrNull !== undefined || /^-?\d/.test(match)) {
+            return `<span class="tok-num">${match}</span>`;
+          }
+          return `<span class="tok-punc">${match}</span>`;
+        }
+      );
     }
 
+    const rootEl = document.querySelector('[data-inspector-root]');
     const metaEl = document.getElementById('inspector-meta');
+    const counterEl = document.getElementById('inspector-counter');
+    const playBtn = document.getElementById('inspector-play-toggle');
+    const playIcon = document.getElementById('inspector-play-icon');
+    const playText = document.getElementById('inspector-play-text');
     const panelEl = document.getElementById('inspector-panel');
+    const paneInEl = document.getElementById('inspector-pane-in');
+    const paneOutEl = document.getElementById('inspector-pane-out');
     const inHeadingEl = document.getElementById('inspector-in-heading');
     const outHeadingEl = document.getElementById('inspector-out-heading');
     const inTagEl = document.getElementById('inspector-in-tag');
@@ -273,20 +399,64 @@ import BiText from './BiText.astro';
     const linkEl = document.getElementById('inspector-link');
     const tabs = Array.from(document.querySelectorAll('.inspector-tab'));
 
-    let currentKey = 'bees';
+    const reducedMotion =
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let currentKey = 'triage';
+    let manualPaused = reducedMotion;
+    let isHovered = false;
+    let isFocusedInside = false;
+    let isInView = false;
+    let isTabVisible = !document.hidden;
+
+    let elapsedMs = 0;
+    let lastTickTs = null;
+    let rafId = null;
 
     function getLang() {
       return document.documentElement.getAttribute('data-lang') === 'pt' ? 'pt' : 'en';
     }
 
-    function render(key) {
+    function updatePlayUi() {
+      if (!playBtn || !playIcon || !playText) return;
+      const lang = getLang();
+      playBtn.setAttribute('aria-pressed', manualPaused ? 'true' : 'false');
+      playBtn.classList.toggle('is-paused', manualPaused);
+      playIcon.textContent = manualPaused ? '▶' : '❚❚';
+      playText.textContent = manualPaused
+        ? (lang === 'pt' ? 'PAUSADO' : 'PAUSED')
+        : 'AUTO';
+    }
+
+    function setActiveProgress(ratio) {
+      tabs.forEach((t) => {
+        const bar = t.querySelector('.tab-progress');
+        if (!bar) return;
+        const isCurrent = t.getAttribute('data-case') === currentKey;
+        bar.style.transform = isCurrent ? `scaleX(${Math.min(1, Math.max(0, ratio))})` : 'scaleX(0)';
+      });
+    }
+
+    function triggerPaneAnimation() {
+      if (reducedMotion) return;
+      [paneInEl, paneOutEl].forEach((pane) => {
+        if (!pane) return;
+        pane.classList.remove('is-entering');
+        void pane.offsetWidth;
+        pane.classList.add('is-entering');
+      });
+    }
+
+    function render(key, animate) {
       currentKey = key;
       const item = CASES[key];
       if (!item || !inEl || !outEl || !barsEl) return;
       const lang = getLang();
       const c = item[lang] || item.en;
+      const idx = ORDER.indexOf(key);
 
       if (metaEl) metaEl.innerHTML = `<span class="signal-dot ${item.dot}"></span><span>${c.meta}</span>`;
+      if (counterEl) counterEl.textContent = `0${idx + 1} / 0${ORDER.length}`;
       if (inHeadingEl) inHeadingEl.textContent = c.inHeading;
       if (outHeadingEl) outHeadingEl.textContent = c.outHeading;
       if (inTagEl) inTagEl.textContent = c.inTag;
@@ -296,19 +466,38 @@ import BiText from './BiText.astro';
 
       inEl.innerHTML = highlight(c.input);
       outEl.innerHTML = highlight(c.output);
+
       barsEl.innerHTML = c.bars
         .map(
           (b) => `
           <div class="prob-row">
             <span>${b.label}</span>
-            <div class="prob-track"><div class="prob-fill" style="width:${b.pct}%;background:${b.color};"></div></div>
+            <div class="prob-track"><div class="prob-fill" data-target-pct="${b.pct}" style="width:${animate && !reducedMotion ? 0 : b.pct}%;background:${b.color};"></div></div>
             <span class="prob-val">${b.val}</span>
           </div>`
         )
         .join('');
+
+      if (animate) {
+        triggerPaneAnimation();
+        if (!reducedMotion) {
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              barsEl.querySelectorAll('.prob-fill').forEach((fill) => {
+                const target = fill.getAttribute('data-target-pct') || '0';
+                fill.style.width = `${target}%`;
+              });
+            });
+          });
+        }
+      }
+
+      updatePlayUi();
     }
 
-    function activateTab(btn, shouldFocus) {
+    function activateCase(key, shouldFocus) {
+      const btn = tabs.find((t) => t.getAttribute('data-case') === key);
+      if (!btn) return;
       tabs.forEach((b) => {
         const active = b === btn;
         b.classList.toggle('is-active', active);
@@ -316,30 +505,108 @@ import BiText from './BiText.astro';
         b.setAttribute('tabindex', active ? '0' : '-1');
       });
       if (shouldFocus) btn.focus();
-      render(btn.getAttribute('data-case'));
+      elapsedMs = 0;
+      lastTickTs = null;
+      setActiveProgress(0);
+      render(key, true);
+    }
+
+    function canAutoPlay() {
+      return !manualPaused && !isHovered && !isFocusedInside && isInView && isTabVisible;
+    }
+
+    function tick(ts) {
+      if (canAutoPlay()) {
+        if (lastTickTs === null) {
+          lastTickTs = ts;
+        } else {
+          elapsedMs += ts - lastTickTs;
+          lastTickTs = ts;
+        }
+        const ratio = elapsedMs / INTERVAL_MS;
+        setActiveProgress(ratio);
+        if (elapsedMs >= INTERVAL_MS) {
+          const nextIdx = (ORDER.indexOf(currentKey) + 1) % ORDER.length;
+          activateCase(ORDER[nextIdx], false);
+        }
+      } else {
+        lastTickTs = null;
+      }
+      rafId = requestAnimationFrame(tick);
     }
 
     tabs.forEach((btn, idx) => {
-      btn.addEventListener('click', () => activateTab(btn, false));
+      btn.addEventListener('click', () => activateCase(btn.getAttribute('data-case'), false));
       btn.addEventListener('keydown', (e) => {
         if (e.key === 'ArrowRight') {
           e.preventDefault();
-          activateTab(tabs[(idx + 1) % tabs.length], true);
+          activateCase(tabs[(idx + 1) % tabs.length].getAttribute('data-case'), true);
         } else if (e.key === 'ArrowLeft') {
           e.preventDefault();
-          activateTab(tabs[(idx - 1 + tabs.length) % tabs.length], true);
+          activateCase(tabs[(idx - 1 + tabs.length) % tabs.length].getAttribute('data-case'), true);
         } else if (e.key === 'Home') {
           e.preventDefault();
-          activateTab(tabs[0], true);
+          activateCase(tabs[0].getAttribute('data-case'), true);
         } else if (e.key === 'End') {
           e.preventDefault();
-          activateTab(tabs[tabs.length - 1], true);
+          activateCase(tabs[tabs.length - 1].getAttribute('data-case'), true);
         }
       });
     });
 
-    window.addEventListener('jp:lang-change', () => render(currentKey));
-    render('bees');
+    if (playBtn) {
+      playBtn.addEventListener('click', () => {
+        manualPaused = !manualPaused;
+        lastTickTs = null;
+        if (manualPaused) {
+          setActiveProgress(elapsedMs / INTERVAL_MS);
+        }
+        updatePlayUi();
+      });
+    }
+
+    if (rootEl) {
+      rootEl.addEventListener('mouseenter', () => {
+        isHovered = true;
+      });
+      rootEl.addEventListener('mouseleave', () => {
+        isHovered = false;
+      });
+      rootEl.addEventListener('focusin', () => {
+        isFocusedInside = true;
+      });
+      rootEl.addEventListener('focusout', (e) => {
+        if (!rootEl.contains(e.relatedTarget)) {
+          isFocusedInside = false;
+        }
+      });
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              isInView = entry.isIntersecting;
+            });
+          },
+          { threshold: 0.25 }
+        );
+        observer.observe(rootEl);
+      } else {
+        isInView = true;
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      isTabVisible = !document.hidden;
+      lastTickTs = null;
+    });
+
+    window.addEventListener('jp:lang-change', () => render(currentKey, false));
+
+    render('triage', false);
+    if (!rafId) {
+      rafId = requestAnimationFrame(tick);
+    }
   })();
 </script>
 
@@ -352,27 +619,36 @@ import BiText from './BiText.astro';
 
   .inspector-toolbar {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
+    flex-direction: column;
     border-bottom: 1px solid var(--ink);
     background: var(--bg-bar);
   }
 
   .inspector-tabs {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: 1px solid var(--line-soft);
   }
 
   .inspector-tab {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
     border: 0;
     border-right: 1px solid var(--line-soft);
     background: transparent;
     color: var(--ink-body);
     font-family: var(--font-mono);
-    font-size: 0.72rem;
-    padding: 10px 12px;
-    transition: background-color 0.14s ease, color 0.14s ease;
+    font-size: 0.71rem;
+    padding: 11px 12px 13px;
+    text-align: left;
+    transition: background-color 0.16s ease, color 0.16s ease;
+    overflow: hidden;
+  }
+
+  .inspector-tab:last-child {
+    border-right: 0;
   }
 
   .inspector-tab:hover {
@@ -384,13 +660,94 @@ import BiText from './BiText.astro';
     color: var(--bg);
   }
 
-  .inspector-meta {
+  .tab-idx {
+    font-size: 0.65rem;
+    font-weight: 700;
+    opacity: 0.65;
+    flex-shrink: 0;
+  }
+
+  .inspector-tab.is-active .tab-idx {
+    color: var(--accent);
+    opacity: 1;
+  }
+
+  .tab-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .tab-progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    pointer-events: none;
+  }
+
+  .inspector-subbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 7px 14px;
     font-size: 0.69rem;
     color: var(--ink-secondary);
-    padding: 8px 12px;
+  }
+
+  .inspector-meta {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 7px;
+    letter-spacing: 0.04em;
+  }
+
+  .inspector-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .inspector-counter {
+    color: var(--ink-muted);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+
+  .inspector-play-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid var(--line-soft);
+    background: var(--bg-elevated);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    padding: 3px 8px;
+    border-radius: 2px;
+    transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease;
+  }
+
+  .inspector-play-btn:hover {
+    border-color: var(--ink);
+  }
+
+  .inspector-play-btn.is-paused {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .play-icon {
+    font-size: 0.62rem;
+    line-height: 1;
   }
 
   .inspector-grid {
@@ -403,11 +760,30 @@ import BiText from './BiText.astro';
     text-align: left;
   }
 
+  .inspector-pane.is-entering {
+    animation: inspectorPaneEnter 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
   .inspector-pane-out {
     border-left: 1px solid var(--ink);
     background: var(--bg-panel);
     display: flex;
     flex-direction: column;
+  }
+
+  .inspector-pane-out.is-entering {
+    animation-delay: 0.05s;
+  }
+
+  @keyframes inspectorPaneEnter {
+    from {
+      opacity: 0;
+      transform: translateY(7px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   .pane-label {
@@ -425,18 +801,42 @@ import BiText from './BiText.astro';
 
   .code-readout {
     margin: 0;
+    padding: 12px 14px;
+    border-radius: 3px;
+    background: var(--code-bg);
     font-family: var(--font-code);
-    font-size: 0.78rem;
-    line-height: 1.62;
+    font-size: 0.79rem;
+    line-height: 1.68;
     color: var(--ink);
     white-space: pre-wrap;
     word-break: break-word;
   }
 
-  .code-readout :global(.tok-key) { color: var(--tok-key); font-weight: 500; }
-  .code-readout :global(.tok-str) { color: var(--tok-str); }
-  .code-readout :global(.tok-num) { color: var(--tok-num); font-weight: 500; }
-  .code-readout :global(.tok-ok) { color: var(--tok-ok); font-weight: 600; }
+  .code-readout :global(.tok-key) {
+    color: var(--tok-key);
+    font-weight: 600;
+  }
+
+  .code-readout :global(.tok-str) {
+    color: var(--tok-str);
+  }
+
+  .code-readout :global(.tok-num) {
+    color: var(--tok-num);
+    font-weight: 700;
+  }
+
+  .code-readout :global(.tok-ok) {
+    color: var(--tok-ok);
+    background: var(--tok-ok-bg);
+    padding: 1px 5px;
+    border-radius: 2px;
+    font-weight: 700;
+  }
+
+  .code-readout :global(.tok-punc) {
+    color: var(--tok-punc);
+  }
 
   .prob-bars {
     margin-top: 14px;
@@ -449,7 +849,7 @@ import BiText from './BiText.astro';
 
   .prob-bars :global(.prob-row) {
     display: grid;
-    grid-template-columns: 124px 1fr 62px;
+    grid-template-columns: 124px 1fr 68px;
     align-items: center;
     gap: 10px;
     font-family: var(--font-mono);
@@ -461,11 +861,12 @@ import BiText from './BiText.astro';
     height: 7px;
     background: var(--code-bg);
     overflow: hidden;
+    border-radius: 1px;
   }
 
   .prob-bars :global(.prob-fill) {
     height: 100%;
-    transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .prob-bars :global(.prob-val) {
@@ -493,6 +894,18 @@ import BiText from './BiText.astro';
   }
 
   @media (max-width: 820px) {
+    .inspector-tabs {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .inspector-tab:nth-child(2) {
+      border-right: 0;
+    }
+
+    .inspector-tab:nth-child(n + 3) {
+      border-top: 1px solid var(--line-soft);
+    }
+
     .inspector-grid {
       grid-template-columns: 1fr;
     }
@@ -503,7 +916,21 @@ import BiText from './BiText.astro';
     }
 
     .prob-bars :global(.prob-row) {
-      grid-template-columns: 104px 1fr 56px;
+      grid-template-columns: 104px 1fr 62px;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .inspector-tabs {
+      grid-template-columns: 1fr;
+    }
+
+    .inspector-tab {
+      border-right: 0;
+    }
+
+    .inspector-tab + .inspector-tab {
+      border-top: 1px solid var(--line-soft);
     }
   }
 </style>

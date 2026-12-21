@@ -19,7 +19,7 @@ import { featuredMosaic } from '../data/mosaic';
   activeSection="home"
 >
   <!-- ======================================================================
-       00 // HERO — Headline + CTAs + JP Monogram + Impact Strip + Inspector
+       00 // HERO — Headline + CTAs + JP Monogram + Impact Strip (Full Opening Fold)
        ====================================================================== -->
   <section class="hero-section">
     <div class="wide-container hero-top-grid">
@@ -62,7 +62,7 @@ import { featuredMosaic } from '../data/mosaic';
     </div>
 
     <!-- Real Production Impact Strip -->
-    <div class="editorial-container">
+    <div class="editorial-container hero-bottom-stack">
       <div class="impact-strip" aria-label="Measured operational impact">
         {thesis.impactStats.map((stat) => (
           <div class="impact-cell">
@@ -76,11 +76,35 @@ import { featuredMosaic } from '../data/mosaic';
           </div>
         ))}
       </div>
-    </div>
 
-    <div class="editorial-container hero-inspector-wrap">
-      <DecisionInspector />
+      <a href="#showcase" class="hero-scroll-cue font-mono">
+        <span>
+          <BiText
+            en="SCROLL TO INSPECT LIVE SYSTEMS (04)"
+            pt="ROLE PARA EXPLORAR OS PROJETOS (04)"
+          />
+        </span>
+        <span class="scroll-cue-arrow" aria-hidden="true">↓</span>
+      </a>
     </div>
+  </section>
+
+  <!-- ======================================================================
+       00.B // SYSTEM INSPECTOR — Separated from Hero, Revealed on Scroll
+       ====================================================================== -->
+  <section id="showcase" class="editorial-container showcase-section section-block" data-scroll-reveal>
+    <div class="showcase-head font-mono">
+      <span class="showcase-eyebrow">
+        <BiText en="00 // INTERACTIVE PROJECT INSPECTOR" pt="00 // MONITOR INTERATIVO DE PROJETOS" />
+      </span>
+      <span class="showcase-scope">
+        <BiText
+          en="1 Open-Source System + 3 Production Case Studies"
+          pt="1 Projeto Open-Source + 3 Estudos de Caso em Produção"
+        />
+      </span>
+    </div>
+    <DecisionInspector />
   </section>
 
   <!-- ======================================================================
@@ -215,16 +239,128 @@ import { featuredMosaic } from '../data/mosaic';
       ))}
     </div>
   </section>
+
+  <script is:inline>
+    (function () {
+      const reducedMotion =
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const targets = Array.from(document.querySelectorAll('[data-scroll-reveal]'));
+      if (targets.length === 0 || reducedMotion || !('IntersectionObserver' in window)) return;
+
+      targets.forEach((el) => el.classList.add('is-reveal-pending'));
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-revealed');
+              entry.target.classList.remove('is-reveal-pending');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.14, rootMargin: '0px 0px -40px 0px' }
+      );
+
+      targets.forEach((el) => observer.observe(el));
+    })();
+  </script>
 </BaseLayout>
 
 <style>
-  /* Hero */
+  /* Hero — Framed independently in the opening viewport */
   .hero-section {
     padding-top: 2.5rem;
-    padding-bottom: 1.5rem;
+    padding-bottom: 2.25rem;
     display: flex;
     flex-direction: column;
-    gap: 2.35rem;
+    justify-content: space-between;
+    gap: 2.5rem;
+  }
+
+  @media (min-width: 921px) and (min-height: 680px) {
+    .hero-section {
+      min-height: calc(100svh - 88px);
+      padding-top: clamp(2.5rem, 6vh, 4.25rem);
+      padding-bottom: 2rem;
+    }
+  }
+
+  .hero-bottom-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.45rem;
+  }
+
+  .hero-scroll-cue {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    align-self: center;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    color: var(--ink-muted);
+    padding: 0.35rem 0.75rem;
+    transition: color 0.15s ease;
+  }
+
+  .hero-scroll-cue:hover {
+    color: var(--accent);
+  }
+
+  .scroll-cue-arrow {
+    display: inline-block;
+    color: var(--accent);
+    animation: cueFloat 2.1s ease-in-out infinite;
+  }
+
+  @keyframes cueFloat {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(4px);
+    }
+  }
+
+  /* Showcase Section — Separated below Hero & Revealed on Scroll */
+  .showcase-section {
+    padding-top: 3.5rem;
+    padding-bottom: 1rem;
+    border-top: 1px solid var(--line-soft);
+    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .showcase-section.is-reveal-pending {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  .showcase-section.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .showcase-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 0.9rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.07em;
+  }
+
+  .showcase-eyebrow {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .showcase-scope {
+    color: var(--ink-muted);
   }
 
   .hero-top-grid {
@@ -355,10 +491,6 @@ import { featuredMosaic } from '../data/mosaic';
   .impact-sub {
     font-size: 0.65rem;
     color: var(--ink-muted);
-  }
-
-  .hero-inspector-wrap {
-    margin-top: -0.5rem;
   }
 
   /* Home Sections spacing */

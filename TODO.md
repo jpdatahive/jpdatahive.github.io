@@ -9,9 +9,6 @@ Lista do que falta para concluir a versão final do portfólio, organizada por p
 - [ ] **Adicionar retrato editorial**
   - Salvar a foto em `public/assets/portrait.jpg`.
   - Alterar `profile.portrait.disponivel` de `false` para `true` em `src/data/profile.ts`.
-- [ ] **Tornar o repositório público e ativar o GitHub Pages**
-  - O job `build` (`npm run check` + `npm run build`) já passa no GitHub Actions, mas o job `deploy` falha porque o repositório está **privado** (no plano gratuito do GitHub, o GitHub Pages só funciona em repositórios públicos).
-  - Quando estiver pronto para publicar: alterar a visibilidade para **Public** em **Settings → General → Danger Zone**, ativar **Settings → Pages → Source: GitHub Actions** e reexecutar o workflow.
 
 ---
 
@@ -50,3 +47,8 @@ Lista do que falta para concluir a versão final do portfólio, organizada por p
 - [x] Atualizar `README.md` e comentário de contagem em `src/data/mosaic.ts`
 - [x] Commit, push para `origin/main` e validação do `build` (`npm run check` + `npm run build`) no GitHub Actions
 - [x] Substituir os PDFs placeholder em `public/cv/` pelas versões finais (EN e PT-BR, 1 página ATS) alinhadas ao portfólio e remover comentário `TODO` em `src/data/profile.ts`
+- [x] Tornar o repositório público, configurar GitHub Pages para **GitHub Actions** (`build_type: workflow`) e publicar `https://jpdatahive.github.io` no ar (HTTP 200)
+- [x] Reordenar `projects.ts` com `agentic-doc-triage` (`SYS.01`) em 1º lugar e destacar todos os 4 itens na Home e no `DecisionInspector` (1 open-source + 3 estudos de caso, incluindo Enel)
+- [x] Atualizar syntax highlighting do JSON no `DecisionInspector` (Light & Dark WCAG AA: chaves cobalto, strings âmbar/dourado incluindo arrays, números vermelho Akira, status verde em badge e pontuação discreta)
+- [x] Adicionar transições suaves e rotação automática no `DecisionInspector` (barra de progresso por aba, pausa no hover/foco/fora da tela, botão Play/Pause e respeito a `prefers-reduced-motion`)
+- [x] Separar o Hero ("cabeçalho" da página) do `DecisionInspector` com enquadramento próprio na primeira dobra, indicador de rolagem e revelação suave na rolagem (`IntersectionObserver`)

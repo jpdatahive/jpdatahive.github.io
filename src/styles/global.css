@@ -35,10 +35,12 @@ html[data-theme="light"] {
   --status-soft: rgba(30, 128, 89, 0.13);
   --gray: #575549;
 
-  --tok-key: #575549;
-  --tok-str: #1A1511;
-  --tok-num: #DB152C;
-  --tok-ok: #176D4B;
+  --tok-key: #1D4E89;            /* Blueprint Cobalt — WCAG AA > 7.5:1 on paper */
+  --tok-str: #8A4513;            /* Warm Burnt Ochre — WCAG AA > 6.8:1 on paper */
+  --tok-num: #C8102E;            /* Akira Red */
+  --tok-ok: #136544;             /* Status Green */
+  --tok-ok-bg: rgba(30, 128, 89, 0.14);
+  --tok-punc: #7A7668;           /* Muted structural punctuation */
 
   --dot-pattern: rgba(26, 21, 17, 0.055);
 
@@ -74,10 +76,12 @@ html[data-theme="dark"] {
   --status-soft: rgba(52, 199, 140, 0.14);
   --gray: #A39F90;
 
-  --tok-key: #ACA89A;
-  --tok-str: #E9E5DA;
-  --tok-num: #F03247;
-  --tok-ok: #34C78C;
+  --tok-key: #7CC4FA;            /* Crisp Blueprint Sky — WCAG AA > 9:1 on dark */
+  --tok-str: #E5B869;            /* Editorial Warm Gold — WCAG AA > 9:1 on dark */
+  --tok-num: #FF5A6B;            /* Lifted Akira Red */
+  --tok-ok: #3CD696;             /* Lifted Status Green */
+  --tok-ok-bg: rgba(52, 199, 140, 0.16);
+  --tok-punc: #7F7B6D;           /* Muted structural punctuation */
 
   --dot-pattern: rgba(233, 229, 218, 0.045);
 }
