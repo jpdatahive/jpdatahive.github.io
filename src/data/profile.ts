@@ -54,7 +54,6 @@ export const profile = {
     linkedin: 'https://www.linkedin.com/in/jp-araujo-bonfim/',
     /** Opcional: cole seu link Cal.com ou Calendly aqui para exibir botão de agendamento no rodapé */
     calendar: '',
-    /** TODO: Substitua os arquivos placeholder em public/cv/ pelos seus PDFs finais */
     cvEn: '/cv/Joao_Pedro_Bonfim_CV_EN.pdf',
     cvPt: '/cv/Joao_Pedro_Bonfim_CV_PT.pdf',
   },
