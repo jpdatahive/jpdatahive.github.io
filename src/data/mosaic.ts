@@ -1,9 +1,105 @@
-import type { MosaicItem } from './types';
+import type { MosaicItem, PersonalPhotoItem } from './types';
+
+/**
+ * PERSONAL PHOTO REEL — Everyday snapshots ("a bit of what matters now")
+ */
+export const personalPhotos: PersonalPhotoItem[] = [
+  {
+    id: 'FRM.01',
+    frame: '01',
+    src: '/assets/photos/01-workstation-hyprland.jpg',
+    tag: { en: 'CRAFT & SETUP', pt: 'SETUP & CÓDIGO' },
+    titulo: {
+      en: 'Workstation · CachyOS + Hyprland',
+      pt: 'Estação de Trabalho · CachyOS + Hyprland',
+    },
+    legenda: {
+      en: 'Daily environment: Neovim, tiling window manager, notebook sketches, and this portfolio side by side.',
+      pt: 'Ambiente do dia a dia: Neovim, tiling window manager, caderno de rascunhos e este portfólio lado a lado.',
+    },
+    alt: {
+      en: 'Workstation monitor running Linux tiling window manager with Neovim and portfolio page, keyboard and sketch notebook on wooden desk.',
+      pt: 'Monitor rodando Linux com tiling window manager, Neovim e página do portfólio, teclado e caderno de rascunhos sobre mesa de madeira.',
+    },
+  },
+  {
+    id: 'FRM.02',
+    frame: '02',
+    src: '/assets/photos/02-notebook-draft.jpg',
+    tag: { en: 'PAPER FIRST', pt: 'NO PAPEL' },
+    titulo: {
+      en: 'Notebook Sketches · Visual Identity',
+      pt: 'Rascunhos no Caderno · Identidade Visual',
+    },
+    legenda: {
+      en: 'Before writing a single line of CSS: logo studies, the five-color palette, and notes on paper.',
+      pt: 'Antes da primeira linha de CSS: estudos do monograma JP, a paleta de cinco cores e anotações à mão.',
+    },
+    alt: {
+      en: 'Open notebook showing handwritten portfolio draft, JP logo sketches, and hex color palette notes beside a pen and keyboard.',
+      pt: 'Caderno aberto mostrando rascunho manuscrito do portfólio, esboços da logo JP e códigos hex da paleta de cores ao lado de caneta e teclado.',
+    },
+  },
+  {
+    id: 'FRM.03',
+    frame: '03',
+    src: '/assets/photos/03-desk-cat-music.jpg',
+    tag: { en: 'DAILY COMPANY', pt: 'COMPANHIA DIÁRIA' },
+    titulo: {
+      en: 'Desk Guard · Music & Late Sessions',
+      pt: 'Companhia na Mesa · Música & Foco',
+    },
+    legenda: {
+      en: 'White cat supervising the screen while music plays in the background.',
+      pt: 'Gato branco supervisionando a tela enquanto a trilha sonora toca ao fundo.',
+    },
+    alt: {
+      en: 'White long-haired cat sitting on wooden desk looking at monitor playing music, beside sketch notebook and keyboard.',
+      pt: 'Gato branco peludo sentado na mesa de madeira olhando para o monitor com música tocando, ao lado do caderno e teclado.',
+    },
+  },
+  {
+    id: 'FRM.04',
+    frame: '04',
+    src: '/assets/photos/04-reading-cat-nap.jpg',
+    tag: { en: 'READING & PAUSE', pt: 'LEITURA & PAUSA' },
+    titulo: {
+      en: 'Unreachable Keyboard · Slow Reading',
+      pt: 'Teclado Interditado · Leitura',
+    },
+    legenda: {
+      en: 'When the cat decides work is over and falls asleep over A Tormenta de Espadas and the keyboard.',
+      pt: 'Quando o gato decide que o expediente acabou e dorme sobre A Tormenta de Espadas e o teclado.',
+    },
+    alt: {
+      en: 'Black and white tuxedo cat sleeping with head resting on keyboard atop the book A Tormenta de Espadas beside a laptop.',
+      pt: 'Gato frajola dormindo com a cabeça apoiada no teclado sobre o livro A Tormenta de Espadas ao lado do notebook.',
+    },
+  },
+  {
+    id: 'FRM.05',
+    frame: '05',
+    src: '/assets/photos/05-pizza-wine-night.jpg',
+    tag: { en: 'OFF-SCREEN', pt: 'FORA DA TELA' },
+    titulo: {
+      en: 'Good Food & Good Company',
+      pt: 'Boa Mesa & Boa Companhia',
+    },
+    legenda: {
+      en: 'Artisanal pizza, red wine, and unhurried evenings away from the monitor.',
+      pt: 'Pizza artesanal, vinho tinto e noites sem pressa longe do monitor.',
+    },
+    alt: {
+      en: 'Two artisanal Neapolitan pizzas and two glasses of red wine served on a rustic wooden table.',
+      pt: 'Duas pizzas napolitanas artesanais e duas taças de vinho tinto servidas sobre mesa rústica de madeira.',
+    },
+  },
+];
 
 /**
  * MODULAR MOSAIC REGISTRY — Technical Artifacts + Personal Signal
  * 4 featured tiles on Home form a crisp 3x2 bento rectangle (2x1 + 1x2 + 1x1 + 1x1 = 6 cells).
- * All 6 items browsable & filterable on /mosaico.
+ * All 7 items browsable & filterable on /mosaico.
  */
 export const mosaicItems: MosaicItem[] = [
   {
@@ -25,22 +121,22 @@ export const mosaicItems: MosaicItem[] = [
     link_opcional: '/projetos/agentic-doc-triage',
   },
   {
-    id: 'MSC.02',
-    codigo: 'PER.01',
+    id: 'MSC.05',
+    codigo: 'NOW.01',
     titulo: {
-      en: 'Background & Setup',
-      pt: 'Origem & Setup',
+      en: 'Frames · What Matters Now',
+      pt: 'Frames · O Que Importa Agora',
     },
     legenda: {
-      en: 'From Caculé (BA) and electrical ops to automation & applied AI.',
-      pt: 'De Caculé (BA) e operações elétricas à automação e IA aplicada.',
+      en: 'Setup, notebook drafts, cats on the desk, reading, and evenings off-screen.',
+      pt: 'Setup, rascunhos no caderno, gatos na mesa, leitura e noites fora da tela.',
     },
     categoria: 'references',
-    categoria_label: { en: 'PERSONAL', pt: 'PESSOAL' },
+    categoria_label: { en: 'PERSONAL · 05', pt: 'PESSOAL · 05' },
     destaque_home: true,
     proporcao_grid: '1x2',
-    midia: { tipo: 'component', visual: 'personal-dossier' },
-    link_opcional: '/sobre',
+    midia: { tipo: 'component', visual: 'photo-reel' },
+    link_opcional: '/mosaico#frames',
   },
   {
     id: 'MSC.03',
@@ -77,6 +173,24 @@ export const mosaicItems: MosaicItem[] = [
     proporcao_grid: '1x1',
     midia: { tipo: 'component', visual: 'latency-chart' },
     link_opcional: '/projetos/agentic-doc-triage',
+  },
+  {
+    id: 'MSC.02',
+    codigo: 'PER.01',
+    titulo: {
+      en: 'Background & Setup',
+      pt: 'Origem & Setup',
+    },
+    legenda: {
+      en: 'From Caculé (BA) and electrical ops to automation & applied AI.',
+      pt: 'De Caculé (BA) e operações elétricas à automação e IA aplicada.',
+    },
+    categoria: 'references',
+    categoria_label: { en: 'PERSONAL', pt: 'PESSOAL' },
+    destaque_home: false,
+    proporcao_grid: '1x1',
+    midia: { tipo: 'component', visual: 'personal-dossier' },
+    link_opcional: '/sobre',
   },
   {
     id: 'MSC.06',

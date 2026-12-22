@@ -113,10 +113,21 @@ export interface MosaicItem {
           | 'ocr-matrix'
           | 'telemetry-grid'
           | 'decision-tree'
-          | 'latency-chart';
+          | 'latency-chart'
+          | 'photo-reel';
       }
     | { tipo: 'image'; src: string; alt: LocalizedText; tone?: 'editorial' | 'raw' };
   link_opcional?: string;
+}
+
+export interface PersonalPhotoItem {
+  id: string;
+  frame: string;
+  src: string;
+  tag: LocalizedText;
+  titulo: LocalizedText;
+  legenda: LocalizedText;
+  alt: LocalizedText;
 }
 
 export interface TimelineEntry {

@@ -1,5 +1,6 @@
 ---
 import BiText from './BiText.astro';
+import { personalPhotos } from '../data/mosaic';
 import type { MosaicItem } from '../data/types';
 
 export interface Props {
@@ -10,15 +11,17 @@ export interface Props {
 const { item, headingLevel = 'h3' } = Astro.props;
 const Heading = headingLevel;
 const spanClass = `span-${item.proporcao_grid}`;
-const Wrapper = item.link_opcional ? 'a' : 'div';
-const wrapperProps = item.link_opcional ? { href: item.link_opcional } : {};
+const isPhotoReel = item.midia.tipo === 'component' && item.midia.visual === 'photo-reel';
+const Wrapper = item.link_opcional && !isPhotoReel ? 'a' : 'div';
+const wrapperProps = item.link_opcional && !isPhotoReel ? { href: item.link_opcional } : {};
 const isImage = item.midia.tipo === 'image';
+const isPhotoFlush = isImage || isPhotoReel;
 const useEditorialMask = item.midia.tipo === 'image' && item.midia.tone !== 'raw';
 ---
 
 <article class={`mosaic-tile ${spanClass}`} data-category={item.categoria}>
   <Wrapper class="mosaic-surface" {...wrapperProps}>
-    <div class={`mosaic-visual ${isImage ? 'is-photo' : ''}`}>
+    <div class={`mosaic-visual ${isPhotoFlush ? 'is-photo' : ''}`}>
       {item.midia.tipo === 'image' ? (
         <div class={useEditorialMask ? 'editorial-photo-wrap mosaic-photo-box' : 'mosaic-photo-box'}>
           <img
@@ -165,6 +168,36 @@ const useEditorialMask = item.midia.tipo === 'image' && item.midia.tone !== 'raw
             <text x="426" y="114" text-anchor="middle" fill="var(--accent)" font-size="9.2" font-weight="700" font-family="JetBrains Mono">FILA HITL (0% ERRO)</text>
           </g>
         </svg>
+      ) : item.midia.visual === 'photo-reel' ? (
+        <div class="photo-reel" data-photo-reel>
+          <div class="reel-bar font-mono">
+            <span class="reel-status">
+              <span class="dossier-bar"></span>
+              <span data-reel-counter>01 / 0{personalPhotos.length}</span>
+            </span>
+            <div class="reel-controls">
+              <button type="button" class="reel-btn" data-reel-prev aria-label="Previous photo">←</button>
+              <button type="button" class="reel-btn" data-reel-play aria-pressed="false" aria-label="Pause photo reel">❚❚</button>
+              <button type="button" class="reel-btn" data-reel-next aria-label="Next photo">→</button>
+            </div>
+          </div>
+
+          <a href={item.link_opcional || '/mosaico#frames'} class="reel-viewport editorial-photo-wrap" aria-label="View full photo contact sheet">
+            {personalPhotos.map((photo, idx) => (
+              <img
+                src={photo.src}
+                alt={`${photo.alt.en} / ${photo.alt.pt}`}
+                class={`reel-img editorial-photo ${idx === 0 ? 'is-active' : ''}`}
+                data-reel-img={idx}
+                loading={idx === 0 ? 'eager' : 'lazy'}
+                decoding="async"
+              />
+            ))}
+            <span class="reel-frame-tag font-mono" data-reel-tag>
+              <BiText en={`#01 · ${personalPhotos[0].tag.en}`} pt={`#01 · ${personalPhotos[0].tag.pt}`} />
+            </span>
+          </a>
+        </div>
       ) : (
         <div class="vis-checklist font-mono">
           <div class="chk-row">
@@ -181,28 +214,126 @@ const useEditorialMask = item.midia.tipo === 'image' && item.midia.tone !== 'raw
           </div>
           <div class="chk-row">
             <span class="chk-red">●</span>
-            <span><BiText en="0.0% silent writes" pt="0,0% escritas silenciosas" /></span>
+            <span><BiText en="0% silent errors" pt="0% erros silenciosos" /></span>
           </div>
         </div>
       )}
     </div>
 
     <div class="mosaic-caption">
-      <div class="mosaic-caption-top">
-        <Heading class="mosaic-title font-display">
-          <BiText en={item.titulo.en} pt={item.titulo.pt} />
-        </Heading>
-        <span class="mosaic-cat font-mono">
-          <BiText en={item.categoria_label.en} pt={item.categoria_label.pt} />
-          {item.link_opcional && <span class="mosaic-arrow"> ↗</span>}
-        </span>
-      </div>
-      <p class="mosaic-desc">
-        <BiText en={item.legenda.en} pt={item.legenda.pt} />
-      </p>
+      {isPhotoReel && item.link_opcional ? (
+        <a href={item.link_opcional} class="mosaic-caption-link">
+          <div class="mosaic-caption-top">
+            <Heading class="mosaic-title font-display">
+              <BiText en={item.titulo.en} pt={item.titulo.pt} />
+            </Heading>
+            <span class="mosaic-cat font-mono">
+              <BiText en={item.categoria_label.en} pt={item.categoria_label.pt} />
+              <span class="mosaic-arrow"> ↗</span>
+            </span>
+          </div>
+          <p class="mosaic-desc">
+            <BiText en={item.legenda.en} pt={item.legenda.pt} />
+          </p>
+        </a>
+      ) : (
+        <>
+          <div class="mosaic-caption-top">
+            <Heading class="mosaic-title font-display">
+              <BiText en={item.titulo.en} pt={item.titulo.pt} />
+            </Heading>
+            <span class="mosaic-cat font-mono">
+              <BiText en={item.categoria_label.en} pt={item.categoria_label.pt} />
+              {item.link_opcional && <span class="mosaic-arrow"> ↗</span>}
+            </span>
+          </div>
+          <p class="mosaic-desc">
+            <BiText en={item.legenda.en} pt={item.legenda.pt} />
+          </p>
+        </>
+      )}
     </div>
   </Wrapper>
 </article>
+
+{isPhotoReel && (
+  <script
+    is:inline
+    define:vars={{
+      reelFrames: personalPhotos.map((p) => ({
+        frame: p.frame,
+        tag: p.tag,
+      })),
+    }}
+  >
+    (function () {
+      const roots = document.querySelectorAll('[data-photo-reel]');
+      const reducedMotion =
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      roots.forEach((root) => {
+        if (root.getAttribute('data-reel-init') === 'true') return;
+        root.setAttribute('data-reel-init', 'true');
+
+        const imgs = Array.from(root.querySelectorAll('[data-reel-img]'));
+        const counterEl = root.querySelector('[data-reel-counter]');
+        const tagEl = root.querySelector('[data-reel-tag]');
+        const prevBtn = root.querySelector('[data-reel-prev]');
+        const nextBtn = root.querySelector('[data-reel-next]');
+        const playBtn = root.querySelector('[data-reel-play]');
+        const total = imgs.length;
+        if (!total) return;
+
+        let idx = 0;
+        let paused = reducedMotion;
+        let hovered = false;
+        let timer = null;
+
+        function getLang() {
+          return document.documentElement.getAttribute('data-lang') === 'pt' ? 'pt' : 'en';
+        }
+
+        function render() {
+          const item = reelFrames[idx];
+          const lang = getLang();
+          imgs.forEach((img, i) => img.classList.toggle('is-active', i === idx));
+          if (counterEl) counterEl.textContent = `${item.frame} / 0${total}`;
+          if (tagEl) tagEl.textContent = `#${item.frame} · ${item.tag[lang]}`;
+          if (playBtn) {
+            playBtn.textContent = paused ? '▶' : '❚❚';
+            playBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+            playBtn.classList.toggle('is-paused', paused);
+          }
+        }
+
+        function go(next) {
+          idx = ((next % total) + total) % total;
+          render();
+        }
+
+        function restartTimer() {
+          if (timer) clearInterval(timer);
+          timer = setInterval(() => {
+            if (!paused && !hovered && !document.hidden) {
+              go(idx + 1);
+            }
+          }, 4500);
+        }
+
+        if (prevBtn) prevBtn.addEventListener('click', () => { go(idx - 1); restartTimer(); });
+        if (nextBtn) nextBtn.addEventListener('click', () => { go(idx + 1); restartTimer(); });
+        if (playBtn) playBtn.addEventListener('click', () => { paused = !paused; render(); });
+
+        root.addEventListener('mouseenter', () => { hovered = true; });
+        root.addEventListener('mouseleave', () => { hovered = false; });
+        window.addEventListener('jp:lang-change', render);
+
+        render();
+        restartTimer();
+      });
+    })();
+  </script>
+)}
 
 <style>
   .mosaic-tile {
@@ -254,6 +385,109 @@ const useEditorialMask = item.midia.tipo === 'image' && item.midia.tone !== 'raw
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+
+  /* Dynamic 35mm Photo Reel (Home 1x2 slot) */
+  .photo-reel {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-elevated);
+  }
+
+  .reel-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--line-soft);
+    background: var(--bg-bar);
+    font-size: 0.64rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  .reel-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .reel-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .reel-btn {
+    border: 1px solid var(--line-soft);
+    background: var(--bg-elevated);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 700;
+    line-height: 1;
+    padding: 3px 6px;
+    border-radius: 2px;
+    transition: border-color 0.14s ease, color 0.14s ease;
+  }
+
+  .reel-btn:hover {
+    border-color: var(--ink);
+  }
+
+  .reel-btn.is-paused {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .reel-viewport {
+    position: relative;
+    flex: 1;
+    min-height: 280px;
+    width: 100%;
+    display: block;
+    overflow: hidden;
+  }
+
+  .reel-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.4s ease, filter 0.32s ease;
+  }
+
+  .reel-img.is-active {
+    opacity: 1;
+  }
+
+  .reel-frame-tag {
+    position: absolute;
+    left: 0.65rem;
+    bottom: 0.65rem;
+    z-index: 2;
+    padding: 3px 7px;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #E9E5DA;
+    background: rgba(26, 21, 17, 0.82);
+    border: 1px solid rgba(233, 229, 218, 0.28);
+  }
+
+  .mosaic-caption-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .mosaic-caption-link:hover .mosaic-title {
+    color: var(--accent);
   }
 
   .mosaic-svg {

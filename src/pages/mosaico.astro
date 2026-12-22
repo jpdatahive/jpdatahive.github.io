@@ -2,8 +2,11 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BiText from '../components/BiText.astro';
 import SectionHeader from '../components/SectionHeader.astro';
+import PhotoContactSheet from '../components/PhotoContactSheet.astro';
 import MosaicTile from '../components/MosaicTile.astro';
 import { mosaicItems } from '../data/mosaic';
+
+const tileItems = mosaicItems.filter((item) => item.id !== 'MSC.05');
 
 const categories = [
   { key: 'all', en: 'ALL', pt: 'TUDO' },
@@ -33,12 +36,14 @@ const categories = [
   <section class="editorial-container">
     <SectionHeader
       index="04"
-      eyebrowEn="TECHNICAL ARTIFACTS & PERSONAL SIGNAL"
-      eyebrowPt="ARTEFATOS TÉCNICOS & REFERÊNCIAS PESSOAIS"
+      eyebrowEn="WHAT MATTERS NOW & TECHNICAL ARTIFACTS"
+      eyebrowPt="O QUE IMPORTA AGORA & ARTEFATOS TÉCNICOS"
       titleEn="Mosaic"
       titlePt="Mosaico"
       headingLevel="h1"
     />
+
+    <PhotoContactSheet />
 
     <div class="filter-row">
       <div class="filter-bar" role="group" aria-label="Filter mosaic by category">
@@ -54,12 +59,12 @@ const categories = [
         ))}
       </div>
       <span class="mosaic-count font-mono" data-mosaic-count>
-        {mosaicItems.length} / {mosaicItems.length}
+        {tileItems.length} / {tileItems.length}
       </span>
     </div>
 
     <div class="bento-full-grid" data-mosaic-grid>
-      {mosaicItems.map((item) => (
+      {tileItems.map((item) => (
         <MosaicTile item={item} headingLevel="h2" />
       ))}
     </div>
