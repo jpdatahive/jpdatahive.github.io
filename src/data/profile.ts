@@ -173,8 +173,8 @@ export const profile = {
         pt: 'Bacharelado em Engenharia de Software (previsão 2027)',
       },
       instituicao: {
-        en: 'Ampli · Following prior incomplete undergraduate studies in Electrical Engineering',
-        pt: 'Ampli · Após graduação anterior incompleta em Engenharia Elétrica',
+        en: 'Ampli (Anhanguera) · Following prior incomplete undergraduate studies in Electrical Engineering',
+        pt: 'Ampli (Anhanguera) · Após graduação anterior incompleta em Engenharia Elétrica',
       },
     },
     {
@@ -222,6 +222,7 @@ export const profile = {
         'LLM Extraction',
         'Human-in-the-Loop (HITL)',
         'Automated Evals',
+        'Pydantic',
         'Schema Validation',
       ],
     },
@@ -233,6 +234,7 @@ export const profile = {
       },
       itens: [
         'Databricks (Apps, SQL, Unity Catalog)',
+        'Pandas',
         'SQL & PostgreSQL',
         'SQLite',
         'Power BI & Excel',
@@ -249,10 +251,11 @@ export const profile = {
         'Python',
         'FastAPI',
         'Django',
-        'Playwright (Headless RPA)',
+        'Playwright',
         'HTMX',
+        'Bash / Linux',
         'Docker',
-        'Git & CI/CD',
+        'Git & GitHub Actions',
         'English C2',
       ],
     },
@@ -288,10 +291,11 @@ export const profile = {
       },
     ],
     interesses: [
-      { en: 'Linux & Tiling WMs', pt: 'Linux & Tiling WMs' },
-      { en: 'Applied AI & Automation', pt: 'IA Aplicada & Automação' },
-      { en: 'Literature', pt: 'Literatura' },
-      { en: 'Electrical & Industrial Ops', pt: 'Operações Elétricas & Industriais' },
+      { en: 'Linux & Tech', pt: 'Linux & Tech' },
+      { en: 'Sports', pt: 'Esportes' },
+      { en: 'Cooking', pt: 'Culinária' },
+      { en: 'Reading', pt: 'Leitura' },
+      { en: 'Animanga', pt: 'Animangá' },
     ],
     notasPessoais: [
       {
