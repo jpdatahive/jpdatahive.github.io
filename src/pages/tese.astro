@@ -26,10 +26,10 @@ import { projects } from '../data/projects';
   <section class="editorial-container">
     <SectionHeader
       index="01"
-      eyebrowEn="ENGINEERING MANIFESTO"
-      eyebrowPt="MANIFESTO DE ENGENHARIA"
-      titleEn="Engineering Thesis"
-      titlePt="Tese de Engenharia"
+      eyebrowEn="HOW I BUILD"
+      eyebrowPt="COMO EU CONSTRUO"
+      titleEn="You don't expect precision from a guess, nor flexibility from a rule."
+      titlePt="Não se espera exatidão de um palpite, nem flexibilidade de uma regra."
       headingLevel="h1"
     />
 
@@ -64,9 +64,6 @@ import { projects } from '../data/projects';
           </h3>
           <p class="p-lead">
             <BiText en={p.resumo.en} pt={p.resumo.pt} />
-          </p>
-          <p class="p-detail">
-            <BiText en={p.detalhe.en} pt={p.detalhe.pt} />
           </p>
         </article>
       ))}
@@ -111,14 +108,17 @@ import { projects } from '../data/projects';
     </div>
 
     <div class="notes-stack">
-      {thesis.fieldNotes.map((note, idx) => (
-        <details class="note-essay" open={idx === 0}>
+      {thesis.fieldNotes.map((note) => (
+        <details class="note-essay">
           <summary class="note-summary">
             <div class="note-meta-top font-mono">
               <span class="note-code">{note.codigo}</span>
               <span><BiText en={note.data.en} pt={note.data.pt} /></span>
               <span>·</span>
               <span><BiText en={note.tempoLeitura.en} pt={note.tempoLeitura.pt} /></span>
+              <span class="note-toggle-hint">
+                <BiText en="[+ READ]" pt="[+ LER]" />
+              </span>
             </div>
             <h3 class="note-title font-display">
               <BiText en={note.titulo.en} pt={note.titulo.pt} />
@@ -148,7 +148,7 @@ import { projects } from '../data/projects';
 
     <div class="next-cta">
       <a href="/fieldwork" class="btn btn-primary">
-        <BiText en={`Explore Fieldwork (${projects.length} Cases) →`} pt={`Ver Projetos em Campo (${projects.length}) →`} />
+        <BiText en={`Explore Projects (${projects.length}) →`} pt={`Ver Projetos (${projects.length}) →`} />
       </a>
     </div>
   </section>
@@ -218,17 +218,9 @@ import { projects } from '../data/projects';
 
   .p-lead {
     margin: 0;
-    font-size: 0.94rem;
-    font-weight: 500;
-    color: var(--ink);
-    line-height: 1.54;
-  }
-
-  .p-detail {
-    margin: 0;
-    font-size: 0.9rem;
+    font-size: 0.92rem;
     color: var(--ink-secondary);
-    line-height: 1.58;
+    line-height: 1.56;
   }
 
   .table-wrap {
@@ -321,6 +313,16 @@ import { projects } from '../data/projects';
   .note-code {
     color: var(--accent);
     font-weight: 700;
+  }
+
+  .note-toggle-hint {
+    margin-left: auto;
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .note-essay[open] .note-toggle-hint {
+    color: var(--accent);
   }
 
   .note-title {

@@ -7,8 +7,10 @@ Lista do que falta para concluir a versão final do portfólio, organizada por p
 ## Alta Prioridade (Requer seus arquivos pessoais)
 
 - [ ] **Adicionar retrato editorial**
-  - Salvar a foto em `public/assets/portrait.jpg`.
+  - Salvar a foto em `public/assets/portrait.jpg` (recebe máscara tonal editorial automaticamente).
   - Alterar `profile.portrait.disponivel` de `false` para `true` em `src/data/profile.ts`.
+- [ ] **Subir fotos pessoais para `/mosaico`**
+  - Salvar fotos pessoais (drafts do portfólio, Oreo & Freya, setup) em `public/assets/personal/` e adicionar itens `midia: { tipo: 'image', src: '/assets/personal/...', alt: ... }` em `src/data/mosaic.ts` (máscara tonal editorial Light/Dark já aplicada por padrão).
 
 ---
 
@@ -52,3 +54,6 @@ Lista do que falta para concluir a versão final do portfólio, organizada por p
 - [x] Atualizar syntax highlighting do JSON no `DecisionInspector` (Light & Dark WCAG AA: chaves cobalto, strings âmbar/dourado incluindo arrays, números vermelho Akira, status verde em badge e pontuação discreta)
 - [x] Adicionar transições suaves e rotação automática no `DecisionInspector` (barra de progresso por aba, pausa no hover/foco/fora da tela, botão Play/Pause e respeito a `prefers-reduced-motion`)
 - [x] Separar o Hero ("cabeçalho" da página) do `DecisionInspector` com enquadramento próprio na primeira dobra, indicador de rolagem e revelação suave na rolagem (`IntersectionObserver`)
+- [x] Mover o `DecisionInspector` compacto (painel único com toggle `RESULTADO | DESAFIO` e rotação automática) para o lado do título no Hero, levando o monograma `JpLogo` para o Header (sem texto redundante `JP // FDE`), `/sobre` e Footer
+- [x] Enxugar textos em todas as páginas (~45% menos volume): nova subheadline analítica/FDE (Opção C), remoção do FAQ, remoção das introduções redundantes em `Fieldwork`, bio curta em 2 parágrafos, timeline concisa com links de estudo de caso, `Field Note` recolhida por padrão em `/tese` e `Metodologia` expansível (`<details>`) em `/projetos/[slug]`
+- [x] Criar máscara tonal editorial automática (`.editorial-photo-wrap` Light/Dark com revelação suave no hover) para fotos pessoais em `/mosaico` e retrato em `/sobre`, além de preencher **Estante & Interesses** (leituras, interesses, Oreo & Freya, CachyOS/Hyprland/Noctalia & NixOS) em `profile.ts`, `sobre.astro` e `MosaicTile.astro`

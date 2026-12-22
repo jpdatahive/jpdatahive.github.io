@@ -1,4 +1,4 @@
-import type { FaqItem, LocalizedText, StackGroup, TestimonialItem, TimelineEntry } from './types';
+import type { LocalizedText, PersonalProfile, StackGroup, TestimonialItem, TimelineEntry } from './types';
 
 export const profile = {
   fullName: 'João Pedro Araújo Bonfim',
@@ -9,14 +9,14 @@ export const profile = {
     pt: 'CACULÉ, BA · UTC-3 · REMOTO',
   } as LocalizedText,
   focus: {
-    en: 'Applied AI · Automations · Data Apps',
-    pt: 'IA Aplicada · Automações · Data Apps',
+    en: 'Applied AI · Automation · Data Apps',
+    pt: 'IA Aplicada · Automação · Data Apps',
   } as LocalizedText,
   clientsStrip: 'AB INBEV (BEES) · ENEL · SIRTEC',
 
   availability: {
-    en: 'OPEN TO HIGH-IMPACT FDE & APPLIED AI CONVERSATIONS',
-    pt: 'ABERTO A CONVERSAS DE ALTO IMPACTO EM FDE & IA APLICADA',
+    en: 'OPEN TO APPLIED AI, AUTOMATION & DATA ENGINEERING ROLES',
+    pt: 'ABERTO A OPORTUNIDADES EM IA APLICADA, AUTOMAÇÃO & DADOS',
   } as LocalizedText,
 
   portrait: {
@@ -35,16 +35,16 @@ export const profile = {
 
   hero: {
     eyebrow: {
-      en: 'FORWARD DEPLOYED ENGINEER',
-      pt: 'FORWARD DEPLOYED ENGINEER',
+      en: 'APPLIED AI · AUTOMATION · DATA APPS',
+      pt: 'IA APLICADA · AUTOMAÇÃO · DATA APPS',
     } as LocalizedText,
     headline: {
-      en: 'Deterministic rules where it matters. AI where it adds value.',
-      pt: 'Regras determinísticas onde importa. IA onde gera valor.',
+      en: "You don't expect precision from a guess, nor flexibility from a rule.",
+      pt: 'Não se espera exatidão de um palpite, nem flexibilidade de uma regra.',
     } as LocalizedText,
     subheadline: {
-      en: 'Embedded with enterprise operations to turn messy bottlenecks (PDFs, field photos, manual lookups) into adopted workflows with measurable ROI.',
-      pt: 'Atuando junto às operações corporativas para transformar gargalos reais (PDFs, fotos de campo, consultas manuais) em fluxos adotados com ROI mensurável.',
+      en: 'I build automations, data apps, and AI workflows that combine the flexibility of models with the reliability of deterministic code — close to daily operations.',
+      pt: 'Construo automações, data apps e fluxos com IA que combinam a flexibilidade dos modelos com a confiabilidade de regras fixas — direto no dia a dia da operação.',
     } as LocalizedText,
   },
 
@@ -54,31 +54,24 @@ export const profile = {
     linkedin: 'https://www.linkedin.com/in/jp-araujo-bonfim/',
     /** Opcional: cole seu link Cal.com ou Calendly aqui para exibir botão de agendamento no rodapé */
     calendar: '',
+    /** TODO: Substitua os arquivos placeholder em public/cv/ pelos seus PDFs finais */
     cvEn: '/cv/Joao_Pedro_Bonfim_CV_EN.pdf',
     cvPt: '/cv/Joao_Pedro_Bonfim_CV_PT.pdf',
   },
 
   about: {
     shortBio: {
-      en: 'Over the last 3+ years working close to operations at AB InBev (BEES), Enel, and Sirtec, I have focused on bridging day-to-day operational needs with reliable engineering — building self-service data apps, automations, computer vision audits, and agentic workflows that teams actually depend on.',
-      pt: 'Nos últimos 3+ anos atuando próximo à operação na AB InBev (BEES), Enel e Sirtec, foquei em conectar dores operacionais reais a uma engenharia confiável — construindo data apps self-service, automações, auditorias com visão computacional e fluxos agênticos que os times realmente adotam.',
+      en: 'I started on the operations floor in Planning & Control (PCP), with an Electrical Engineering background. Automating a field audit outside IT moved me into Innovation — and shaped how I work: understand the process first, measure the bottleneck, and then build the simplest reliable solution.',
+      pt: 'Comecei no chão da operação em Planejamento e Controle (PCP), com base prévia em Engenharia Elétrica. Automatizar uma auditoria de campo fora de TI me levou para Inovação — e moldou meu jeito de trabalhar: entender o processo primeiro, medir o gargalo e só então construir a solução mais direta e confiável.',
     } as LocalizedText,
     fullBio: [
       {
-        en: 'My path into software engineering started on the operational floor, not in a vacuum. While working in Planning & Control (PCP) at an electrical utility contractor in Bahia—with prior background in Electrical Engineering—I spotted a recurring billing blind spot across thousands of watermarked field photos. I built an OpenCV + OCR audit pipeline on my own, reconciled a full year of tree-pruning services, and recovered ~R$ 200k. That single project moved me into Innovation and cemented how I build software.',
-        pt: 'Minha entrada na engenharia de software começou no chão da operação, não no abstrato. Trabalhando em Planejamento e Controle (PCP) em uma prestadora do setor elétrico na Bahia — somado à minha base prévia em Engenharia Elétrica — identifiquei um ponto cego recorrente de faturamento em milhares de fotos de campo com marca d’água. Construí sozinho um pipeline de auditoria com OpenCV + OCR, conciliei um ano inteiro de serviços de poda e recuperei ~R$ 200 mil. Esse projeto me levou para Inovação e moldou como construo software.',
+        en: 'I started on the operations floor in Planning & Control (PCP), with an Electrical Engineering background. Automating a field audit outside IT moved me into Innovation — and shaped how I work: understand the process first, measure the bottleneck, and then build the simplest reliable solution.',
+        pt: 'Comecei no chão da operação em Planejamento e Controle (PCP), com base prévia em Engenharia Elétrica. Automatizar uma auditoria de campo fora de TI me levou para Inovação — e moldou meu jeito de trabalhar: entender o processo primeiro, medir o gargalo e só então construir a solução mais direta e confiável.',
       },
       {
-        en: 'Good operational software starts by listening carefully to the people running the process every day. Real-world inputs arrive messy — scanned PDFs, watermarked field photos, repetitive manual lookups — and teams benefit most from focused, auditable workflows that eliminate friction without introducing silent risk.',
-        pt: 'Bom software operacional começa ouvindo com atenção quem toca o processo todos os dias. As entradas reais chegam desestruturadas — PDFs escaneados, fotos com marca d’água, consultas manuais repetitivas — e os times ganham mais com fluxos focados e auditáveis que eliminam atrito sem introduzir risco silencioso.',
-      },
-      {
-        en: 'Today I work across the entire loop: diagnosing the operational bottleneck with stakeholders, agreeing on clear metrics and deterministic invariants, and shipping maintainable Python, SQL, Databricks, and AI systems that hold up in daily production use.',
-        pt: 'Hoje atuo ao longo de todo o ciclo: diagnosticar o gargalo operacional junto aos stakeholders, definir métricas claras e invariantes determinísticas, e entregar sistemas sustentáveis em Python, SQL, Databricks e IA que se sustentam no uso diário em produção.',
-      },
-      {
-        en: 'Based in Caculé, Bahia (UTC-3), collaborating remotely in English (C2) and Portuguese with distributed teams across Brazil, the US, and Europe — building on earlier international collaboration with WSP USA’s Youth Advisory Council.',
-        pt: 'Baseado em Caculé, Bahia (UTC-3), colaborando remotamente em inglês (C2) e português com equipes distribuídas no Brasil, EUA e Europa — dando sequência a experiências internacionais anteriores como o Youth Advisory Council da WSP USA.',
+        en: 'Today I work end-to-end across discovery, data, automation, and applied AI from Caculé, Bahia (UTC-3), collaborating remotely in English (C2) and Portuguese with teams across Brazil, the US, and Europe.',
+        pt: 'Hoje atuo ponta a ponta entre descoberta, dados, automação e IA aplicada a partir de Caculé, Bahia (UTC-3), colaborando remotamente em inglês (C2) e português com times no Brasil, EUA e Europa.',
       },
     ] as LocalizedText[],
   },
@@ -88,89 +81,92 @@ export const profile = {
       periodo: { en: 'APR 2026 – PRESENT', pt: 'ABR 2026 – ATUAL' },
       atual: true,
       cargo: {
-        en: 'Software Engineer — Applied AI & Data Apps',
-        pt: 'Engenheiro de Software — IA Aplicada & Data Apps',
+        en: 'Support Analyst — Data Apps & Automation',
+        pt: 'Support Analyst — Data Apps & Automação',
       },
       escopo: {
-        en: 'Official title: Rising Software Engineer · Client: AB InBev (BEES)',
-        pt: 'Cargo oficial: Rising Software Engineer · Cliente: AB InBev (BEES)',
+        en: 'NTT Data title: Rising Software Engineer · Client: AB InBev (BEES)',
+        pt: 'Cargo NTT Data: Rising Software Engineer · Cliente: AB InBev (BEES)',
       },
       organizacao: 'NTT Data Europe & LATAM',
       local: { en: 'Remote', pt: 'Remoto' },
       resumo: {
-        en: 'Built a 4-module self-service Databricks App (FastAPI + Databricks SQL) for ~10 support analysts (batch CNPJ lookup + upload files, multi-vendor contract intersection, user-base export, and catalog search), plus daily AI agent workflows.',
-        pt: 'Desenvolvimento de Databricks App self-service em 4 módulos (FastAPI + Databricks SQL) para ~10 analistas (CNPJ em lote com arquivo de carga, interseção de contratos, exportação por usuário e catálogo online), além de fluxos diários com agentes de IA.',
+        en: 'Built Beekeeper, a 4-module self-service Databricks App (FastAPI + SQL) used daily by 10 support analysts for bulk CNPJ lookups, contract intersection, user exports, and catalog search — alongside daily AI workflows.',
+        pt: 'Desenvolvimento do Beekeeper, um Databricks App self-service em 4 módulos (FastAPI + SQL) usado diariamente por 10 analistas de suporte para consultas em lote, interseção de contratos, exportações e catálogo — além de fluxos diários com IA.',
       },
       destaques: [
         {
-          en: 'Partnered with ~10 support analysts to replace 1-by-1 formatted CNPJ lookups and manual store-code copying with a 4-module Databricks App (batch lookup + platform upload export, 2+ vendor contract intersection, user-to-CNPJ XLSX/CSV export, and SKU/EAN/description catalog search).',
-          pt: 'Parceria direta com ~10 analistas de suporte para substituir consultas manuais 1 a 1 de CNPJ e cópia de código da loja por um Databricks App em 4 módulos (consulta em lote com arquivo de carga, interseção de contratos entre 2+ distribuidoras, exportação XLSX/CSV por usuário e catálogo por SKU/EAN/descrição).',
+          en: 'Built Beekeeper on Databricks Apps (FastAPI + Databricks SQL) for 10 support analysts — replacing 1-by-1 CNPJ lookups with bulk lookup + ready-to-upload files, multi-distributor contract intersection, user-to-CNPJ exports, and SKU/EAN/description catalog search.',
+          pt: 'Construção do Beekeeper em Databricks Apps (FastAPI + Databricks SQL) para 10 analistas de suporte — substituindo consultas 1 a 1 de CNPJ por consulta em lote com arquivo de carga, interseção de contratos entre distribuidoras, exportação por usuário e catálogo por SKU/EAN/descrição.',
         },
         {
-          en: 'Built daily-use AI agent workflows converting unstructured PDFs and images into validated, standardized ERP-ready spreadsheets.',
-          pt: 'Criação de fluxos diários com agentes de IA convertendo PDFs e imagens desestruturados em planilhas padronizadas e validadas para o ERP.',
+          en: 'Built daily AI workflows turning unstructured PDFs and images into standardized, validated spreadsheets.',
+          pt: 'Criação de fluxos diários com IA transformando PDFs e imagens desestruturados em planilhas padronizadas e validadas.',
         },
         {
-          en: 'Supported end-to-end delivery from operational discovery to production reliability (Python, Databricks SQL, Git, CI/CD).',
-          pt: 'Atuação ponta a ponta da descoberta operacional até a confiabilidade em produção (Python, Databricks SQL, Git, CI/CD).',
+          en: 'Delivered end-to-end from operational discovery to daily production reliability (Python, Databricks SQL, Git, CI/CD).',
+          pt: 'Atuação ponta a ponta da descoberta do gargalo operacional até a estabilidade em produção (Python, Databricks SQL, Git, CI/CD).',
         },
       ],
+      estudo_slug: 'bees-self-service-databricks-app',
       destaque_home: true,
     },
     {
       periodo: { en: 'JAN 2025 – APR 2026', pt: 'JAN 2025 – ABR 2026' },
       cargo: {
-        en: 'Software Engineer — Operations Automation & BI',
-        pt: 'Engenheiro de Software — Automação Operacional & BI',
+        en: 'Data Analyst — Portal Automation & BI',
+        pt: 'Data Analyst — Automação de Portais & BI',
       },
       escopo: {
-        en: 'Official title: Rising Software Engineer · Client: Enel',
-        pt: 'Cargo oficial: Rising Software Engineer · Cliente: Enel',
+        en: 'NTT Data title: Process Technician · Client: Enel',
+        pt: 'Cargo NTT Data: Process Technician · Cliente: Enel',
       },
       organizacao: 'NTT Data Europe & LATAM',
       local: { en: 'Remote', pt: 'Remoto' },
       resumo: {
-        en: 'Built 3+ daily headless Python + Playwright automations executing status updates and evidence uploads from structured spreadsheets (~2h/day / ~40h/month saved), alongside management Power BI dashboards.',
-        pt: 'Criação de 3+ automações diárias em Python + Playwright headless executando alterações de status e upload de evidências a partir de planilhas estruturadas (~2h/dia / ~40h/mês salvas), junto a dashboards gerenciais em Power BI.',
+        en: 'Built 3+ daily headless Python + Playwright automations executing status updates and evidence uploads from spreadsheets (~40h/month saved), plus Power BI management dashboards.',
+        pt: 'Criação de mais de 3 automações diárias em Python + Playwright headless executando alterações de status e upload de evidências a partir de planilhas (~40h/mês economizadas), junto a dashboards em Power BI.',
       },
       destaques: [
         {
-          en: 'Built 3+ headless Python + Playwright automations reading structured spreadsheets to perform status updates, evidence attachments, and portal updates across daily analyst processes (~2 hours/day / ~40 hours/month saved).',
-          pt: 'Criação de 3+ automações em Python + Playwright headless lendo planilhas estruturadas para realizar alterações de status, adição de evidências e atualizações em portais nos processos diários dos analistas (~2h/dia / ~40h/mês salvas).',
+          en: 'Built 3+ headless Python + Playwright automations reading structured spreadsheets to update statuses, upload evidence, and complete portal forms across daily analyst routines (~2h/day / ~40h/month saved).',
+          pt: 'Criação de mais de 3 automações em Python + Playwright headless lendo planilhas estruturadas para atualizar status, anexar evidências e preencher portais nas rotinas diárias dos analistas (~2h/dia / ~40h/mês salvas).',
         },
         {
-          en: 'Built and maintained Power BI and Excel dashboards centralizing KPIs for recurring management reviews.',
-          pt: 'Construção e manutenção de dashboards em Power BI e Excel centralizando KPIs para ritos recorrentes de gestão.',
+          en: 'Built and maintained Power BI and Excel dashboards centralizing KPIs for management reviews.',
+          pt: 'Construção e manutenção de dashboards em Power BI e Excel centralizando indicadores para ritos de gestão.',
         },
       ],
+      estudo_slug: 'enel-portal-automation-suite',
       destaque_home: true,
     },
     {
       periodo: { en: 'AUG 2023 – DEC 2024', pt: 'AGO 2023 – DEZ 2024' },
       cargo: {
-        en: 'PCP Analyst → Innovation Analyst II',
-        pt: 'Analista de PCP → Analista de Inovação II',
+        en: 'PCP Assistant → Innovation Analyst',
+        pt: 'Assistente de PCP → Analista de Inovação',
       },
       escopo: {
-        en: '4 promotions in 16 months · Computer Vision, Geospatial Apps & Ops Analytics',
-        pt: '4 promoções em 16 meses · Visão Computacional, Apps Geoespaciais & Ops Analytics',
+        en: '4 promotions in 16 months (PCP Assistant → Billing Closing Assistant → Innovation Assistant I & II → Innovation Analyst)',
+        pt: '4 promoções em 16 meses (Assistente de PCP → Assistente de Fechamento → Assistente de Inovação I e II → Analista de Inovação)',
       },
       organizacao: 'Sirtec Sistemas Elétricos',
       local: { en: 'Bahia, Brazil', pt: 'Bahia, Brasil' },
       resumo: {
-        en: 'Built an OpenCV + PyTesseract OCR audit pipeline over field photos recovering ~R$ 200k, a geospatial Django work-order map app, and a YOLOv8 PPE compliance PoC.',
-        pt: 'Construção de auditoria OCR + OpenCV sobre fotos de campo recuperando ~R$ 200 mil, app geoespacial Django de ordens de serviço e PoC YOLOv8 de conformidade de EPI.',
+        en: 'Built an OpenCV + PyTesseract OCR audit over 2,000+ field photos recovering ~R$ 200k, a geospatial Django work-order map app, and a YOLOv8 PPE compliance PoC.',
+        pt: 'Auditoria OCR com OpenCV + PyTesseract em mais de 2.000 fotos de campo recuperando ~R$ 200 mil, app geoespacial em Django de ordens de serviço e PoC em YOLOv8 para verificação de EPI.',
       },
       destaques: [
         {
-          en: 'Collected 2,000+ pruned-tree field photos stamped with operator measurements and built an OpenCV + PyTesseract pipeline normalizing each image (negative/B&W) and extracting raw text into Excel for billing recalculation and evidence indexing — recovering ~R$ 200k and leading to a move into Innovation.',
-          pt: 'Coleta de mais de 2.000 fotos de árvores podadas com marca d’água de medição do operário e criação de pipeline OpenCV + PyTesseract normalizando as imagens (negativo/P&B) e extraindo o texto bruto para Excel para recálculo e indexação de evidências — recuperando ~R$ 200 mil e motivando a transição para Inovação.',
+          en: 'Collected 2,000+ pruned-tree field photos with operator measurement watermarks and built a local OpenCV + PyTesseract script exporting readings to Excel for billing recalculation and evidence indexing — recovering ~R$ 200k and moving into Innovation.',
+          pt: 'Coleta de mais de 2.000 fotos de árvores podadas com marca d’água de medição do operário e criação de script local em OpenCV + PyTesseract extraindo os dados para Excel para recálculo e indexação de evidências — recuperando ~R$ 200 mil e motivando a transição para Inovação.',
         },
         {
           en: 'Built a geospatial Django web app plotting ERP work orders on an interactive map for field planning, plus a YOLOv8 PPE safety compliance PoC across ~5 crews.',
-          pt: 'Desenvolvimento de aplicação web geoespacial em Django plotando ordens do ERP em mapa interativo para planejamento de campo, além de PoC em YOLOv8 para verificação de EPI em ~5 equipes.',
+          pt: 'Desenvolvimento de app web geoespacial em Django plotando ordens do ERP em mapa interativo para planejamento de campo, além de PoC em YOLOv8 para verificação de EPI em ~5 equipes.',
         },
       ],
+      estudo_slug: 'sirtec-ocr-field-audit',
       destaque_home: true,
     },
   ] as TimelineEntry[],
@@ -210,61 +206,58 @@ export const profile = {
     {
       codigo: '01',
       titulo: {
-        en: 'Discovery & Problem Framing',
-        pt: 'Descoberta & Enquadramento',
+        en: 'Discovery & Process',
+        pt: 'Descoberta & Processo',
       },
       itens: [
-        'Stakeholder Discovery',
-        'Bottleneck Diagnosis',
-        'ROI & Cost-Sensitivity Modeling',
-        'Mini-PRDs',
+        'Process Mapping',
+        'Bottleneck Analysis',
+        'ROI Measurement',
         'Self-Service UX',
-        'Adoption & Rollout',
+        'Rollout & Adoption',
       ],
     },
     {
       codigo: '02',
       titulo: {
-        en: 'Applied AI, Agents & Evals',
-        pt: 'IA Aplicada, Agentes & Evals',
+        en: 'Applied AI & Validation',
+        pt: 'IA Aplicada & Validação',
       },
       itens: [
-        'Agentic Workflows',
         'Document Triage (PDF/OCR → ERP)',
+        'LLM Extraction',
         'Human-in-the-Loop (HITL)',
-        'Eval Regression Gates',
-        'Hybrid RAG (BM25 + RRF)',
-        'MCP (JSON-RPC 2.0)',
+        'Automated Evals',
+        'Hybrid RAG',
+        'MCP',
       ],
     },
     {
       codigo: '03',
       titulo: {
-        en: 'Decision ML, Data & Analytics',
-        pt: 'ML de Decisão, Dados & Analytics',
+        en: 'Data, SQL & Computer Vision',
+        pt: 'Dados, SQL & Visão Computacional',
       },
       itens: [
-        'Cost-Sensitive Thresholding',
-        'Churn, Risk & Surge Forecasting',
-        'Databricks (Apps, SQL, Catalogs)',
-        'PostgreSQL & SQL',
-        'Power BI Dashboards',
-        'Computer Vision (OpenCV, PyTesseract, YOLOv8)',
+        'Databricks (Apps, SQL, Unity Catalog)',
+        'SQL & PostgreSQL',
+        'SQLite',
+        'Power BI & Excel',
+        'OpenCV, PyTesseract & YOLOv8',
       ],
     },
     {
       codigo: '04',
       titulo: {
-        en: 'Shipping & Execution',
-        pt: 'Execução & Entrega',
+        en: 'Engineering & Automation',
+        pt: 'Engenharia & Automação',
       },
       itens: [
         'Python',
         'FastAPI',
         'Django',
-        'Playwright Automation',
-        'ERP Integration',
-        'Idempotent Webhooks & Circuit Breakers',
+        'Playwright (Headless RPA)',
+        'HTMX',
         'Docker',
         'Git & CI/CD',
         'English C2',
@@ -272,56 +265,39 @@ export const profile = {
     },
   ] as StackGroup[],
 
-  faq: [
-    {
-      pergunta: {
-        en: 'What kinds of roles are you focused on right now?',
-        pt: 'Em quais tipos de posições você está focado agora?',
+  personal: {
+    lendoAgora: [
+      {
+        titulo: { en: 'Vidas Secas', pt: 'Vidas Secas' },
+        autor: 'Graciliano Ramos',
       },
-      resposta: {
-        en: 'Remote Forward Deployed Engineer (FDE), Applied AI / Solutions Engineer, and product-minded AI engineering roles — working with distributed international teams (US/EU) or high-ownership teams in Brazil across discovery and production delivery.',
-        pt: 'Posições remotas como Forward Deployed Engineer (FDE), Applied AI / Solutions Engineer e engenharia de IA orientada a produto — atuando com times internacionais (EUA/Europa) ou times com forte autonomia no Brasil, da descoberta à entrega em produção.',
+      {
+        titulo: { en: 'Hands-On Machine Learning', pt: 'Hands-On Machine Learning' },
+        autor: 'Aurélien Géron',
       },
-    },
-    {
-      pergunta: {
-        en: 'How does Forward Deployed Engineering differ from traditional backend work?',
-        pt: 'Como o trabalho de Forward Deployed Engineer se diferencia do backend tradicional?',
+    ],
+    lidos: [],
+    interesses: [
+      { en: 'Linux & Tiling WMs', pt: 'Linux & Tiling WMs' },
+      { en: 'Applied AI & Automation', pt: 'IA Aplicada & Automação' },
+      { en: 'Brazilian Literature', pt: 'Literatura Brasileira' },
+      { en: 'Electrical & Industrial Ops', pt: 'Operações Elétricas & Industriais' },
+    ],
+    notasPessoais: [
+      {
+        rotulo: { en: 'OS / SETUP', pt: 'OS / SETUP' },
+        valor: {
+          en: 'CachyOS (Hyprland + Noctalia) · NixOS',
+          pt: 'CachyOS (Hyprland + Noctalia) · NixOS',
+        },
       },
-      resposta: {
-        en: 'It combines production engineering (Python, FastAPI, SQL, Databricks Apps, AI pipelines) with direct collaboration alongside operational teams — helping clarify requirements, measure impact, and refine usability until the workflow is adopted.',
-        pt: 'Ele combina engenharia de produção (Python, FastAPI, SQL, Databricks Apps, pipelines de IA) com colaboração direta junto às áreas operacionais — ajudando a clarificar requisitos, medir impacto e refinar a usabilidade até o fluxo ser adotado.',
+      {
+        rotulo: { en: 'BASE', pt: 'BASE' },
+        valor: {
+          en: 'Caculé, Bahia (UTC-3) · Remote (EN C2 / PT)',
+          pt: 'Caculé, Bahia (UTC-3) · Remoto (EN C2 / PT)',
+        },
       },
-    },
-    {
-      pergunta: {
-        en: 'How do you keep AI automations reliable in production?',
-        pt: 'Como você garante confiabilidade em automações de IA em produção?',
-      },
-      resposta: {
-        en: 'On write paths, I combine deterministic checks (such as CNPJ mod-11 validation, ERP contract lookups, and strict schemas) with calibrated confidence thresholds, Human-in-the-Loop review queues, and automated eval checks prior to release.',
-        pt: 'Em caminhos de escrita, combino validações determinísticas (como CNPJ módulo 11, checagem de contratos ERP e schemas estritos) com limiares calibrados, filas de revisão Human-in-the-Loop e avaliações automatizadas antes de publicar.',
-      },
-    },
-    {
-      pergunta: {
-        en: 'Which projects are live client work vs. open-source reference systems?',
-        pt: 'Quais projetos são entregas reais em clientes vs. sistemas open-source de referência?',
-      },
-      resposta: {
-        en: 'Every case study on /fieldwork is explicitly labeled: Production Client Work (AB InBev/BEES, Sirtec, Enel — presented with NDA-safe architecture) vs. Open-Source Benchmarks backed by executable Python code, automated tests, and reproducible offline evals on GitHub.',
-        pt: 'Cada estudo de caso em /fieldwork é explicitamente rotulado: Entregas Reais em Produção (AB InBev/BEES, Sirtec, Enel — apresentadas com arquitetura sanitizada sob NDA) vs. Benchmarks Open-Source respaldados por código Python executável, testes automatizados e evals offline no GitHub.',
-      },
-    },
-    {
-      pergunta: {
-        en: 'What is the best way to get in touch?',
-        pt: 'Qual a melhor forma de entrar em contato?',
-      },
-      resposta: {
-        en: 'Email at jparaujocle@gmail.com or LinkedIn (/in/jp-araujo-bonfim). Based in UTC-3 with comfortable overlap across US East/Central and European afternoons.',
-        pt: 'Por email em jparaujocle@gmail.com ou LinkedIn (/in/jp-araujo-bonfim). Baseado em UTC-3 com boa sobreposição para EUA (East/Central) e tardes da Europa.',
-      },
-    },
-  ] as FaqItem[],
+    ],
+  } as PersonalProfile,
 };

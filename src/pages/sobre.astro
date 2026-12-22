@@ -1,15 +1,21 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BiText from '../components/BiText.astro';
+import JpLogo from '../components/JpLogo.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import { profile } from '../data/profile';
+
+const hasBooks = profile.personal.lendoAgora.length > 0 || profile.personal.lidos.length > 0;
+const hasInterests =
+  profile.personal.interesses.length > 0 || profile.personal.notasPessoais.length > 0;
+const hasPersonalSection = hasBooks || hasInterests;
 ---
 
 <BaseLayout
-  titleEn="About & Fieldwork — João Pedro Araújo Bonfim"
-  titlePt="Sobre & Em Campo — João Pedro Araújo Bonfim"
-  descriptionEn="Full field track record across AB InBev (BEES), Enel, and Sirtec, FDE capability playbook, FAQ, and CV downloads."
-  descriptionPt="Trajetória completa em AB InBev (BEES), Enel e Sirtec, playbook FDE, FAQ e download de currículos."
+  titleEn="About — João Pedro Araújo Bonfim"
+  titlePt="Sobre — João Pedro Araújo Bonfim"
+  descriptionEn="Field track record across AB InBev (BEES), Enel, and Sirtec, capabilities, reading list, and CV downloads."
+  descriptionPt="Trajetória em campo na AB InBev (BEES), Enel e Sirtec, competências, estante de leituras e download de currículos."
   activeSection="sobre"
 >
   <nav class="subpage-rail" aria-label="Breadcrumb">
@@ -21,18 +27,18 @@ import { profile } from '../data/profile';
     <a href="/#sobre">[← <BiText en="BACK TO HOME" pt="VOLTAR À HOME" />]</a>
   </nav>
 
-  <!-- Bio, Editorial Portrait & Direct CV -->
+  <!-- Bio, Brand Signature / Editorial Portrait & Direct CV -->
   <section class="editorial-container">
     <SectionHeader
       index="03"
-      eyebrowEn="EMBEDDED TRACK RECORD & PERSONAL ARC"
-      eyebrowPt="HISTÓRICO EM CAMPO & TRAJETÓRIA"
-      titleEn="Field Experience & Profile"
-      titlePt="Experiência em Campo & Perfil"
+      eyebrowEn="TRACK RECORD & PROFILE"
+      eyebrowPt="TRAJETÓRIA & PERFIL"
+      titleEn="About"
+      titlePt="Sobre"
       headingLevel="h1"
     />
 
-    <div class={`bio-layout ${profile.portrait.disponivel ? '' : 'no-portrait'}`}>
+    <div class="bio-layout">
       <div class="editorial-spine">
         {profile.about.fullBio.map((p) => (
           <p class="bio-p">
@@ -62,30 +68,41 @@ import { profile } from '../data/profile';
         </div>
       </div>
 
-      {profile.portrait.disponivel && (
-        <aside class="portrait-col">
+      <aside class="portrait-col">
+        {profile.portrait.disponivel ? (
           <figure class="portrait-card">
-            <img
-              src={profile.portrait.src}
-              alt={profile.portrait.alt.en}
-              class="portrait-img"
-              loading="eager"
-              decoding="async"
-            />
+            <div class="editorial-photo-wrap portrait-frame">
+              <img
+                src={profile.portrait.src}
+                alt={profile.portrait.alt.en}
+                class="portrait-img editorial-photo"
+                loading="eager"
+                decoding="async"
+              />
+            </div>
             <figcaption class="portrait-cap font-mono">
               <strong>{profile.shortName}</strong>
               <span><BiText en={profile.location.en} pt={profile.location.pt} /></span>
             </figcaption>
           </figure>
-        </aside>
-      )}
+        ) : (
+          <div class="brand-card">
+            <JpLogo size={142} />
+            <div class="brand-card-meta font-mono">
+              <strong>{profile.shortName.toUpperCase()}</strong>
+              <span><BiText en={profile.focus.en} pt={profile.focus.pt} /></span>
+              <span class="brand-loc"><BiText en={profile.location.en} pt={profile.location.pt} /></span>
+            </div>
+          </div>
+        )}
+      </aside>
     </div>
   </section>
 
   <!-- Experience Spine -->
   <section class="editorial-container sub-section">
     <h2 class="sub-heading font-display">
-      <BiText en="Client Fieldwork & Education" pt="Atuação em Clientes & Formação" />
+      <BiText en="Experience & Education" pt="Experiência & Formação" />
     </h2>
 
     <div class="exp-stack">
@@ -113,6 +130,11 @@ import { profile } from '../data/profile';
               <li><BiText en={d.en} pt={d.pt} /></li>
             ))}
           </ul>
+          {entry.estudo_slug && (
+            <a href={`/projetos/${entry.estudo_slug}`} class="exp-case-link font-mono">
+              [<BiText en="Case study →" pt="Ver estudo de caso →" />]
+            </a>
+          )}
         </article>
       ))}
 
@@ -162,7 +184,7 @@ import { profile } from '../data/profile';
   <!-- Typed Playbook Schema Grid -->
   <section class="editorial-container sub-section">
     <h2 class="sub-heading font-display">
-      <BiText en="Field Playbook & Capabilities" pt="Playbook de Campo & Competências" />
+      <BiText en="Capabilities" pt="Competências" />
     </h2>
 
     <div class="schema-grid">
@@ -178,26 +200,92 @@ import { profile } from '../data/profile';
     </div>
   </section>
 
-  <!-- FAQ Accordion -->
-  <section class="editorial-container sub-section">
-    <h2 class="sub-heading font-display">
-      <BiText en="Common Questions (FAQ)" pt="Perguntas Frequentes (FAQ)" />
-    </h2>
+  <!-- Off-Duty: Reading Shelf & Personal Interests (auto-shown when populated) -->
+  {hasPersonalSection && (
+    <section class="editorial-container sub-section">
+      <div class="personal-head">
+        <h2 class="sub-heading font-display" style="margin:0;">
+          <BiText en="Reading & Off-Duty" pt="Estante & Interesses" />
+        </h2>
+        <a href="/mosaico" class="section-more-link">
+          <BiText en="Personal photos & drafts →" pt="Fotos pessoais & drafts →" />
+        </a>
+      </div>
 
-    <div class="faq-list">
-      {profile.faq.map((item, idx) => (
-        <details class="faq-item" open={idx === 0}>
-          <summary class="faq-trigger">
-            <span><BiText en={item.pergunta.en} pt={item.pergunta.pt} /></span>
-            <span class="faq-icon font-mono" aria-hidden="true">+</span>
-          </summary>
-          <div class="faq-answer">
-            <BiText en={item.resposta.en} pt={item.resposta.pt} />
+      <div class={`personal-grid ${hasBooks && hasInterests ? '' : 'is-single'}`}>
+        {hasBooks && (
+          <div class="personal-cell">
+            <div class="schema-title font-mono">
+              <span><BiText en="BOOKSHELF" pt="LEITURAS" /></span>
+              <span class="schema-num">01</span>
+            </div>
+
+            {profile.personal.lendoAgora.length > 0 && (
+              <div class="book-group">
+                <span class="book-k font-mono">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <BiText en="READING NOW" pt="LENDO AGORA" />
+                </span>
+                <ul class="book-list">
+                  {profile.personal.lendoAgora.map((book) => (
+                    <li>
+                      <strong><BiText en={book.titulo.en} pt={book.titulo.pt} /></strong>
+                      <span class="book-author font-mono"> — {book.autor}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {profile.personal.lidos.length > 0 && (
+              <div class="book-group">
+                <span class="book-k font-mono">
+                  <BiText en="READ THIS YEAR" pt="LIDOS ESTE ANO" />
+                </span>
+                <ul class="book-list">
+                  {profile.personal.lidos.map((book) => (
+                    <li>
+                      <strong><BiText en={book.titulo.en} pt={book.titulo.pt} /></strong>
+                      <span class="book-author font-mono"> — {book.autor}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
-        </details>
-      ))}
-    </div>
-  </section>
+        )}
+
+        {hasInterests && (
+          <div class="personal-cell">
+            <div class="schema-title font-mono">
+              <span><BiText en="OFF-DUTY & SETUP" pt="INTERESSES & SETUP" /></span>
+              <span class="schema-num">02</span>
+            </div>
+            {profile.personal.interesses.length > 0 && (
+              <div class="interest-tags">
+                {profile.personal.interesses.map((item) => (
+                  <span class="interest-tag font-mono">
+                    <BiText en={item.en} pt={item.pt} />
+                  </span>
+                ))}
+              </div>
+            )}
+
+            {profile.personal.notasPessoais.length > 0 && (
+              <dl class="personal-specs">
+                {profile.personal.notasPessoais.map((row) => (
+                  <div class="spec-row">
+                    <dt class="font-mono"><BiText en={row.rotulo.en} pt={row.rotulo.pt} /></dt>
+                    <dd><BiText en={row.valor.en} pt={row.valor.pt} /></dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </div>
+        )}
+      </div>
+    </section>
+  )}
 </BaseLayout>
 
 <style>
@@ -208,15 +296,10 @@ import { profile } from '../data/profile';
     align-items: start;
   }
 
-  .bio-layout.no-portrait {
-    grid-template-columns: 1fr;
-    max-width: 72ch;
-  }
-
   .bio-p {
     margin: 0;
     font-size: 1rem;
-    line-height: 1.68;
+    line-height: 1.66;
     color: var(--ink-body);
   }
 
@@ -244,19 +327,23 @@ import { profile } from '../data/profile';
     color: var(--status);
   }
 
-  /* Portrait Card */
-  .portrait-card {
+  /* Portrait / Brand Signature Card */
+  .portrait-card,
+  .brand-card {
     margin: 0;
     border: 1px solid var(--ink);
     background: var(--bg-panel);
     overflow: hidden;
   }
 
+  .portrait-frame {
+    aspect-ratio: 4 / 5;
+  }
+
   .portrait-img {
     width: 100%;
-    aspect-ratio: 4 / 5;
+    height: 100%;
     object-fit: cover;
-    filter: grayscale(100%) contrast(1.06);
   }
 
   .portrait-cap {
@@ -273,9 +360,40 @@ import { profile } from '../data/profile';
     color: var(--ink);
   }
 
+  .brand-card {
+    padding: 1.6rem 1.25rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.15rem;
+    text-align: center;
+  }
+
+  .brand-card-meta {
+    width: 100%;
+    padding-top: 0.95rem;
+    border-top: 1px solid var(--line-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 0.22rem;
+    font-size: 0.69rem;
+    letter-spacing: 0.04em;
+    color: var(--ink-secondary);
+  }
+
+  .brand-card-meta strong {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .brand-loc {
+    font-size: 0.65rem;
+    color: var(--ink-muted);
+  }
+
   .sub-heading {
-    margin: 0 0 1.5rem;
-    font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+    margin: 0 0 1.35rem;
+    font-size: clamp(1.85rem, 3.2vw, 2.45rem);
     font-weight: 800;
     color: var(--ink);
   }
@@ -285,7 +403,7 @@ import { profile } from '../data/profile';
     padding-left: 26px;
     display: flex;
     flex-direction: column;
-    gap: 28px;
+    gap: 24px;
   }
 
   .exp-item {
@@ -313,21 +431,21 @@ import { profile } from '../data/profile';
     align-items: baseline;
     justify-content: space-between;
     gap: 8px;
-    margin-bottom: 6px;
+    margin-bottom: 5px;
   }
 
   .exp-role {
     margin: 0;
     font-weight: 800;
-    font-size: 1.65rem;
+    font-size: 1.6rem;
     color: var(--ink);
   }
 
   .exp-org {
-    font-size: 0.75rem;
+    font-size: 0.74rem;
     color: var(--ink-muted);
-    margin-bottom: 10px;
-    line-height: 1.5;
+    margin-bottom: 8px;
+    line-height: 1.48;
   }
 
   .exp-bullets {
@@ -335,13 +453,26 @@ import { profile } from '../data/profile';
     padding-left: 18px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    font-size: 0.96rem;
-    line-height: 1.62;
+    gap: 6px;
+    font-size: 0.94rem;
+    line-height: 1.58;
   }
 
   .exp-bullets li::marker {
     color: var(--ink);
+  }
+
+  .exp-case-link {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 0.71rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+    transition: color 0.15s ease;
+  }
+
+  .exp-case-link:hover {
+    color: var(--accent);
   }
 
   /* Recommendations */
@@ -391,7 +522,7 @@ import { profile } from '../data/profile';
   }
 
   .schema-cell {
-    padding: 18px 20px;
+    padding: 16px 18px;
     background: var(--bg-panel);
   }
 
@@ -404,11 +535,11 @@ import { profile } from '../data/profile';
   }
 
   .schema-title {
-    font-size: 0.74rem;
+    font-size: 0.73rem;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: var(--ink);
-    margin-bottom: 10px;
+    margin-bottom: 9px;
     display: flex;
     justify-content: space-between;
     gap: 10px;
@@ -421,69 +552,133 @@ import { profile } from '../data/profile';
 
   .schema-items {
     font-family: var(--font-code);
-    font-size: 0.8rem;
-    line-height: 1.72;
+    font-size: 0.79rem;
+    line-height: 1.7;
     color: var(--ink-body);
   }
 
-  .faq-list {
-    border-top: 1px solid var(--line-strong);
-  }
-
-  .faq-item {
-    border-bottom: 1px solid var(--line-strong);
-  }
-
-  .faq-trigger {
-    list-style: none;
-    cursor: pointer;
-    padding: 17px 4px;
+  /* Personal Reading & Off-Duty Grid */
+  .personal-head {
     display: flex;
-    align-items: center;
+    align-items: baseline;
     justify-content: space-between;
-    gap: 16px;
-    font-family: var(--font-mono);
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.35rem;
+  }
+
+  .personal-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    border: 1px solid var(--ink);
+    background: var(--bg-panel);
+  }
+
+  .personal-grid.is-single {
+    grid-template-columns: 1fr;
+  }
+
+  .personal-cell {
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .personal-cell + .personal-cell {
+    border-left: 1px solid var(--ink);
+  }
+
+  .book-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .book-k {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+  }
+
+  .book-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
     font-size: 0.9rem;
-    font-weight: 600;
-    line-height: 1.45;
+    line-height: 1.5;
+  }
+
+  .book-author {
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+  }
+
+  .interest-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .interest-tag {
+    font-size: 0.72rem;
     color: var(--ink);
+    background: var(--bg-elevated);
+    border: 1px solid var(--line-soft);
+    padding: 4px 9px;
   }
 
-  .faq-trigger::-webkit-details-marker {
-    display: none;
+  .personal-specs {
+    margin: 0.25rem 0 0;
+    padding-top: 0.9rem;
+    border-top: 1px dashed var(--line-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
   }
 
-  .faq-icon {
-    font-size: 18px;
-    line-height: 1;
-    transition: transform 0.2s ease, color 0.15s ease;
-    flex-shrink: 0;
+  .spec-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.14rem;
   }
 
-  .faq-item[open] .faq-icon {
-    transform: rotate(45deg);
+  .spec-row dt {
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
     color: var(--accent);
   }
 
-  .faq-answer {
-    padding: 0 4px 18px;
-    font-size: 0.96rem;
-    line-height: 1.66;
+  .spec-row dd {
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.48;
     color: var(--ink-body);
   }
 
   @media (max-width: 820px) {
     .bio-layout,
     .rec-grid,
-    .schema-grid {
+    .schema-grid,
+    .personal-grid {
       grid-template-columns: 1fr;
     }
 
-    .schema-cell:nth-child(2n) {
+    .schema-cell:nth-child(2n),
+    .personal-cell + .personal-cell {
       border-left: 0;
     }
 
-    .schema-cell + .schema-cell {
+    .schema-cell + .schema-cell,
+    .personal-cell + .personal-cell {
       border-top: 1px solid var(--ink);
     }
 

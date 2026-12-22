@@ -15,7 +15,7 @@ const isHome = activeSection === 'home';
  */
 const navItems = [
   { key: 'tese', href: isHome ? '#tese' : '/tese', en: 'THESIS', pt: 'TESE' },
-  { key: 'fieldwork', href: isHome ? '#fieldwork' : '/fieldwork', en: 'FIELDWORK', pt: 'EM CAMPO' },
+  { key: 'fieldwork', href: isHome ? '#fieldwork' : '/fieldwork', en: 'PROJECTS', pt: 'PROJETOS' },
   { key: 'sobre', href: isHome ? '#sobre' : '/sobre', en: 'ABOUT', pt: 'SOBRE' },
   { key: 'mosaico', href: isHome ? '#mosaico' : '/mosaico', en: 'MOSAIC', pt: 'MOSAICO' },
 ] as const;
@@ -23,9 +23,8 @@ const navItems = [
 
 <header class="site-header" data-home={isHome ? 'true' : 'false'}>
   <div class="wide-container header-inner">
-    <a href="/" class="brand-link" aria-label="Home — JP // FDE">
-      <JpLogo size={40} variant="header" />
-      <span class="brand-tag font-display">JP // FDE</span>
+    <a href="/" class="brand-link" aria-label="Home — João Pedro Bonfim">
+      <JpLogo size={42} variant="header" />
     </a>
 
     <nav class="primary-nav" aria-label="Primary navigation">
@@ -145,13 +144,6 @@ const navItems = [
 
   .brand-link:hover {
     opacity: 0.78;
-  }
-
-  .brand-tag {
-    font-size: 1.35rem;
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    color: var(--ink);
   }
 
   .primary-nav {

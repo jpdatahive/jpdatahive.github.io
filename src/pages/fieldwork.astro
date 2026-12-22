@@ -11,17 +11,17 @@ const mlCount = projects.filter((p) => p.trilha === 'decision-ml').length;
 ---
 
 <BaseLayout
-  titleEn="Fieldwork — João Pedro Araújo Bonfim"
-  titlePt="Em Campo — João Pedro Araújo Bonfim"
-  descriptionEn="Production client case studies (AB InBev/BEES, Sirtec, Enel) and open-source AI & Decision ML benchmark systems."
-  descriptionPt="Estudos de caso reais em produção (AB InBev/BEES, Sirtec, Enel) e sistemas open-source de IA Aplicada e ML de Decisão."
+  titleEn="Projects — João Pedro Araújo Bonfim"
+  titlePt="Projetos — João Pedro Araújo Bonfim"
+  descriptionEn="Real tools built for enterprise operations (AB InBev/BEES, Sirtec, Enel) and open-source AI projects."
+  descriptionPt="Ferramentas reais construídas para operações corporativas (AB InBev/BEES, Sirtec, Enel) e projetos open-source com IA."
   activeSection="fieldwork"
 >
   <nav class="subpage-rail" aria-label="Breadcrumb">
     <div>
       <a href="/">HOME</a>
       <span> / </span>
-      <span><BiText en="FIELDWORK" pt="EM CAMPO" /></span>
+      <span><BiText en="PROJECTS" pt="PROJETOS" /></span>
     </div>
     <a href="/#fieldwork">[← <BiText en="BACK TO HOME" pt="VOLTAR À HOME" />]</a>
   </nav>
@@ -29,19 +29,12 @@ const mlCount = projects.filter((p) => p.trilha === 'decision-ml').length;
   <section class="editorial-container">
     <SectionHeader
       index="02"
-      eyebrowEn="PRODUCTION DELIVERIES & OPEN-SOURCE SYSTEMS"
-      eyebrowPt="ENTREGAS EM PRODUÇÃO & SISTEMAS OPEN-SOURCE"
-      titleEn="Fieldwork"
-      titlePt="Em Campo"
+      eyebrowEn="PRODUCTION WORK & OPEN-SOURCE"
+      eyebrowPt="PRODUÇÃO & OPEN-SOURCE"
+      titleEn="Projects"
+      titlePt="Projetos"
       headingLevel="h1"
     />
-
-    <p class="fw-intro">
-      <BiText
-        en="Real enterprise engagements are labeled Production (NDA-safe architectures & verified operational metrics). Personal reference systems are labeled Open-Source Benchmark and include transparent evaluation scope, trade-offs, and limitations."
-        pt="Entregas corporativas reais são marcadas como Produção (arquiteturas sanitizadas sob NDA e métricas operacionais verificadas). Sistemas pessoais de referência são marcados como Open-Source Benchmark com metodologia de avaliação, trade-offs e limitações explícitas."
-      />
-    </p>
 
     <div class="filter-row">
       <div class="filter-bar" role="group" aria-label="Filter fieldwork by track">
@@ -149,14 +142,6 @@ const mlCount = projects.filter((p) => p.trilha === 'decision-ml').length;
 </BaseLayout>
 
 <style>
-  .fw-intro {
-    margin: -0.5rem 0 1.65rem;
-    font-size: 0.96rem;
-    line-height: 1.64;
-    color: var(--ink-secondary);
-    max-width: 72ch;
-  }
-
   .filter-row {
     display: flex;
     align-items: center;

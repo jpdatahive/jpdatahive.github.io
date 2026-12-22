@@ -1,5 +1,6 @@
 ---
 import BiText from './BiText.astro';
+import JpLogo from './JpLogo.astro';
 import { profile } from '../data/profile';
 ---
 
@@ -13,10 +14,15 @@ import { profile } from '../data/profile';
           <span class="status-dot" aria-hidden="true"></span>
           <BiText en={profile.availability.en} pt={profile.availability.pt} />
         </p>
-        <p class="footer-name font-display">{profile.fullName}</p>
-        <p class="footer-meta font-mono">
-          <BiText en={profile.location.en} pt={profile.location.pt} />
-        </p>
+        <div class="footer-brand-row">
+          <JpLogo size={36} variant="header" />
+          <div>
+            <p class="footer-name font-display">{profile.fullName}</p>
+            <p class="footer-meta font-mono">
+              <BiText en={profile.location.en} pt={profile.location.pt} />
+            </p>
+          </div>
+        </div>
       </div>
 
       <div class="footer-col">
@@ -63,7 +69,7 @@ import { profile } from '../data/profile';
       <span>© 2026 {profile.shortName}</span>
       <div class="footer-bottom-links">
         <a href="/tese">[<BiText en="THESIS" pt="TESE" />]</a>
-        <a href="/fieldwork">[<BiText en="FIELDWORK" pt="EM CAMPO" />]</a>
+        <a href="/fieldwork">[<BiText en="PROJECTS" pt="PROJETOS" />]</a>
         <a href="/sobre">[<BiText en="ABOUT" pt="SOBRE" />]</a>
         <a href="/mosaico">[<BiText en="MOSAIC" pt="MOSAICO" />]</a>
         <a href="#top" class="top-link">[↑ <BiText en="TOP" pt="TOPO" />]</a>
@@ -114,15 +120,21 @@ import { profile } from '../data/profile';
     color: var(--status);
   }
 
+  .footer-brand-row {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
   .footer-name {
     margin: 0;
-    font-size: 1.9rem;
+    font-size: 1.85rem;
     font-weight: 800;
     color: var(--ink);
   }
 
   .footer-meta {
-    margin: 0.35rem 0 0;
+    margin: 0.25rem 0 0;
     font-size: 0.72rem;
     color: var(--ink-muted);
     letter-spacing: 0.05em;

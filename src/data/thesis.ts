@@ -32,59 +32,59 @@ export interface PublishedFieldNote {
 
 export const thesis = {
   byline: {
-    en: 'João Pedro Araújo Bonfim — Forward Deployed Engineer · Applied AI, Automations & Data Apps',
-    pt: 'João Pedro Araújo Bonfim — Forward Deployed Engineer · IA Aplicada, Automações & Data Apps',
+    en: 'Why deterministic workflows are essential to bringing AI into daily operations.',
+    pt: 'A importância de fluxos determinísticos na adoção da Inteligência Artificial no dia a dia.',
   } as LocalizedText,
 
   positioning: {
-    en: 'Operational AI works best when engineering stays close to the people running the process. Real inputs arrive unstructured — PDFs, field photos, repetitive manual lookups — so the goal is straightforward: keep deterministic rules for what must be exact, and apply AI carefully where unstructured data creates real friction.',
-    pt: 'IA operacional funciona melhor quando a engenharia permanece próxima de quem conduz o processo. As entradas reais chegam desestruturadas — PDFs, fotos de campo, consultas repetitivas — por isso a abordagem é direta: manter regras determinísticas para o que precisa ser exato e aplicar IA onde dados não estruturados geram atrito real.',
+    en: "AI models are great at dealing with messy inputs — scanned PDFs, field photos, unstructured text — because they are flexible. Traditional code is great at math, business rules, and data integrity because it is exact. Putting AI into daily work fails when we ask one to do the other's job.",
+    pt: 'Modelos de IA são ótimos para lidar com entradas bagunçadas — PDFs variados, fotos de campo, texto livre — porque têm flexibilidade. Código tradicional é ótimo para cálculos, validações e regras de negócio porque tem exatidão. Levar IA para o dia a dia falha quando pedimos a um que faça o papel do outro.',
   } as LocalizedText,
 
   principles: [
     {
       codigo: '01',
       titulo: {
-        en: 'Deterministic Core, Bounded AI',
-        pt: 'Núcleo Determinístico, IA Delimitada',
+        en: 'Rules for what must be exact',
+        pt: 'Regras para o que precisa ser exato',
       },
       resumo: {
-        en: 'CNPJ mod-11 checks, contract lookups, schemas, and cost rules live in tested code rather than prompts.',
-        pt: 'Validações de CNPJ (mód. 11), contratos ERP, schemas e regras de custo ficam em código testado, não em prompts.',
+        en: 'Validations, totals, IDs, and database queries stay in deterministic code — never left to a prompt.',
+        pt: 'Validações, cálculos, CNPJs e consultas em banco ficam em código previsível — nunca na mão de um prompt.',
       },
       detalhe: {
-        en: 'Models handle messy extraction and synthesis at the edge, while strict schemas, validation rules, and reversible Human-in-the-Loop review protect downstream data.',
-        pt: 'Modelos lidam com extração e síntese na borda não estruturada, enquanto schemas estritos, regras de validação e revisão Human-in-the-Loop protegem os dados principais.',
+        en: 'Code enforces exact checks and protects production tables before anything is saved or exported.',
+        pt: 'O código garante verificações exatas e protege os dados em produção antes de qualquer gravação ou exportação.',
       },
     },
     {
       codigo: '02',
       titulo: {
-        en: 'Built With Ops for Daily Adoption',
-        pt: 'Construído com a Operação para Uso Diário',
+        en: 'AI only where it removes real friction',
+        pt: 'IA só onde tira atrito de verdade',
       },
       resumo: {
-        en: 'Clear, focused tools — like a self-service Databricks App — earn trust faster than complex black boxes.',
-        pt: 'Ferramentas focadas e claras — como um Databricks App self-service — ganham confiança mais rápido que caixas-pretas complexas.',
+        en: 'Use models to read messy PDFs and unstructured text; skip AI completely when a clean script or web app solves the problem faster.',
+        pt: 'Usar modelos para interpretar PDFs e textos variados; dispensar IA quando um script ou app simples resolve mais rápido e sem risco.',
       },
       detalhe: {
-        en: 'Sitting alongside analysts and field teams helps uncover edge cases early, shaping workflows that fit real deadlines and existing ERPs.',
-        pt: 'Trabalhar junto a analistas e equipes de campo ajuda a descobrir casos de exceção cedo, moldando fluxos compatíveis com prazos reais e ERPs existentes.',
+        en: 'The best tool is the simplest one that solves the bottleneck reliably.',
+        pt: 'A melhor ferramenta é a mais simples que resolve o gargalo com confiabilidade.',
       },
     },
     {
       codigo: '03',
       titulo: {
-        en: 'Measured Impact & Automated Evals',
-        pt: 'Impacto Medido & Evals Automatizados',
+        en: 'Human review as part of the flow',
+        pt: 'Revisão humana como parte do fluxo',
       },
       resumo: {
-        en: 'Every AI step is paired with grounded citations, reproducible eval suites, and clear business metrics.',
-        pt: 'Cada etapa de IA é acompanhada de citações verificáveis, suítes de avaliação reproduzíveis e métricas claras de negócio.',
+        en: "Operations teams don't need 100% blind automation — they need zero silent errors and a fast way to review exceptions.",
+        pt: 'A operação não precisa de 100% de automação às cegas — precisa de zero erros silenciosos e um jeito rápido de revisar exceções.',
       },
       detalhe: {
-        en: 'Whether calibrating maintenance thresholds against DEC/FEC penalties or gating ERP exports against false auto-approvals, automated checks make reliability repeatable.',
-        pt: 'Seja calibrando limiares de manutenção frente a multas DEC/FEC ou blindando exportações ERP contra falsos auto-approves, verificações automáticas tornam a confiabilidade repetível.',
+        en: 'Routing uncertain cases to a clear review queue keeps people in control and builds daily trust.',
+        pt: 'Enviar casos duvidosos para uma fila clara de revisão mantém o time no controle e gera confiança no dia a dia.',
       },
     },
   ] as ThesisPrinciple[],
@@ -92,106 +92,105 @@ export const thesis = {
   impactStats: [
     {
       valor: '~R$ 200k',
-      rotulo: { en: 'Audited OCR Recovery', pt: 'Economia Auditada (OCR)' },
+      rotulo: { en: 'Billing Recovered (OCR)', pt: 'Recuperados em Auditoria' },
       detalhe: { en: 'Sirtec · Production', pt: 'Sirtec · Produção' },
     },
     {
       valor: '1 → 1000s',
-      rotulo: { en: 'Self-Service Batch Scale', pt: 'Escala Self-Service em Lote' },
+      rotulo: { en: 'Bulk CNPJ Lookups', pt: 'Consultas em Lote' },
       detalhe: { en: 'AB InBev (BEES) · Daily Use', pt: 'AB InBev (BEES) · Uso Diário' },
     },
     {
       valor: '~40h / mo',
-      rotulo: { en: 'Ops Hours Reclaimed', pt: 'Horas Operacionais Salvas' },
-      detalhe: { en: 'Enel · Playwright Pipelines', pt: 'Enel · Pipelines Playwright' },
+      rotulo: { en: 'Manual Work Saved', pt: 'Horas Manuais Salvas' },
+      detalhe: { en: 'Enel · Playwright', pt: 'Enel · Playwright' },
     },
     {
       valor: '4 in 16m',
-      rotulo: { en: 'Rapid Promotions', pt: 'Promoções em 16 Meses' },
-      detalhe: { en: 'PCP → Innovation II', pt: 'PCP → Inovação II' },
+      rotulo: { en: 'Promotions', pt: 'Promoções em 16 Meses' },
+      detalhe: { en: 'PCP → Innovation', pt: 'PCP → Inovação' },
     },
   ] as ImpactStat[],
 
   manifestoParagraphs: [
     {
-      en: 'Over the last 3+ years collaborating with enterprise operations teams (AB InBev / BEES, Enel, and Sirtec), I have seen a consistent pattern: reliable outcomes come from combining domain understanding, disciplined data modeling, and pragmatic automation.',
-      pt: 'Nos últimos 3+ anos colaborando com equipes operacionais (AB InBev / BEES, Enel e Sirtec), observei um padrão consistente: resultados confiáveis vêm da combinação de entendimento do domínio, modelagem de dados disciplinada e automação pragmática.',
+      en: 'Working directly with operations teams at AB InBev (BEES), Enel, and Sirtec taught me a simple rule: teams adopt tools they can trust. A single silent error in a billing spreadsheet or ERP upload is enough for everyone to go back to doing it by hand.',
+      pt: 'Trabalhando próximo à operação na AB InBev (BEES), Enel e Sirtec, aprendi algo simples: as pessoas só adotam ferramentas em que confiam. Basta um único erro silencioso em uma planilha financeira ou carga de sistema para o time voltar a fazer tudo manualmente.',
     },
     {
-      en: 'Whether recovering ~R$ 200k through an OCR audit over field photos, turning single-record lookups into batch Databricks Apps, or gating document triage behind deterministic checks, the focus stays on practical value that holds up after launch.',
-      pt: 'Seja recuperando ~R$ 200 mil em uma auditoria OCR sobre fotos de campo, transformando consultas 1 a 1 em Databricks Apps em lote ou protegendo triagens documentais com validações determinísticas, o foco permanece em valor prático que se sustenta após a entrega.',
+      en: 'That is why I design systems with clear boundaries. First, solve everything that can be solved with clean SQL, scripts, or browser automation — no AI needed. When unstructured data genuinely requires AI, isolate the model to reading and extracting, and let tested code validate, route, and ask a human whenever something looks off.',
+      pt: 'Por isso, desenho sistemas com papéis bem definidos. Primeiro, resolvo tudo o que dá com SQL limpo, scripts ou automação — sem usar IA onde não precisa. Quando o dado desestruturado realmente exige IA, deixo o modelo apenas ler e extrair, enquanto código testado valida, decide o caminho e chama um humano sempre que algo foge do esperado.',
     },
   ] as LocalizedText[],
 
   decisionMatrix: [
     {
-      dimensao: { en: 'Input Parsing', pt: 'Leitura de Entradas' },
-      deterministico: { en: 'CSV, EDI, typed APIs, CNPJ mod-11 checks', pt: 'CSV, EDI, APIs tipadas, validação CNPJ mód. 11' },
-      ia_aplicada: { en: 'Invoices, watermarked field photos, messy PDFs', pt: 'Notas fiscais, fotos com marca d’água, PDFs livres' },
+      dimensao: { en: 'Reading Inputs', pt: 'Leitura de Dados' },
+      deterministico: { en: 'Structured files (CSV, Excel, APIs)', pt: 'Arquivos estruturados (CSV, Excel, APIs)' },
+      ia_aplicada: { en: 'Messy PDFs, photos, free text', pt: 'PDFs variados, fotos, texto livre' },
     },
     {
-      dimensao: { en: 'Business & Cost Logic', pt: 'Regras de Negócio & Custo' },
-      deterministico: { en: 'ERP contract joins, ENRV, DEC/FEC thresholds', pt: 'Contratos ERP, ENRV, limiares DEC/FEC' },
-      ia_aplicada: { en: 'Kept in code — AI only extracts and surfaces flags', pt: 'Mantido em código — IA apenas extrai e sinaliza exceções' },
+      dimensao: { en: 'Business Rules & Math', pt: 'Regras & Cálculos' },
+      deterministico: { en: 'Totals, contracts, ID checks, pricing', pt: 'Totais, contratos, validação de CNPJ, valores' },
+      ia_aplicada: { en: 'Never delegated to AI — only flags issues', pt: 'Nunca delegado à IA — apenas sinaliza dúvidas' },
     },
     {
-      dimensao: { en: 'Knowledge Retrieval', pt: 'Consulta de Conhecimento' },
-      deterministico: { en: 'BM25 exact code lookup, policy safety gates', pt: 'Busca exata BM25, policy safety gates' },
-      ia_aplicada: { en: 'Hybrid RRF retrieval with grounded citations', pt: 'Busca híbrida RRF com citações verificáveis' },
+      dimensao: { en: 'Exceptions & Errors', pt: 'Exceções & Erros' },
+      deterministico: { en: 'Clear logs, retries, schema checks', pt: 'Logs claros, tentativas limitadas, validação' },
+      ia_aplicada: { en: 'Routes uncertain cases to human review', pt: 'Envia casos duvidosos para revisão humana' },
     },
     {
-      dimensao: { en: 'Production Safety', pt: 'Segurança em Produção' },
-      deterministico: { en: 'Idempotent webhooks, circuit breakers, eval gates', pt: 'Webhooks idempotentes, circuit breakers, eval gates' },
-      ia_aplicada: { en: 'Bounded self-correction + HITL review escalation', pt: 'Autocorreção limitada + fila de revisão HITL' },
+      dimensao: { en: 'Routine Automation', pt: 'Rotinas Diárias' },
+      deterministico: { en: 'SQL apps, Playwright scripts, dashboards', pt: 'Apps SQL, scripts Playwright, dashboards' },
+      ia_aplicada: { en: "Only added when inputs aren't standardized", pt: 'Usada apenas quando a entrada não tem padrão' },
     },
   ] as DecisionRow[],
 
   /**
-   * Published Field Notes — real engineering essays (zero "Coming Soon" dead placeholders).
-   * Add new PublishedFieldNote objects here as you write more essays.
+   * Published Field Notes — direct, readable engineering essays.
    */
   fieldNotes: [
     {
       codigo: 'NOTE.01',
       data: { en: 'PUBLISHED · 2026', pt: 'PUBLICADO · 2026' },
-      tempoLeitura: { en: '4 MIN READ', pt: '4 MIN DE LEITURA' },
+      tempoLeitura: { en: '3 MIN READ', pt: '3 MIN DE LEITURA' },
       titulo: {
-        en: 'The Deterministic Sandwich: Bounding Agentic Document Triage Behind Mod-11 & HITL Gates',
-        pt: 'O Sanduíche Determinístico: Delimitando Triagem Agêntica com Validação Mód-11 & Filas HITL',
+        en: 'Why Deterministic Flows Make AI Work in Daily Operations',
+        pt: 'Por que fluxos determinísticos fazem a IA funcionar no dia a dia',
       },
       resumo: {
-        en: 'Why asking an LLM to validate tax IDs or ERP totals fails quietly in production — and the 3-layer pattern that makes finance teams trust agentic automation.',
-        pt: 'Por que pedir a um LLM para validar CNPJs ou totais de ERP falha silenciosamente em produção — e o padrão em 3 camadas que faz times financeiros confiarem em automação agêntica.',
+        en: 'Asking an LLM to validate tax IDs or totals quietly breaks trust. Here is the 3-step pattern I use to keep AI useful without risking production data.',
+        pt: 'Pedir a um LLM para conferir CNPJ ou somar notas gera erros silenciosos que destroem a confiança do time. Veja o padrão em 3 etapas que uso para unir IA e regras fixas.',
       },
-      tags: ['AGENTIC AI', 'HITL', 'EVALS'],
+      tags: ['APPLIED AI', 'DETERMINISM', 'HITL'],
       corpo: [
         {
-          en: 'Most document-automation demos fail the moment they meet real finance and operations teams. The failure mode is rarely dramatic; it is quiet drift: a transposed digit in a Brazilian CNPJ, a line-item sum off by R$ 0.40, or a vendor invoice matched against an expired contract. Once a single silent bad write reaches an ERP ledger, stakeholders lose trust and go back to manual spreadsheets.',
-          pt: 'A maioria das demos de automação documental falha no instante em que encontra times reais de finanças e operações. O modo de falha raramente é dramático; é o desvio silencioso: um dígito trocado em um CNPJ, uma soma de itens fora por R$ 0,40 ou uma nota associada a um contrato vencido. Basta uma escrita incorreta silenciosa chegar ao ERP para os stakeholders perderem confiança e voltarem às planilhas manuais.',
+          en: "You don't expect precision from a guess, nor flexibility from a rule. Most AI document demos fail in real operations for this exact reason: they ask a probabilistic model to do exact accounting work. A single swapped digit in a CNPJ or a line-item sum off by R$ 0.40 is enough for a finance team to lose trust and go back to manual spreadsheets.",
+          pt: 'Não se espera exatidão de um palpite, nem flexibilidade de uma regra. A maioria das demos de IA falha em operações reais justamente por isso: pede a um modelo probabilístico para fazer trabalho exato de conferência. Basta um dígito trocado em um CNPJ ou uma soma fora por R$ 0,40 para o financeiro perder a confiança e voltar para as planilhas manuais.',
         },
         {
-          en: 'The pattern I use in production and reference systems is the Deterministic Sandwich: keep probabilistic models strictly in the middle layer (translating heterogeneous PDFs and OCR noise into candidate JSON), while wrapping both ends in tested deterministic code. Before extraction, normalize inputs and enforce idempotency keys. After extraction, run algorithmic validators (CNPJ mod-11 check digits, Pydantic schemas, arithmetic reconciliation, and exact SQL contract joins).',
-          pt: 'O padrão que aplico em produção e nos sistemas de referência é o Sanduíche Determinístico: manter modelos probabilísticos estritamente na camada intermediária (traduzindo PDFs heterogêneos e ruído de OCR em JSON candidato), enquanto ambas as extremidades ficam protegidas por código determinístico testado. Antes da extração, normalize entradas e garanta chaves idempotentes. Depois da extração, execute validadores algorítmicos (dígitos verificadores de CNPJ mód. 11, schemas Pydantic, conciliação aritmética e joins SQL exatos de contrato).',
+          en: 'The pattern I use separates the two jobs cleanly into three steps. First, traditional code prepares the input and blocks duplicates. Second, the AI model handles only the flexible part: reading messy supplier PDFs with varying layouts and extracting candidate fields. Third, deterministic code takes back control — validating CNPJ check digits, checking line-item math, and matching against real vendor and SKU tables.',
+          pt: 'O padrão que utilizo separa os dois papéis em três etapas simples. Primeiro, código tradicional prepara o arquivo e bloqueia duplicidades. Segundo, a IA entra apenas na parte flexível: ler PDFs variados de fornecedores e extrair os campos candidatos. Terceiro, o código determinístico retoma o controle — validando o CNPJ, conferindo as somas e cruzando com os cadastros reais de fornecedores e SKUs.',
         },
         {
-          en: 'Crucially, treat Human-in-the-Loop (HITL) escalation as a first-class state—not an error. If a validator rejects a payload, pass the structured error message back to the extractor with a strict retry cap (max=2). If it still fails, route the document with highlighted discrepancies straight into a review queue. Operations teams do not demand 100% automation; they demand 0% silent corruption and fast exception handling.',
-          pt: 'Mais importante: trate o escalonamento Human-in-the-Loop (HITL) como estado de primeira classe — não como erro. Se um validador rejeitar o payload, devolva a mensagem estruturada de erro ao extrator com limite rígido de tentativas (max=2). Se ainda falhar, roteie o documento com as divergências destacadas direto para uma fila de revisão. Times operacionais não exigem 100% de automação; exigem 0% de corrupção silenciosa e triagem rápida de exceções.',
+          en: 'Whenever a check fails, the system allows at most one guided retry. If anything still looks off, it routes the document straight to a human review screen with the exact discrepancy highlighted. Operations teams do not demand 100% blind automation — they demand zero silent errors and a fast way to handle exceptions.',
+          pt: 'Sempre que uma validação falha, o fluxo permite no máximo uma nova tentativa guiada. Se a divergência continuar, o documento vai direto para uma fila de revisão humana com o erro destacado. Times operacionais não exigem 100% de automação às cegas — exigem zero erros silenciosos e agilidade para tratar exceções.',
         },
       ],
       snippet: `def route_extracted_invoice(payload: InvoiceCandidate, attempt: int = 1) -> RouteDecision:
     errors = []
     if not validate_cnpj_mod11(payload.vendor_cnpj):
-        errors.append("INVALID_CNPJ_MOD11")
+        errors.append("INVALID_CNPJ")
     if not erp_contract_is_active(payload.vendor_cnpj, payload.issue_date):
         errors.append("CONTRACT_INACTIVE_OR_MISSING")
     if abs(sum(i.total for i in payload.items) - payload.grand_total) > Decimal("0.01"):
         errors.append("LINE_TOTAL_MISMATCH")
 
     if not errors:
-        return RouteDecision(status="ERP_READY", payload=payload)
-    if attempt < MAX_BOUNDED_RETRIES:  # MAX_BOUNDED_RETRIES = 2
+        return RouteDecision(status="AUTO_APPROVED", payload=payload)
+    if attempt < MAX_RETRIES:  # MAX_RETRIES = 1
         return RouteDecision(status="RETRY_WITH_FEEDBACK", errors=errors)
-    return RouteDecision(status="HITL_REVIEW_QUEUE", errors=errors)`,
+    return RouteDecision(status="NEEDS_HUMAN_REVIEW", errors=errors)`,
     },
   ] as PublishedFieldNote[],
 };

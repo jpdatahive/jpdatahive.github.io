@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BiText from '../components/BiText.astro';
-import JpLogo from '../components/JpLogo.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import DecisionInspector from '../components/DecisionInspector.astro';
 import ThesisVisual from '../components/ThesisVisual.astro';
@@ -19,7 +18,7 @@ import { featuredMosaic } from '../data/mosaic';
   activeSection="home"
 >
   <!-- ======================================================================
-       00 // HERO — Headline + CTAs + JP Monogram + Impact Strip (Full Opening Fold)
+       00 // HERO — Headline + CTAs + Live JSON Project Inspector + Impact Strip
        ====================================================================== -->
   <section class="hero-section">
     <div class="wide-container hero-top-grid">
@@ -38,7 +37,7 @@ import { featuredMosaic } from '../data/mosaic';
 
         <div class="hero-actions">
           <a href="/fieldwork" class="btn btn-primary">
-            <BiText en={`Explore Fieldwork (${projects.length}) →`} pt={`Ver Projetos (${projects.length}) →`} />
+            <BiText en={`Explore Projects (${projects.length}) →`} pt={`Ver Projetos (${projects.length}) →`} />
           </a>
           <a href="#contato" class="btn btn-outline">
             <BiText en="CV & Contact ↓" pt="CV & Contato ↓" />
@@ -46,23 +45,18 @@ import { featuredMosaic } from '../data/mosaic';
         </div>
 
         <div class="hero-context font-mono">
-          <span class="hero-ctx-lbl"><BiText en="EMBEDDED AT:" pt="ATUAÇÃO:" /></span>
+          <span class="hero-ctx-lbl"><BiText en="EXPERIENCE AT:" pt="ATUAÇÃO:" /></span>
           <span>{profile.clientsStrip}</span>
         </div>
       </div>
 
-      <aside class="hero-mark-col" aria-label="JP Brand Signature">
-        <JpLogo size={235} />
-        <div class="hero-mark-meta font-mono">
-          <strong>{profile.fullName.toUpperCase()}</strong>
-          <span><BiText en={profile.focus.en} pt={profile.focus.pt} /></span>
-          <span class="meta-loc"><BiText en={profile.location.en} pt={profile.location.pt} /></span>
-        </div>
-      </aside>
+      <div class="hero-inspector-col">
+        <DecisionInspector />
+      </div>
     </div>
 
     <!-- Real Production Impact Strip -->
-    <div class="editorial-container hero-bottom-stack">
+    <div class="wide-container">
       <div class="impact-strip" aria-label="Measured operational impact">
         {thesis.impactStats.map((stat) => (
           <div class="impact-cell">
@@ -76,35 +70,7 @@ import { featuredMosaic } from '../data/mosaic';
           </div>
         ))}
       </div>
-
-      <a href="#showcase" class="hero-scroll-cue font-mono">
-        <span>
-          <BiText
-            en="SCROLL TO INSPECT LIVE SYSTEMS (04)"
-            pt="ROLE PARA EXPLORAR OS PROJETOS (04)"
-          />
-        </span>
-        <span class="scroll-cue-arrow" aria-hidden="true">↓</span>
-      </a>
     </div>
-  </section>
-
-  <!-- ======================================================================
-       00.B // SYSTEM INSPECTOR — Separated from Hero, Revealed on Scroll
-       ====================================================================== -->
-  <section id="showcase" class="editorial-container showcase-section section-block" data-scroll-reveal>
-    <div class="showcase-head font-mono">
-      <span class="showcase-eyebrow">
-        <BiText en="00 // INTERACTIVE PROJECT INSPECTOR" pt="00 // MONITOR INTERATIVO DE PROJETOS" />
-      </span>
-      <span class="showcase-scope">
-        <BiText
-          en="1 Open-Source System + 3 Production Case Studies"
-          pt="1 Projeto Open-Source + 3 Estudos de Caso em Produção"
-        />
-      </span>
-    </div>
-    <DecisionInspector />
   </section>
 
   <!-- ======================================================================
@@ -116,8 +82,8 @@ import { featuredMosaic } from '../data/mosaic';
       titleEn="THESIS"
       titlePt="TESE"
       moreHref="/tese"
-      moreLabelEn="Read manifesto & notes →"
-      moreLabelPt="Ler manifesto & notas →"
+      moreLabelEn="Read full thesis →"
+      moreLabelPt="Ler tese completa →"
     />
 
     <p class="thesis-p">
@@ -143,19 +109,12 @@ import { featuredMosaic } from '../data/mosaic';
   <section id="fieldwork" class="editorial-container home-section section-block">
     <SectionHeader
       index="02"
-      titleEn="FIELDWORK"
-      titlePt="EM CAMPO"
+      titleEn="PROJECTS"
+      titlePt="PROJETOS"
       moreHref="/fieldwork"
       moreLabelEn={`View all ${projects.length} →`}
       moreLabelPt={`Ver todos (${projects.length}) →`}
     />
-
-    <p class="section-intro">
-      <BiText
-        en="Explicitly separated between live client production deliveries (NDA-safe) and open-source benchmark systems backed by executable Python evals."
-        pt="Separados explicitamente entre entregas reais em produção para clientes (sanitizadas sob NDA) e sistemas open-source com benchmarks reproduzíveis em Python."
-      />
-    </p>
 
     <div class="systems-stack">
       {featuredProjects.map((project) => (
@@ -173,8 +132,8 @@ import { featuredMosaic } from '../data/mosaic';
       titleEn="ABOUT"
       titlePt="SOBRE"
       moreHref="/sobre"
-      moreLabelEn="Full bio, FAQ & CV →"
-      moreLabelPt="Bio completa, FAQ & CV →"
+      moreLabelEn="Full story & CV →"
+      moreLabelPt="Trajetória & CV →"
     />
 
     <p class="about-bio">
@@ -229,8 +188,8 @@ import { featuredMosaic } from '../data/mosaic';
       titleEn="MOSAIC"
       titlePt="MOSAICO"
       moreHref="/mosaico"
-      moreLabelEn="View all artifacts →"
-      moreLabelPt="Ver todos os artefatos →"
+      moreLabelEn="View all →"
+      moreLabelPt="Ver tudo →"
     />
 
     <div class="bento-grid">
@@ -239,134 +198,22 @@ import { featuredMosaic } from '../data/mosaic';
       ))}
     </div>
   </section>
-
-  <script is:inline>
-    (function () {
-      const reducedMotion =
-        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const targets = Array.from(document.querySelectorAll('[data-scroll-reveal]'));
-      if (targets.length === 0 || reducedMotion || !('IntersectionObserver' in window)) return;
-
-      targets.forEach((el) => el.classList.add('is-reveal-pending'));
-
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-revealed');
-              entry.target.classList.remove('is-reveal-pending');
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.14, rootMargin: '0px 0px -40px 0px' }
-      );
-
-      targets.forEach((el) => observer.observe(el));
-    })();
-  </script>
 </BaseLayout>
 
 <style>
-  /* Hero — Framed independently in the opening viewport */
+  /* Hero — Headline + Live Project Inspector side-by-side */
   .hero-section {
-    padding-top: 2.5rem;
-    padding-bottom: 2.25rem;
+    padding-top: 2rem;
+    padding-bottom: 1.5rem;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 2.5rem;
-  }
-
-  @media (min-width: 921px) and (min-height: 680px) {
-    .hero-section {
-      min-height: calc(100svh - 88px);
-      padding-top: clamp(2.5rem, 6vh, 4.25rem);
-      padding-bottom: 2rem;
-    }
-  }
-
-  .hero-bottom-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 1.45rem;
-  }
-
-  .hero-scroll-cue {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    align-self: center;
-    font-size: 0.68rem;
-    font-weight: 600;
-    letter-spacing: 0.09em;
-    color: var(--ink-muted);
-    padding: 0.35rem 0.75rem;
-    transition: color 0.15s ease;
-  }
-
-  .hero-scroll-cue:hover {
-    color: var(--accent);
-  }
-
-  .scroll-cue-arrow {
-    display: inline-block;
-    color: var(--accent);
-    animation: cueFloat 2.1s ease-in-out infinite;
-  }
-
-  @keyframes cueFloat {
-    0%, 100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(4px);
-    }
-  }
-
-  /* Showcase Section — Separated below Hero & Revealed on Scroll */
-  .showcase-section {
-    padding-top: 3.5rem;
-    padding-bottom: 1rem;
-    border-top: 1px solid var(--line-soft);
-    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .showcase-section.is-reveal-pending {
-    opacity: 0;
-    transform: translateY(28px);
-  }
-
-  .showcase-section.is-revealed {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .showcase-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-    margin-bottom: 0.9rem;
-    font-size: 0.7rem;
-    letter-spacing: 0.07em;
-  }
-
-  .showcase-eyebrow {
-    color: var(--accent);
-    font-weight: 700;
-  }
-
-  .showcase-scope {
-    color: var(--ink-muted);
+    gap: 2.25rem;
   }
 
   .hero-top-grid {
     display: grid;
-    grid-template-columns: 1.45fr 0.85fr;
-    gap: 2.5rem;
+    grid-template-columns: 1.02fr 1.08fr;
+    gap: 2.25rem;
     align-items: center;
   }
 
@@ -374,12 +221,12 @@ import { featuredMosaic } from '../data/mosaic';
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 1.1rem;
+    gap: 1.05rem;
   }
 
   .hero-eyebrow {
     margin: 0;
-    font-size: 0.76rem;
+    font-size: 0.74rem;
     font-weight: 700;
     letter-spacing: 0.1em;
     color: var(--accent);
@@ -387,37 +234,37 @@ import { featuredMosaic } from '../data/mosaic';
 
   .hero-title {
     margin: 0;
-    font-size: clamp(3.15rem, 6.2vw, 5.15rem);
+    font-size: clamp(2.9rem, 5.2vw, 4.55rem);
     font-weight: 900;
     line-height: 0.92;
     letter-spacing: 0.01em;
     color: var(--ink);
-    max-width: 19ch;
+    max-width: 17ch;
   }
 
   .hero-sub {
     margin: 0;
-    font-size: 1.02rem;
-    line-height: 1.62;
+    font-size: 1rem;
+    line-height: 1.58;
     color: var(--ink-body);
-    max-width: 56ch;
+    max-width: 48ch;
   }
 
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.7rem;
-    padding-top: 0.25rem;
+    padding-top: 0.2rem;
   }
 
   .hero-context {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
-    font-size: 0.72rem;
+    font-size: 0.71rem;
     letter-spacing: 0.07em;
     color: var(--ink-muted);
-    padding-top: 0.15rem;
+    padding-top: 0.1rem;
   }
 
   .hero-ctx-lbl {
@@ -425,33 +272,8 @@ import { featuredMosaic } from '../data/mosaic';
     font-weight: 600;
   }
 
-  .hero-mark-col {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    justify-content: center;
-    gap: 1.3rem;
-  }
-
-  .hero-mark-meta {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    text-align: right;
-    gap: 0.28rem;
-    font-size: 0.73rem;
-    letter-spacing: 0.05em;
-    color: var(--ink-secondary);
-  }
-
-  .hero-mark-meta strong {
-    color: var(--ink);
-    font-weight: 700;
-  }
-
-  .meta-loc {
-    font-size: 0.69rem;
-    color: var(--ink-muted);
+  .hero-inspector-col {
+    min-width: 0;
   }
 
   /* Impact Metrics Strip */
@@ -495,15 +317,7 @@ import { featuredMosaic } from '../data/mosaic';
 
   /* Home Sections spacing */
   .home-section {
-    padding-top: 3.75rem;
-  }
-
-  .section-intro {
-    margin: -0.75rem 0 1.45rem;
-    font-size: 0.94rem;
-    line-height: 1.62;
-    color: var(--ink-secondary);
-    max-width: 68ch;
+    padding-top: 3.5rem;
   }
 
   /* Thesis */
@@ -672,22 +486,10 @@ import { featuredMosaic } from '../data/mosaic';
     gap: 14px;
   }
 
-  @media (max-width: 920px) {
+  @media (max-width: 980px) {
     .hero-top-grid {
       grid-template-columns: 1fr;
-      gap: 2rem;
-    }
-
-    .hero-mark-col {
-      align-items: center;
-      flex-direction: row;
-      justify-content: flex-start;
-      gap: 1.25rem;
-    }
-
-    .hero-mark-meta {
-      align-items: flex-start;
-      text-align: left;
+      gap: 1.85rem;
     }
 
     .impact-strip {
@@ -713,12 +515,7 @@ import { featuredMosaic } from '../data/mosaic';
 
   @media (max-width: 640px) {
     .hero-section {
-      padding-top: 1.75rem;
-    }
-
-    .hero-mark-col {
-      flex-direction: column;
-      align-items: flex-start;
+      padding-top: 1.5rem;
     }
 
     .bento-grid {

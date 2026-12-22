@@ -425,6 +425,51 @@ code {
   color: var(--accent);
 }
 
+/* Editorial Tonal Photo Mask — adapts personal photos to Paper Light & Ink Dark */
+.editorial-photo-wrap {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-panel);
+  isolation: isolate;
+}
+
+.editorial-photo-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+  mix-blend-mode: multiply;
+  opacity: 0.52;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+
+html[data-theme="dark"] .editorial-photo-wrap::after {
+  background: #231D15;
+  mix-blend-mode: soft-light;
+  opacity: 0.58;
+}
+
+.editorial-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%) contrast(1.08) brightness(0.98);
+  transition: filter 0.32s ease, transform 0.35s ease;
+}
+
+html[data-theme="dark"] .editorial-photo {
+  filter: grayscale(100%) contrast(1.1) brightness(0.88);
+}
+
+.editorial-photo-wrap:hover .editorial-photo {
+  filter: grayscale(15%) contrast(1.03) brightness(1);
+}
+
+.editorial-photo-wrap:hover::after {
+  opacity: 0.12;
+}
+
 /* Signal dots — strictly using official identity colors */
 .signal-dot {
   width: 8px;

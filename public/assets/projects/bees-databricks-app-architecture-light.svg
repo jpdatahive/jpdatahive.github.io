@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 680" role="img" aria-labelledby="diagram-title diagram-desc">
-  <title id="diagram-title">PROD.01 — Self-Service Databricks Ops App (4 Modules)</title>
-  <desc id="diagram-desc">NDA-safe production architecture for AB InBev (BEES): 4-module FastAPI Databricks App querying Unity Catalog via parameterized Databricks SQL for batch CNPJ lookups, multi-vendor contract intersection, user-to-CNPJ exports, and online product catalog search.</desc>
+  <title id="diagram-title">PROD.01 — Beekeeper (Self-Service Operations App · 4 Modules)</title>
+  <desc id="diagram-desc">NDA-safe production architecture for Beekeeper at AB InBev (BEES): 4-module FastAPI Databricks App querying Unity Catalog via parameterized Databricks SQL for bulk CNPJ lookups, multi-vendor contract intersection, user-to-CNPJ exports, and online product catalog search.</desc>
 
   <defs>
     <style>
@@ -58,8 +58,8 @@
 
   <g id="header">
     <rect x="20" y="20" width="1400" height="72" class="topbar" />
-    <text x="44" y="55" class="title-display">PROD.01 // SELF-SERVICE DATABRICKS OPS APP (4 MODULES)</text>
-    <text x="44" y="77" class="sub-mono">AB INBEV (BEES) · BATCH CNPJ + CONTRACTS + USER BASE + CATALOG · 10/10 ANALYSTS DAILY</text>
+    <text x="44" y="55" class="title-display">PROD.01 // BEEKEEPER — SELF-SERVICE OPS APP (4 MODULES)</text>
+    <text x="44" y="77" class="sub-mono">AB INBEV (BEES) · BATCH CNPJ + CONTRACTS + USER BASE + CATALOG · 10 SUPPORT ANALYSTS</text>
     <rect x="1084" y="39" width="312" height="32" rx="3" class="badge-box" />
     <text x="1240" y="60" text-anchor="middle" class="edge-label">[ 100% DETERMINISTIC // PROD ]</text>
   </g>

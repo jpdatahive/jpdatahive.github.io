@@ -26,8 +26,8 @@ const isProd = project.origem === 'production';
 ---
 
 <BaseLayout
-  titleEn={`${project.titulo.en} — Fieldwork`}
-  titlePt={`${project.titulo.pt} — Em Campo`}
+  titleEn={`${project.titulo.en} — Projects`}
+  titlePt={`${project.titulo.pt} — Projetos`}
   descriptionEn={project.problema.en}
   descriptionPt={project.problema.pt}
   activeSection="fieldwork"
@@ -37,11 +37,11 @@ const isProd = project.origem === 'production';
     <div>
       <a href="/">HOME</a>
       <span> / </span>
-      <a href="/fieldwork"><BiText en="FIELDWORK" pt="EM CAMPO" /></a>
+      <a href="/fieldwork"><BiText en="PROJECTS" pt="PROJETOS" /></a>
       <span> / </span>
       <span>{project.id}</span>
     </div>
-    <a href="/fieldwork">[← <BiText en="ALL FIELDWORK" pt="TODOS OS PROJETOS" />]</a>
+    <a href="/fieldwork">[← <BiText en="ALL PROJECTS" pt="TODOS OS PROJETOS" />]</a>
   </nav>
 
   <section class="editorial-container">
@@ -384,8 +384,8 @@ const isProd = project.origem === 'production';
   <section class="editorial-container sub-section boundary-grid">
     <div class="boundary-pane">
       <div class="pane-head font-mono">
-        <span>04.A · <BiText en="DETERMINISTIC CORE" pt="NÚCLEO DETERMINÍSTICO" /></span>
-        <span class="badge-green"><BiText en="100% TYPED" pt="100% TIPADO" /></span>
+        <span>04.A · <BiText en="FIXED RULES & CODE" pt="REGRAS FIXAS & CÓDIGO" /></span>
+        <span class="badge-green"><BiText en="DETERMINISTIC" pt="DETERMINÍSTICO" /></span>
       </div>
       <ul class="clean-list">
         {project.estudo.fronteira_deterministica.map((item) => (
@@ -396,8 +396,8 @@ const isProd = project.origem === 'production';
 
     <div class="boundary-pane boundary-right">
       <div class="pane-head font-mono">
-        <span>04.B · <BiText en="APPLIED AI EDGE" pt="BORDA DE IA APLICADA" /></span>
-        <span class="badge-red"><BiText en="BOUNDED & AUDITED" pt="DELIMITADA & AUDITADA" /></span>
+        <span>04.B · <BiText en="WHERE AI FITS" pt="ONDE ENTRA IA" /></span>
+        <span class="badge-red"><BiText en="FLEXIBLE LAYER" pt="CAMADA FLEXÍVEL" /></span>
       </div>
       <ul class="clean-list">
         {project.estudo.fronteira_ia.map((item) => (
@@ -407,42 +407,49 @@ const isProd = project.origem === 'production';
     </div>
   </section>
 
-  <!-- Evaluation Methodology, Trade-offs & Limitations -->
+  <!-- Evaluation Methodology, Trade-offs & Limitations (Collapsible to keep focus on architecture & outcomes) -->
   {project.estudo.metodologia_eval && (
     <section class="editorial-container sub-section">
-      <span class="sec-k font-mono" style="display:block;margin-bottom:1rem;">
-        05 · <BiText en="EVALUATION RIGOR, TRADE-OFFS & LIMITATIONS" pt="METODOLOGIA, TRADE-OFFS & LIMITAÇÕES" />
-      </span>
+      <details class="method-accordion">
+        <summary class="method-summary font-mono">
+          <span>
+            05 · <BiText en="EVALUATION RIGOR, TRADE-OFFS & LIMITATIONS" pt="METODOLOGIA, TRADE-OFFS & LIMITAÇÕES" />
+          </span>
+          <span class="method-toggle-icon" aria-hidden="true">+</span>
+        </summary>
 
-      <div class="method-grid">
-        <div class="method-card">
-          <p class="method-label font-mono"><BiText en="SCOPE & SAMPLE" pt="ESCOPO & AMOSTRA" /></p>
-          <p class="body-p">
-            <BiText en={project.estudo.metodologia_eval.amostra.en} pt={project.estudo.metodologia_eval.amostra.pt} />
-          </p>
-          <p class="method-sub font-mono">
-            <BiText en={project.estudo.metodologia_eval.dataset.en} pt={project.estudo.metodologia_eval.dataset.pt} />
-          </p>
+        <div class="method-body">
+          <div class="method-grid">
+            <div class="method-card">
+              <p class="method-label font-mono"><BiText en="SCOPE & SAMPLE" pt="ESCOPO & AMOSTRA" /></p>
+              <p class="body-p">
+                <BiText en={project.estudo.metodologia_eval.amostra.en} pt={project.estudo.metodologia_eval.amostra.pt} />
+              </p>
+              <p class="method-sub font-mono">
+                <BiText en={project.estudo.metodologia_eval.dataset.en} pt={project.estudo.metodologia_eval.dataset.pt} />
+              </p>
+            </div>
+
+            <div class="method-card">
+              <p class="method-label font-mono"><BiText en="KEY ENGINEERING TRADE-OFFS" pt="TRADE-OFFS DE ENGENHARIA" /></p>
+              <ul class="clean-list">
+                {project.estudo.metodologia_eval.trade_offs.map((item) => (
+                  <li><BiText en={item.en} pt={item.pt} /></li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div class="limits-box">
+            <p class="method-label font-mono"><BiText en="KNOWN LIMITATIONS & NEXT STEPS" pt="LIMITAÇÕES CONHECIDAS & PRÓXIMOS PASSOS" /></p>
+            <ul class="clean-list">
+              {project.estudo.metodologia_eval.limitacoes.map((item) => (
+                <li><BiText en={item.en} pt={item.pt} /></li>
+              ))}
+            </ul>
+          </div>
         </div>
-
-        <div class="method-card">
-          <p class="method-label font-mono"><BiText en="KEY ENGINEERING TRADE-OFFS" pt="TRADE-OFFS DE ENGENHARIA" /></p>
-          <ul class="clean-list">
-            {project.estudo.metodologia_eval.trade_offs.map((item) => (
-              <li><BiText en={item.en} pt={item.pt} /></li>
-            ))}
-          </ul>
-        </div>
-      </div>
-
-      <div class="limits-box">
-        <p class="method-label font-mono"><BiText en="KNOWN LIMITATIONS & NEXT STEPS" pt="LIMITAÇÕES CONHECIDAS & PRÓXIMOS PASSOS" /></p>
-        <ul class="clean-list">
-          {project.estudo.metodologia_eval.limitacoes.map((item) => (
-            <li><BiText en={item.en} pt={item.pt} /></li>
-          ))}
-        </ul>
-      </div>
+      </details>
     </section>
   )}
 
@@ -724,6 +731,47 @@ const isProd = project.origem === 'production';
 
   .badge-green { color: var(--status); font-weight: 600; }
   .badge-red { color: var(--accent); font-weight: 600; }
+
+  .method-accordion {
+    border: 1px solid var(--ink);
+    background: var(--bg-panel);
+  }
+
+  .method-summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+
+  .method-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .method-toggle-icon {
+    font-size: 1.1rem;
+    line-height: 1;
+    color: var(--ink);
+    transition: transform 0.2s ease, color 0.15s ease;
+  }
+
+  .method-accordion[open] .method-toggle-icon {
+    transform: rotate(45deg);
+    color: var(--accent);
+  }
+
+  .method-body {
+    padding: 0 1.25rem 1.25rem;
+    border-top: 1px solid var(--line-soft);
+    padding-top: 1.15rem;
+  }
 
   .method-grid {
     display: grid;

@@ -115,7 +115,7 @@ export interface MosaicItem {
           | 'decision-tree'
           | 'latency-chart';
       }
-    | { tipo: 'image'; src: string; alt: LocalizedText };
+    | { tipo: 'image'; src: string; alt: LocalizedText; tone?: 'editorial' | 'raw' };
   link_opcional?: string;
 }
 
@@ -128,6 +128,7 @@ export interface TimelineEntry {
   local: LocalizedText;
   resumo: LocalizedText;
   destaques: LocalizedText[];
+  estudo_slug?: string;
   destaque_home: boolean;
 }
 
@@ -137,9 +138,21 @@ export interface StackGroup {
   itens: string[];
 }
 
-export interface FaqItem {
-  pergunta: LocalizedText;
-  resposta: LocalizedText;
+export interface BookItem {
+  titulo: LocalizedText;
+  autor: string;
+}
+
+export interface PersonalSpecRow {
+  rotulo: LocalizedText;
+  valor: LocalizedText;
+}
+
+export interface PersonalProfile {
+  lendoAgora: BookItem[];
+  lidos: BookItem[];
+  interesses: LocalizedText[];
+  notasPessoais: PersonalSpecRow[];
 }
 
 export interface TestimonialItem {

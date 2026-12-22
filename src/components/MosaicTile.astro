@@ -12,19 +12,23 @@ const Heading = headingLevel;
 const spanClass = `span-${item.proporcao_grid}`;
 const Wrapper = item.link_opcional ? 'a' : 'div';
 const wrapperProps = item.link_opcional ? { href: item.link_opcional } : {};
+const isImage = item.midia.tipo === 'image';
+const useEditorialMask = item.midia.tipo === 'image' && item.midia.tone !== 'raw';
 ---
 
 <article class={`mosaic-tile ${spanClass}`} data-category={item.categoria}>
   <Wrapper class="mosaic-surface" {...wrapperProps}>
-    <div class="mosaic-visual">
+    <div class={`mosaic-visual ${isImage ? 'is-photo' : ''}`}>
       {item.midia.tipo === 'image' ? (
-        <img
-          src={item.midia.src}
-          alt={`${item.midia.alt.en} / ${item.midia.alt.pt}`}
-          class="mosaic-img"
-          loading="lazy"
-          decoding="async"
-        />
+        <div class={useEditorialMask ? 'editorial-photo-wrap mosaic-photo-box' : 'mosaic-photo-box'}>
+          <img
+            src={item.midia.src}
+            alt={`${item.midia.alt.en} / ${item.midia.alt.pt}`}
+            class={useEditorialMask ? 'mosaic-img editorial-photo' : 'mosaic-img'}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
       ) : item.midia.visual === 'pipeline-flow' ? (
         <svg viewBox="0 0 540 160" class="mosaic-svg" role="img" aria-label="Deterministic Sandwich Pipeline">
           <rect x="18" y="52" width="110" height="56" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.2" />
@@ -73,18 +77,18 @@ const wrapperProps = item.link_opcional ? { href: item.link_opcional } : {};
             </div>
             <div class="dossier-row">
               <dt><BiText en="ARC" pt="TRAJETÓRIA" /></dt>
-              <dd><BiText en="Electrical Ops → PCP → Applied AI" pt="Elétrica → PCP → IA Aplicada" /></dd>
+              <dd><BiText en="Electrical → PCP → Innovation → AI" pt="Elétrica → PCP → Inovação → IA" /></dd>
             </div>
             <div class="dossier-row">
-              <dt><BiText en="GLOBAL" pt="GLOBAL" /></dt>
-              <dd>WSP USA Youth Council · EN (C2)</dd>
+              <dt><BiText en="OS / SETUP" pt="OS / SETUP" /></dt>
+              <dd>CachyOS (Hyprland + Noctalia) · NixOS</dd>
             </div>
             <div class="dossier-row">
-              <dt><BiText en="CRAFT" pt="REFERÊNCIAS" /></dt>
+              <dt><BiText en="READING" pt="LENDO AGORA" /></dt>
               <dd>
                 <BiText
-                  en="DDIA · Pragmatic Systems · Akira print precision"
-                  pt="DDIA · Sistemas Pragmáticos · Precisão editorial Akira"
+                  en="Vidas Secas · Hands-On ML (Géron)"
+                  pt="Vidas Secas · Hands-On ML (Géron)"
                 />
               </dd>
             </div>
@@ -92,8 +96,8 @@ const wrapperProps = item.link_opcional ? { href: item.link_opcional } : {};
 
           <p class="dossier-foot font-mono">
             <BiText
-              en="Build close to the floor. Measure everything."
-              pt="Construir perto do campo. Medir tudo."
+              en="Understand the process first. Build simple."
+              pt="Entender o processo primeiro. Construir simples."
             />
           </p>
         </div>
@@ -233,6 +237,17 @@ const wrapperProps = item.link_opcional ? { href: item.link_opcional } : {};
     display: flex;
     align-items: center;
     justify-content: center;
+  }
+
+  .mosaic-visual.is-photo {
+    padding: 0;
+    min-height: 210px;
+  }
+
+  .mosaic-photo-box {
+    width: 100%;
+    height: 100%;
+    min-height: 210px;
   }
 
   .mosaic-img {
