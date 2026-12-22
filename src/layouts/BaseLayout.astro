@@ -33,7 +33,7 @@ const personJsonLd = {
   '@type': 'Person',
   name: profile.fullName,
   alternateName: profile.shortName,
-  jobTitle: 'Forward Deployed Engineer (Applied AI, Automations & Data Apps)',
+  jobTitle: 'Software Engineer (Applied AI, Automation & Data Apps)',
   url: siteUrl,
   email: `mailto:${profile.contacts.email}`,
   sameAs: [profile.contacts.github, profile.contacts.linkedin],
@@ -44,14 +44,14 @@ const personJsonLd = {
     addressCountry: 'BR',
   },
   knowsAbout: [
-    'Forward Deployed Engineering',
     'Applied AI',
-    'Agentic Workflows',
+    'Process Automation',
+    'Data Apps',
     'Databricks Apps',
     'Python',
     'FastAPI',
     'Computer Vision',
-    'Playwright Automation',
+    'Playwright',
   ],
 };
 ---
@@ -67,7 +67,7 @@ const personJsonLd = {
 
     <!-- Open Graph / LinkedIn / WhatsApp -->
     <meta property="og:type" content={ogType} />
-    <meta property="og:site_name" content="JP // FDE — João Pedro Bonfim" />
+    <meta property="og:site_name" content="JP // João Pedro Bonfim" />
     <meta property="og:title" content={titleEn} />
     <meta property="og:description" content={descriptionEn} />
     <meta property="og:url" content={canonicalUrl} />

@@ -94,12 +94,30 @@ export const personalPhotos: PersonalPhotoItem[] = [
       pt: 'Duas pizzas artesanais e duas taças de vinho tinto sobre mesa de madeira.',
     },
   },
+  {
+    id: 'FRM.06',
+    frame: '06',
+    src: '/assets/photos/06-bookshelf.jpg',
+    tag: { en: 'BOOKSHELF', pt: 'ESTANTE' },
+    titulo: {
+      en: 'Bookshelf',
+      pt: 'Estante',
+    },
+    legenda: {
+      en: 'Fiction, sci-fi, and ML books.',
+      pt: 'Ficção, sci-fi e livros de ML.',
+    },
+    alt: {
+      en: 'Bookshelf with fiction, sci-fi, philosophy, and machine learning books.',
+      pt: 'Estante com livros de ficção, ficção científica, filosofia e aprendizado de máquina.',
+    },
+  },
 ];
 
 /**
  * MODULAR MOSAIC REGISTRY — Unified Artifacts Grid
  * 4 featured tiles on Home form a crisp 3x2 rectangle (2x1 + 1x2 + 1x1 + 1x1 = 6 cells).
- * All 7 items on /mosaico form a crisp 3x4 rectangle (6 + 6 = 12 cells).
+ * All 6 items on /mosaico form a crisp 3x3 rectangle (6 + 3 = 9 cells).
  */
 export const mosaicItems: MosaicItem[] = [
   {
@@ -128,11 +146,11 @@ export const mosaicItems: MosaicItem[] = [
       pt: 'Rotina & Setup',
     },
     legenda: {
-      en: 'Workstation, notebook drafts, cats, reading.',
-      pt: 'Workstation, caderno, gatos e leitura.',
+      en: 'Workstation, notebook drafts, cats, books.',
+      pt: 'Workstation, caderno, gatos e livros.',
     },
     categoria: 'references',
-    categoria_label: { en: 'PERSONAL · 05', pt: 'PESSOAL · 05' },
+    categoria_label: { en: 'PERSONAL · 06', pt: 'PESSOAL · 06' },
     destaque_home: true,
     proporcao_grid: '1x2',
     midia: { tipo: 'component', visual: 'photo-reel' },
@@ -175,24 +193,6 @@ export const mosaicItems: MosaicItem[] = [
     link_opcional: '/projetos/agentic-doc-triage',
   },
   {
-    id: 'MSC.02',
-    codigo: 'PER.01',
-    titulo: {
-      en: 'Background & Setup',
-      pt: 'Origem & Setup',
-    },
-    legenda: {
-      en: 'Caculé (BA), CachyOS, NixOS, and current reading.',
-      pt: 'Caculé (BA), CachyOS, NixOS e leituras.',
-    },
-    categoria: 'references',
-    categoria_label: { en: 'PERSONAL', pt: 'PESSOAL' },
-    destaque_home: false,
-    proporcao_grid: '1x2',
-    midia: { tipo: 'component', visual: 'personal-dossier' },
-    link_opcional: '/sobre',
-  },
-  {
     id: 'MSC.06',
     codigo: 'EXP.03',
     titulo: {
@@ -224,7 +224,7 @@ export const mosaicItems: MosaicItem[] = [
     categoria: 'field-notes',
     categoria_label: { en: 'FIELD NOTES', pt: 'NOTAS DE CAMPO' },
     destaque_home: false,
-    proporcao_grid: '2x1',
+    proporcao_grid: '1x1',
     midia: { tipo: 'component', visual: 'telemetry-grid' },
     link_opcional: '/tese',
   },

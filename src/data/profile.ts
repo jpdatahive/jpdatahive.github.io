@@ -22,10 +22,6 @@ export const profile = {
       en: 'Portrait of João Pedro Araújo Bonfim',
       pt: 'Retrato de João Pedro Araújo Bonfim',
     } as LocalizedText,
-    placeholderHint: {
-      en: 'Add an editorial B&W/duotone portrait at public/assets/portrait.jpg and set disponivel: true in src/data/profile.ts.',
-      pt: 'Adicione um retrato editorial (P&B/alto contraste) em public/assets/portrait.jpg e altere disponivel: true em src/data/profile.ts.',
-    } as LocalizedText,
   },
 
   hero: {
@@ -49,7 +45,6 @@ export const profile = {
     linkedin: 'https://www.linkedin.com/in/jp-araujo-bonfim/',
     /** Opcional: cole seu link Cal.com ou Calendly aqui para exibir botão de agendamento no rodapé */
     calendar: '',
-    /** TODO: Substitua os arquivos placeholder em public/cv/ pelos seus PDFs finais */
     cvEn: '/cv/Joao_Pedro_Bonfim_CV_EN.pdf',
     cvPt: '/cv/Joao_Pedro_Bonfim_CV_PT.pdf',
   },
@@ -86,8 +81,8 @@ export const profile = {
       organizacao: 'NTT DATA',
       local: { en: 'Remote', pt: 'Remoto' },
       resumo: {
-        en: 'Built Beekeeper, a 4-module self-service Databricks App (FastAPI + SQL) used daily by 10 support analysts for bulk CNPJ lookups, contract intersection, user exports, and catalog search — alongside daily AI workflows.',
-        pt: 'Desenvolvimento do Beekeeper, uma aplicação self-service em Databricks Apps (FastAPI + SQL) usada diariamente por 10 analistas de suporte para consultas em lote, interseção de contratos, exportações e catálogo — além de fluxos diários com IA.',
+        en: 'Supporting the AB InBev (BEES) operation: built internal Databricks Apps tools (Beekeeper) for 10 analysts and daily AI document-to-spreadsheet workflows.',
+        pt: 'Atuação junto à operação da AB InBev (BEES): desenvolvimento de ferramentas internas em Databricks Apps (Beekeeper) para 10 analistas e fluxos diários com IA.',
       },
       destaques: [
         {
@@ -119,8 +114,8 @@ export const profile = {
       organizacao: 'NTT DATA',
       local: { en: 'Remote', pt: 'Remoto' },
       resumo: {
-        en: 'Built 3+ daily headless Python + Playwright automations executing status updates and evidence uploads from spreadsheets (~40h/month saved across the team), plus Power BI management dashboards.',
-        pt: 'Criação de 3+ automações diárias em Python + Playwright em segundo plano (headless) executando alterações de status e envio de evidências a partir de planilhas (~40h/mês economizadas para a equipe), junto a painéis em Power BI.',
+        en: 'Data analysis and portal automation for Enel operations: 3+ daily Playwright workflows (~40h/month saved for the team) and Power BI KPI dashboards.',
+        pt: 'Análise de dados e automação de rotinas para a operação da Enel: 3+ fluxos diários em Playwright (~40h/mês salvas para a equipe) e painéis de KPIs em Power BI.',
       },
       destaques: [
         {
@@ -148,8 +143,8 @@ export const profile = {
       organizacao: 'Sirtec Sistemas Elétricos',
       local: { en: 'Bahia, Brazil', pt: 'Bahia, Brasil' },
       resumo: {
-        en: 'Built an OpenCV + PyTesseract OCR audit over 2,000+ field photos recovering ~R$ 200k, a geospatial Django work-order map app, and a YOLOv8 PPE compliance PoC.',
-        pt: 'Auditoria OCR com OpenCV + PyTesseract em 2.000+ fotos de campo recuperando ~R$ 200 mil, aplicação geoespacial em Django de ordens de serviço e prova de conceito em YOLOv8 para verificação de EPI.',
+        en: 'Started in Planning & Control (PCP) and moved to Innovation after automating a ~R$ 200k field photo audit; also built a Django map app and a YOLOv8 safety PoC.',
+        pt: 'Início em PCP e transição para Inovação após automatizar uma auditoria de campo (~R$ 200 mil recuperados); também desenvolvi app de mapas em Django e PoC em YOLOv8.',
       },
       destaques: [
         {
@@ -227,8 +222,7 @@ export const profile = {
         'LLM Extraction',
         'Human-in-the-Loop (HITL)',
         'Automated Evals',
-        'Hybrid RAG',
-        'MCP',
+        'Schema Validation',
       ],
     },
     {
@@ -267,15 +261,32 @@ export const profile = {
   personal: {
     lendoAgora: [
       {
+        titulo: { en: 'A Tormenta de Espadas', pt: 'A Tormenta de Espadas' },
+        autor: 'George R. R. Martin',
+      },
+      {
+        titulo: { en: 'Mãos à Obra: Aprendizado de Máquina (Hands-On ML)', pt: 'Mãos à Obra: Aprendizado de Máquina' },
+        autor: 'Aurélien Géron',
+      },
+      {
         titulo: { en: 'Vidas Secas', pt: 'Vidas Secas' },
         autor: 'Graciliano Ramos',
       },
+    ],
+    lidos: [
       {
-        titulo: { en: 'Hands-On Machine Learning', pt: 'Hands-On Machine Learning' },
-        autor: 'Aurélien Géron',
+        titulo: { en: 'Count Zero & Mona Lisa Overdrive', pt: 'Count Zero & Mona Lisa Overdrive' },
+        autor: 'William Gibson',
+      },
+      {
+        titulo: { en: 'Sapiens & Homo Deus', pt: 'Sapiens & Homo Deus' },
+        autor: 'Yuval Noah Harari',
+      },
+      {
+        titulo: { en: 'Essencialismo', pt: 'Essencialismo' },
+        autor: 'Greg McKeown',
       },
     ],
-    lidos: [],
     interesses: [
       { en: 'Linux & Tiling WMs', pt: 'Linux & Tiling WMs' },
       { en: 'Applied AI & Automation', pt: 'IA Aplicada & Automação' },

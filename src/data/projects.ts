@@ -70,12 +70,6 @@ export const projects: ProjectItem[] = [
           pt: 'Interseção de contratos entre 2 ou mais distribuidoras selecionadas e busca no catálogo online por SKU, descrição ou EAN.',
         },
       ],
-      fronteira_ia: [
-        {
-          en: 'Nowhere in this app — and that was intentional. Store codes, contract matches, and user uploads need 100% precision, not guesses.',
-          pt: 'Em nenhum ponto deste app — de propósito. Códigos de loja, contratos e arquivos de carga exigem exatidão total, não palpites.',
-        },
-      ],
       diagrama_ascii: `[10 Support Analysts · Beekeeper UI (4 Modules)]
    ├── 1. Bulk CNPJ Lookup (auto-normalize + registered/missing check)
    ├── 2. Multi-Distributor Contract Intersection (2+ vendors × CNPJs)
@@ -326,12 +320,6 @@ export const projects: ProjectItem[] = [
         {
           en: 'Explicit Playwright waits, retries, and per-row logs so no record is silently skipped.',
           pt: 'Esperas e tentativas controladas no Playwright e log por linha executada para nada falhar em silêncio.',
-        },
-      ],
-      fronteira_ia: [
-        {
-          en: 'None. When the input is already a structured spreadsheet and the target is a web portal, clean browser automation is faster, cheaper, and completely predictable.',
-          pt: 'Em nenhum lugar. Quando a entrada já é uma planilha estruturada e o destino é um portal, automação de navegador limpa é mais rápida, barata e previsível.',
         },
       ],
       diagrama_ascii: `[Structured Input Spreadsheet + Evidence Files]

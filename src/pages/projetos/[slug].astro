@@ -23,6 +23,7 @@ export interface Props {
 
 const { project, prevProject, nextProject } = Astro.props;
 const isProd = project.origem === 'production';
+const hasAiBoundary = Boolean(project.estudo.fronteira_ia && project.estudo.fronteira_ia.length > 0);
 ---
 
 <BaseLayout
@@ -383,11 +384,20 @@ const isProd = project.origem === 'production';
     )}
   </section>
 
-  <section class="editorial-container sub-section boundary-grid">
+  <section class={`editorial-container sub-section boundary-grid ${hasAiBoundary ? '' : 'is-single'}`}>
     <div class="boundary-pane">
       <div class="pane-head font-mono">
-        <span>04.A · <BiText en="FIXED RULES & CODE" pt="REGRAS FIXAS & CÓDIGO" /></span>
-        <span class="badge-green"><BiText en="DETERMINISTIC" pt="DETERMINÍSTICO" /></span>
+        <span>
+          {hasAiBoundary ? '04.A · ' : '04 · '}
+          <BiText en="FIXED RULES & CODE" pt="REGRAS FIXAS & CÓDIGO" />
+        </span>
+        <span class="badge-green">
+          {hasAiBoundary ? (
+            <BiText en="DETERMINISTIC" pt="DETERMINÍSTICO" />
+          ) : (
+            <BiText en="100% DETERMINISTIC · 0 LLMS" pt="100% DETERMINÍSTICO · 0 LLMS" />
+          )}
+        </span>
       </div>
       <ul class="clean-list">
         {project.estudo.fronteira_deterministica.map((item) => (
@@ -396,17 +406,19 @@ const isProd = project.origem === 'production';
       </ul>
     </div>
 
-    <div class="boundary-pane boundary-right">
-      <div class="pane-head font-mono">
-        <span>04.B · <BiText en="WHERE AI FITS" pt="ONDE ENTRA IA" /></span>
-        <span class="badge-red"><BiText en="FLEXIBLE LAYER" pt="CAMADA FLEXÍVEL" /></span>
+    {hasAiBoundary && (
+      <div class="boundary-pane boundary-right">
+        <div class="pane-head font-mono">
+          <span>04.B · <BiText en="WHERE AI FITS" pt="ONDE ENTRA IA" /></span>
+          <span class="badge-red"><BiText en="FLEXIBLE LAYER" pt="CAMADA FLEXÍVEL" /></span>
+        </div>
+        <ul class="clean-list">
+          {project.estudo.fronteira_ia!.map((item) => (
+            <li><BiText en={item.en} pt={item.pt} /></li>
+          ))}
+        </ul>
       </div>
-      <ul class="clean-list">
-        {project.estudo.fronteira_ia.map((item) => (
-          <li><BiText en={item.en} pt={item.pt} /></li>
-        ))}
-      </ul>
-    </div>
+    )}
   </section>
 
   <!-- Evaluation Methodology, Trade-offs & Limitations (Collapsible to keep focus on architecture & outcomes) -->
@@ -707,6 +719,10 @@ const isProd = project.origem === 'production';
     grid-template-columns: repeat(2, 1fr);
     border: 1px solid var(--ink);
     background: var(--bg-panel);
+  }
+
+  .boundary-grid.is-single {
+    grid-template-columns: 1fr;
   }
 
   .boundary-pane {

@@ -66,44 +66,6 @@ const useEditorialMask = item.midia.tipo === 'image' && item.midia.tone !== 'raw
             <text x="454" y="98" text-anchor="middle" fill="var(--status)" font-size="9" font-weight="600" font-family="JetBrains Mono">VALIDADO</text>
           </g>
         </svg>
-      ) : item.midia.visual === 'personal-dossier' ? (
-        <div class="vis-dossier">
-          <div class="dossier-top font-mono">
-            <span class="dossier-bar"></span>
-            <span>FIELD DOSSIER // JP</span>
-          </div>
-
-          <dl class="dossier-rows font-mono">
-            <div class="dossier-row">
-              <dt><BiText en="ORIGIN" pt="ORIGEM" /></dt>
-              <dd>Caculé, Bahia (UTC-3)</dd>
-            </div>
-            <div class="dossier-row">
-              <dt><BiText en="ARC" pt="TRAJETÓRIA" /></dt>
-              <dd><BiText en="Electrical → PCP → Innovation → AI" pt="Elétrica → PCP → Inovação → IA" /></dd>
-            </div>
-            <div class="dossier-row">
-              <dt><BiText en="OS / SETUP" pt="OS / SETUP" /></dt>
-              <dd>CachyOS (Hyprland + Noctalia) · NixOS</dd>
-            </div>
-            <div class="dossier-row">
-              <dt><BiText en="READING" pt="LENDO AGORA" /></dt>
-              <dd>
-                <BiText
-                  en="Vidas Secas · Hands-On ML (Géron)"
-                  pt="Vidas Secas · Hands-On ML (Géron)"
-                />
-              </dd>
-            </div>
-          </dl>
-
-          <p class="dossier-foot font-mono">
-            <BiText
-              en="Understand the process first. Build simple."
-              pt="Entender o processo primeiro. Construir simples."
-            />
-          </p>
-        </div>
       ) : item.midia.visual === 'ocr-matrix' ? (
         <svg viewBox="0 0 260 156" class="mosaic-svg" role="img" aria-label="OCR Confidence Map">
           <rect x="20" y="16" width="220" height="124" fill="var(--bg)" stroke="currentColor" stroke-opacity="0.35" stroke-width="1" />
@@ -172,7 +134,7 @@ const useEditorialMask = item.midia.tipo === 'image' && item.midia.tone !== 'raw
         <div class="photo-reel" data-photo-reel>
           <div class="reel-bar font-mono">
             <span class="reel-status">
-              <span class="dossier-bar"></span>
+              <span class="reel-bar-accent"></span>
               <span data-reel-counter>01 / 0{personalPhotos.length}</span>
             </span>
             <div class="reel-controls">
@@ -230,11 +192,11 @@ const useEditorialMask = item.midia.tipo === 'image' && item.midia.tone !== 'raw
           </div>
           <div class="chk-row">
             <span class="chk-ok">●</span>
-            <span><BiText en="Idempotent webhooks" pt="Webhooks idempotentes" /></span>
+            <span><BiText en="Human review (HITL)" pt="Revisão humana (HITL)" /></span>
           </div>
           <div class="chk-row">
             <span class="chk-ok">●</span>
-            <span><BiText en="Grounded citations" pt="Citações verificáveis" /></span>
+            <span><BiText en="Automated CI tests" pt="Testes automáticos no CI" /></span>
           </div>
           <div class="chk-row">
             <span class="chk-red">●</span>
@@ -479,6 +441,13 @@ const useEditorialMask = item.midia.tipo === 'image' && item.midia.tone !== 'raw
     gap: 0.5rem;
   }
 
+  .reel-bar-accent {
+    width: 24px;
+    height: 4px;
+    background: var(--accent);
+    display: inline-block;
+  }
+
   .reel-controls {
     display: inline-flex;
     align-items: center;
@@ -625,80 +594,6 @@ const useEditorialMask = item.midia.tipo === 'image' && item.midia.tone !== 'raw
     color: var(--ink);
   }
 
-  /* Personal Dossier Card (replaces meta-design poster) */
-  .vis-dossier {
-    width: 100%;
-    height: 100%;
-    min-height: 270px;
-    padding: 1.15rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 1rem;
-    background: var(--bg-elevated);
-    border: 1px solid var(--line-soft);
-  }
-
-  .dossier-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 0.66rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: var(--ink-muted);
-  }
-
-  .dossier-bar {
-    width: 36px;
-    height: 4px;
-    background: var(--accent);
-    display: inline-block;
-  }
-
-  .dossier-rows {
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.7rem;
-  }
-
-  .dossier-row {
-    display: flex;
-    flex-direction: column;
-    gap: 0.12rem;
-    padding-bottom: 0.55rem;
-    border-bottom: 1px dashed var(--line-soft);
-  }
-
-  .dossier-row:last-child {
-    border-bottom: 0;
-    padding-bottom: 0;
-  }
-
-  .dossier-row dt {
-    font-size: 0.62rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: var(--accent);
-  }
-
-  .dossier-row dd {
-    margin: 0;
-    font-size: 0.75rem;
-    line-height: 1.45;
-    color: var(--ink);
-  }
-
-  .dossier-foot {
-    margin: 0;
-    padding-top: 0.6rem;
-    border-top: 1px solid var(--line-soft);
-    font-size: 0.68rem;
-    font-weight: 600;
-    color: var(--status);
-  }
-
   .vis-checklist {
     width: 100%;
     display: flex;
@@ -767,7 +662,5 @@ const useEditorialMask = item.midia.tipo === 'image' && item.midia.tone !== 'raw
       grid-column: span 1;
       grid-row: span 1;
     }
-
-    .vis-dossier { min-height: 220px; }
   }
 </style>

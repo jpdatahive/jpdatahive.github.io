@@ -47,7 +47,7 @@ export interface ProjectArchitectureDiagram {
 export interface ProjectStudySection {
   contexto: LocalizedText;
   fronteira_deterministica: LocalizedText[];
-  fronteira_ia: LocalizedText[];
+  fronteira_ia?: LocalizedText[];
   diagrama_ascii: string;
   diagrama_svg?: ProjectArchitectureDiagram;
   resultados: ProjectMetric[];
@@ -109,7 +109,6 @@ export interface MosaicItem {
         tipo: 'component';
         visual:
           | 'pipeline-flow'
-          | 'personal-dossier'
           | 'ocr-matrix'
           | 'telemetry-grid'
           | 'decision-tree'
