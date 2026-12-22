@@ -62,14 +62,14 @@ export const personalPhotos: PersonalPhotoItem[] = [
     id: 'FRM.04',
     frame: '04',
     src: '/assets/photos/04-reading-cat-nap.jpg',
-    tag: { en: 'READING', pt: 'LEITURA' },
+    tag: { en: 'PAUSE', pt: 'PAUSA' },
     titulo: {
-      en: 'A Tormenta de Espadas',
-      pt: 'A Tormenta de Espadas',
+      en: 'Book & Keyboard',
+      pt: 'Livro & Teclado',
     },
     legenda: {
-      en: 'Cat asleep on the book and keyboard.',
-      pt: 'Gato dormindo sobre o livro e o teclado.',
+      en: 'Cat asleep on the keyboard.',
+      pt: 'Gato dormindo sobre o teclado.',
     },
     alt: {
       en: 'Black and white cat sleeping with head on keyboard atop the book A Tormenta de Espadas.',

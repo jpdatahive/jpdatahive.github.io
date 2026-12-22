@@ -261,51 +261,58 @@ export const profile = {
   personal: {
     lendoAgora: [
       {
-        titulo: { en: 'A Tormenta de Espadas', pt: 'A Tormenta de Espadas' },
-        autor: 'George R. R. Martin',
-      },
-      {
-        titulo: { en: 'Mãos à Obra: Aprendizado de Máquina (Hands-On ML)', pt: 'Mãos à Obra: Aprendizado de Máquina' },
-        autor: 'Aurélien Géron',
-      },
-      {
         titulo: { en: 'Vidas Secas', pt: 'Vidas Secas' },
         autor: 'Graciliano Ramos',
+      },
+      {
+        titulo: { en: 'Hands-On Machine Learning', pt: 'Mãos à Obra: Aprendizado de Máquina' },
+        autor: 'Aurélien Géron',
       },
     ],
     lidos: [
       {
-        titulo: { en: 'Count Zero & Mona Lisa Overdrive', pt: 'Count Zero & Mona Lisa Overdrive' },
-        autor: 'William Gibson',
+        titulo: { en: 'Frankenstein', pt: 'Frankenstein' },
+        autor: 'Mary Shelley',
       },
       {
-        titulo: { en: 'Sapiens & Homo Deus', pt: 'Sapiens & Homo Deus' },
-        autor: 'Yuval Noah Harari',
+        titulo: { en: 'The Woman in the Dunes', pt: 'A Mulher das Dunas' },
+        autor: 'Kobo Abe',
       },
       {
-        titulo: { en: 'Essencialismo', pt: 'Essencialismo' },
-        autor: 'Greg McKeown',
+        titulo: { en: 'Letters to a Young Poet', pt: 'Cartas a um Jovem Poeta' },
+        autor: 'Rainer Maria Rilke',
+      },
+      {
+        titulo: { en: 'Strange Houses (Hen na Ie)', pt: 'Casas Estranhas' },
+        autor: 'Uketsu',
       },
     ],
     interesses: [
       { en: 'Linux & Tiling WMs', pt: 'Linux & Tiling WMs' },
       { en: 'Applied AI & Automation', pt: 'IA Aplicada & Automação' },
-      { en: 'Brazilian Literature', pt: 'Literatura Brasileira' },
+      { en: 'Literature', pt: 'Literatura' },
       { en: 'Electrical & Industrial Ops', pt: 'Operações Elétricas & Industriais' },
     ],
     notasPessoais: [
       {
-        rotulo: { en: 'OS / SETUP', pt: 'OS / SETUP' },
+        rotulo: { en: 'DAILY DRIVER', pt: 'OS PRINCIPAL' },
         valor: {
-          en: 'CachyOS (Hyprland + Noctalia) · NixOS',
-          pt: 'CachyOS (Hyprland + Noctalia) · NixOS',
+          en: 'CachyOS + Hyprland & Noctalia',
+          pt: 'CachyOS + Hyprland & Noctalia',
         },
       },
       {
-        rotulo: { en: 'BASE', pt: 'BASE' },
+        rotulo: { en: 'SECOND OS', pt: 'SEGUNDO OS' },
         valor: {
-          en: 'Caculé, Bahia (UTC-3) · Remote (EN C2 / PT)',
-          pt: 'Caculé, Bahia (UTC-3) · Remoto (EN C2 / PT)',
+          en: 'NixOS (vanilla)',
+          pt: 'NixOS (vanilla)',
+        },
+      },
+      {
+        rotulo: { en: 'RAISING', pt: 'COMPANHIA' },
+        valor: {
+          en: 'Oreo & Freya',
+          pt: 'Oreo & Freya',
         },
       },
     ],
