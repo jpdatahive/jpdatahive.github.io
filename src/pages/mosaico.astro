@@ -2,11 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BiText from '../components/BiText.astro';
 import SectionHeader from '../components/SectionHeader.astro';
-import PhotoContactSheet from '../components/PhotoContactSheet.astro';
 import MosaicTile from '../components/MosaicTile.astro';
 import { mosaicItems } from '../data/mosaic';
-
-const tileItems = mosaicItems.filter((item) => item.id !== 'MSC.05');
 
 const categories = [
   { key: 'all', en: 'ALL', pt: 'TUDO' },
@@ -20,8 +17,8 @@ const categories = [
 <BaseLayout
   titleEn="Mosaic — João Pedro Araújo Bonfim"
   titlePt="Mosaico — João Pedro Araújo Bonfim"
-  descriptionEn="Visual mosaic of experiments, architecture blueprints, OCR & eval artifacts, and personal engineering references."
-  descriptionPt="Galeria em mosaico com experimentos, diagramas de arquitetura, artefatos visuais e referências pessoais de engenharia."
+  descriptionEn="Mosaic of technical artifacts, experiments, and everyday snapshots."
+  descriptionPt="Mosaico de artefatos técnicos, experimentos e registros do dia a dia."
   activeSection="mosaico"
 >
   <nav class="subpage-rail" aria-label="Breadcrumb">
@@ -36,14 +33,12 @@ const categories = [
   <section class="editorial-container">
     <SectionHeader
       index="04"
-      eyebrowEn="WHAT MATTERS NOW & TECHNICAL ARTIFACTS"
-      eyebrowPt="O QUE IMPORTA AGORA & ARTEFATOS TÉCNICOS"
+      eyebrowEn="ARTIFACTS & SNAPSHOTS"
+      eyebrowPt="ARTEFATOS & REGISTROS"
       titleEn="Mosaic"
       titlePt="Mosaico"
       headingLevel="h1"
     />
-
-    <PhotoContactSheet />
 
     <div class="filter-row">
       <div class="filter-bar" role="group" aria-label="Filter mosaic by category">
@@ -59,12 +54,12 @@ const categories = [
         ))}
       </div>
       <span class="mosaic-count font-mono" data-mosaic-count>
-        {tileItems.length} / {tileItems.length}
+        {mosaicItems.length} / {mosaicItems.length}
       </span>
     </div>
 
     <div class="bento-full-grid" data-mosaic-grid>
-      {tileItems.map((item) => (
+      {mosaicItems.map((item) => (
         <MosaicTile item={item} headingLevel="h2" />
       ))}
     </div>

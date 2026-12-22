@@ -182,7 +182,7 @@ const useEditorialMask = item.midia.tipo === 'image' && item.midia.tone !== 'raw
             </div>
           </div>
 
-          <a href={item.link_opcional || '/mosaico#frames'} class="reel-viewport editorial-photo-wrap" aria-label="View full photo contact sheet">
+          <div class="reel-viewport editorial-photo-wrap">
             {personalPhotos.map((photo, idx) => (
               <img
                 src={photo.src}
@@ -193,10 +193,34 @@ const useEditorialMask = item.midia.tipo === 'image' && item.midia.tone !== 'raw
                 decoding="async"
               />
             ))}
+            <button
+              type="button"
+              class="reel-hit"
+              data-reel-zoom
+              aria-label="Expand photo"
+            ></button>
             <span class="reel-frame-tag font-mono" data-reel-tag>
               <BiText en={`#01 · ${personalPhotos[0].tag.en}`} pt={`#01 · ${personalPhotos[0].tag.pt}`} />
             </span>
-          </a>
+          </div>
+
+          <dialog class="reel-lightbox" data-reel-dialog aria-label="Photo viewer">
+            <div class="reel-lb-inner">
+              <div class="reel-lb-bar font-mono">
+                <span data-reel-lb-meta>01 / 05</span>
+                <div class="reel-lb-actions">
+                  <button type="button" class="reel-btn" data-reel-lb-prev aria-label="Previous photo">←</button>
+                  <button type="button" class="reel-btn" data-reel-lb-next aria-label="Next photo">→</button>
+                  <button type="button" class="reel-btn" data-reel-lb-close>
+                    <BiText en="[ESC]" pt="[ESC]" />
+                  </button>
+                </div>
+              </div>
+              <div class="reel-lb-media">
+                <img src={personalPhotos[0].src} alt="" class="reel-lb-img" data-reel-lb-img />
+              </div>
+            </div>
+          </dialog>
         </div>
       ) : (
         <div class="vis-checklist font-mono">
@@ -262,7 +286,9 @@ const useEditorialMask = item.midia.tipo === 'image' && item.midia.tone !== 'raw
     define:vars={{
       reelFrames: personalPhotos.map((p) => ({
         frame: p.frame,
+        src: p.src,
         tag: p.tag,
+        alt: p.alt,
       })),
     }}
   >
@@ -281,6 +307,13 @@ const useEditorialMask = item.midia.tipo === 'image' && item.midia.tone !== 'raw
         const prevBtn = root.querySelector('[data-reel-prev]');
         const nextBtn = root.querySelector('[data-reel-next]');
         const playBtn = root.querySelector('[data-reel-play]');
+        const zoomBtn = root.querySelector('[data-reel-zoom]');
+        const dialog = root.querySelector('[data-reel-dialog]');
+        const lbImg = root.querySelector('[data-reel-lb-img]');
+        const lbMeta = root.querySelector('[data-reel-lb-meta]');
+        const lbPrev = root.querySelector('[data-reel-lb-prev]');
+        const lbNext = root.querySelector('[data-reel-lb-next]');
+        const lbClose = root.querySelector('[data-reel-lb-close]');
         const total = imgs.length;
         if (!total) return;
 
@@ -291,6 +324,17 @@ const useEditorialMask = item.midia.tipo === 'image' && item.midia.tone !== 'raw
 
         function getLang() {
           return document.documentElement.getAttribute('data-lang') === 'pt' ? 'pt' : 'en';
+        }
+
+        function syncDialog() {
+          if (!dialog || !dialog.open) return;
+          const item = reelFrames[idx];
+          const lang = getLang();
+          if (lbImg) {
+            lbImg.setAttribute('src', item.src);
+            lbImg.setAttribute('alt', item.alt[lang]);
+          }
+          if (lbMeta) lbMeta.textContent = `${item.frame} / 0${total} · ${item.tag[lang]}`;
         }
 
         function render() {
@@ -304,6 +348,7 @@ const useEditorialMask = item.midia.tipo === 'image' && item.midia.tone !== 'raw
             playBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
             playBtn.classList.toggle('is-paused', paused);
           }
+          syncDialog();
         }
 
         function go(next) {
@@ -314,7 +359,8 @@ const useEditorialMask = item.midia.tipo === 'image' && item.midia.tone !== 'raw
         function restartTimer() {
           if (timer) clearInterval(timer);
           timer = setInterval(() => {
-            if (!paused && !hovered && !document.hidden) {
+            const dialogOpen = dialog && dialog.open;
+            if (!paused && !hovered && !dialogOpen && !document.hidden) {
               go(idx + 1);
             }
           }, 4500);
@@ -323,6 +369,24 @@ const useEditorialMask = item.midia.tipo === 'image' && item.midia.tone !== 'raw
         if (prevBtn) prevBtn.addEventListener('click', () => { go(idx - 1); restartTimer(); });
         if (nextBtn) nextBtn.addEventListener('click', () => { go(idx + 1); restartTimer(); });
         if (playBtn) playBtn.addEventListener('click', () => { paused = !paused; render(); });
+        if (zoomBtn && dialog) {
+          zoomBtn.addEventListener('click', () => {
+            dialog.showModal();
+            syncDialog();
+          });
+        }
+        if (lbPrev) lbPrev.addEventListener('click', () => { go(idx - 1); restartTimer(); });
+        if (lbNext) lbNext.addEventListener('click', () => { go(idx + 1); restartTimer(); });
+        if (lbClose && dialog) lbClose.addEventListener('click', () => dialog.close());
+        if (dialog) {
+          dialog.addEventListener('click', (e) => {
+            if (e.target === dialog) dialog.close();
+          });
+          dialog.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1); restartTimer(); }
+            if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1); restartTimer(); }
+          });
+        }
 
         root.addEventListener('mouseenter', () => { hovered = true; });
         root.addEventListener('mouseleave', () => { hovered = false; });
@@ -478,6 +542,70 @@ const useEditorialMask = item.midia.tipo === 'image' && item.midia.tone !== 'raw
     color: #E9E5DA;
     background: rgba(26, 21, 17, 0.82);
     border: 1px solid rgba(233, 229, 218, 0.28);
+    pointer-events: none;
+  }
+
+  .reel-hit {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    cursor: zoom-in;
+  }
+
+  .reel-lightbox {
+    padding: 0;
+    border: 1px solid var(--ink);
+    background: var(--bg);
+    color: var(--ink);
+    max-width: min(680px, 94vw);
+    width: 100%;
+  }
+
+  .reel-lightbox::backdrop {
+    background: rgba(20, 17, 13, 0.82);
+    backdrop-filter: blur(4px);
+  }
+
+  .reel-lb-inner {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .reel-lb-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.6rem 0.85rem;
+    border-bottom: 1px solid var(--ink);
+    background: var(--bg-bar);
+    font-size: 0.68rem;
+    font-weight: 600;
+  }
+
+  .reel-lb-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .reel-lb-media {
+    background: #12100d;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-height: 78vh;
+    overflow: hidden;
+  }
+
+  .reel-lb-img {
+    max-height: 78vh;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
   }
 
   .mosaic-caption-link {

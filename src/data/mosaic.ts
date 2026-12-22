@@ -1,79 +1,79 @@
 import type { MosaicItem, PersonalPhotoItem } from './types';
 
 /**
- * PERSONAL PHOTO REEL — Everyday snapshots ("a bit of what matters now")
+ * PERSONAL PHOTO REEL — Everyday snapshots
  */
 export const personalPhotos: PersonalPhotoItem[] = [
   {
     id: 'FRM.01',
     frame: '01',
     src: '/assets/photos/01-workstation-hyprland.jpg',
-    tag: { en: 'CRAFT & SETUP', pt: 'SETUP & CÓDIGO' },
+    tag: { en: 'WORKSTATION', pt: 'WORKSTATION' },
     titulo: {
-      en: 'Workstation · CachyOS + Hyprland',
-      pt: 'Estação de Trabalho · CachyOS + Hyprland',
+      en: 'CachyOS + Hyprland',
+      pt: 'CachyOS + Hyprland',
     },
     legenda: {
-      en: 'Daily environment: Neovim, tiling window manager, notebook sketches, and this portfolio side by side.',
-      pt: 'Ambiente do dia a dia: Neovim, tiling window manager, caderno de rascunhos e este portfólio lado a lado.',
+      en: 'Neovim, tiling WM, and notebook.',
+      pt: 'Neovim, tiling WM e caderno.',
     },
     alt: {
-      en: 'Workstation monitor running Linux tiling window manager with Neovim and portfolio page, keyboard and sketch notebook on wooden desk.',
-      pt: 'Monitor rodando Linux com tiling window manager, Neovim e página do portfólio, teclado e caderno de rascunhos sobre mesa de madeira.',
+      en: 'Workstation monitor running Linux tiling window manager with Neovim, keyboard, and notebook on wooden desk.',
+      pt: 'Monitor rodando Linux com tiling window manager e Neovim, teclado e caderno sobre mesa de madeira.',
     },
   },
   {
     id: 'FRM.02',
     frame: '02',
     src: '/assets/photos/02-notebook-draft.jpg',
-    tag: { en: 'PAPER FIRST', pt: 'NO PAPEL' },
+    tag: { en: 'SKETCHES', pt: 'RASCUNHOS' },
     titulo: {
-      en: 'Notebook Sketches · Visual Identity',
-      pt: 'Rascunhos no Caderno · Identidade Visual',
+      en: 'Notebook Drafts',
+      pt: 'Rascunhos no Caderno',
     },
     legenda: {
-      en: 'Before writing a single line of CSS: logo studies, the five-color palette, and notes on paper.',
-      pt: 'Antes da primeira linha de CSS: estudos do monograma JP, a paleta de cinco cores e anotações à mão.',
+      en: 'Logo sketches and color palette on paper.',
+      pt: 'Esboços da logo e paleta de cores no papel.',
     },
     alt: {
-      en: 'Open notebook showing handwritten portfolio draft, JP logo sketches, and hex color palette notes beside a pen and keyboard.',
-      pt: 'Caderno aberto mostrando rascunho manuscrito do portfólio, esboços da logo JP e códigos hex da paleta de cores ao lado de caneta e teclado.',
+      en: 'Open notebook showing handwritten portfolio notes, JP logo sketches, and hex color codes.',
+      pt: 'Caderno aberto com anotações do portfólio, esboços da logo JP e códigos de cores.',
     },
   },
   {
     id: 'FRM.03',
     frame: '03',
     src: '/assets/photos/03-desk-cat-music.jpg',
-    tag: { en: 'DAILY COMPANY', pt: 'COMPANHIA DIÁRIA' },
+    tag: { en: 'DESK & MUSIC', pt: 'MESA & MÚSICA' },
     titulo: {
-      en: 'Desk Guard · Music & Late Sessions',
-      pt: 'Companhia na Mesa · Música & Foco',
+      en: 'Desk & Music',
+      pt: 'Mesa & Música',
     },
     legenda: {
-      en: 'White cat supervising the screen while music plays in the background.',
-      pt: 'Gato branco supervisionando a tela enquanto a trilha sonora toca ao fundo.',
+      en: 'Cat, notebook, and music on screen.',
+      pt: 'Gato, caderno e música na tela.',
     },
     alt: {
-      en: 'White long-haired cat sitting on wooden desk looking at monitor playing music, beside sketch notebook and keyboard.',
-      pt: 'Gato branco peludo sentado na mesa de madeira olhando para o monitor com música tocando, ao lado do caderno e teclado.',
+      en: 'White cat sitting on wooden desk next to keyboard and monitor playing music.',
+      pt: 'Gato branco sentado na mesa de madeira ao lado do teclado e monitor com música.',
     },
   },
   {
     id: 'FRM.04',
     frame: '04',
     src: '/assets/photos/04-reading-cat-nap.jpg',
-    tag: { en: 'READING & PAUSE', pt: 'LEITURA & PAUSA' },
+    tag: { en: 'READING', pt: 'LEITURA' },
     titulo: {
-      en: 'Unreachable Keyboard · Slow Reading',
-      pt: 'Teclado Interditado · Leitura',
+      en: 'A Tormenta de Espadas',
+      pt: 'A Tormenta de Espadas',
     },
     legenda: {
-      en: 'When the cat decides work is over and falls asleep over A Tormenta de Espadas and the keyboard.',
-      pt: 'Quando o gato decide que o expediente acabou e dorme sobre A Tormenta de Espadas e o teclado.',
+      en: 'Cat asleep on the book and keyboard.',
+      pt: 'Gato dormindo sobre o livro e o teclado.',
     },
     alt: {
-      en: 'Black and white tuxedo cat sleeping with head resting on keyboard atop the book A Tormenta de Espadas beside a laptop.',
-      pt: 'Gato frajola dormindo com a cabeça apoiada no teclado sobre o livro A Tormenta de Espadas ao lado do notebook.',
+      en: 'Black and white cat sleeping with head on keyboard atop the book A Tormenta de Espadas.',
+      pt: 'Gato frajola dormindo com a cabeça apoiada no teclado sobre o livro A Tormenta de Espadas.',
     },
   },
   {
@@ -82,24 +82,24 @@ export const personalPhotos: PersonalPhotoItem[] = [
     src: '/assets/photos/05-pizza-wine-night.jpg',
     tag: { en: 'OFF-SCREEN', pt: 'FORA DA TELA' },
     titulo: {
-      en: 'Good Food & Good Company',
-      pt: 'Boa Mesa & Boa Companhia',
+      en: 'Pizza & Wine',
+      pt: 'Pizza & Vinho',
     },
     legenda: {
-      en: 'Artisanal pizza, red wine, and unhurried evenings away from the monitor.',
-      pt: 'Pizza artesanal, vinho tinto e noites sem pressa longe do monitor.',
+      en: 'Artisanal pizza and red wine.',
+      pt: 'Pizza artesanal e vinho tinto.',
     },
     alt: {
-      en: 'Two artisanal Neapolitan pizzas and two glasses of red wine served on a rustic wooden table.',
-      pt: 'Duas pizzas napolitanas artesanais e duas taças de vinho tinto servidas sobre mesa rústica de madeira.',
+      en: 'Two artisanal pizzas and two glasses of red wine on a wooden table.',
+      pt: 'Duas pizzas artesanais e duas taças de vinho tinto sobre mesa de madeira.',
     },
   },
 ];
 
 /**
- * MODULAR MOSAIC REGISTRY — Technical Artifacts + Personal Signal
- * 4 featured tiles on Home form a crisp 3x2 bento rectangle (2x1 + 1x2 + 1x1 + 1x1 = 6 cells).
- * All 7 items browsable & filterable on /mosaico.
+ * MODULAR MOSAIC REGISTRY — Unified Artifacts Grid
+ * 4 featured tiles on Home form a crisp 3x2 rectangle (2x1 + 1x2 + 1x1 + 1x1 = 6 cells).
+ * All 7 items on /mosaico form a crisp 3x4 rectangle (6 + 6 = 12 cells).
  */
 export const mosaicItems: MosaicItem[] = [
   {
@@ -124,19 +124,19 @@ export const mosaicItems: MosaicItem[] = [
     id: 'MSC.05',
     codigo: 'NOW.01',
     titulo: {
-      en: 'Frames · What Matters Now',
-      pt: 'Frames · O Que Importa Agora',
+      en: 'Off-Screen & Setup',
+      pt: 'Rotina & Setup',
     },
     legenda: {
-      en: 'Setup, notebook drafts, cats on the desk, reading, and evenings off-screen.',
-      pt: 'Setup, rascunhos no caderno, gatos na mesa, leitura e noites fora da tela.',
+      en: 'Workstation, notebook drafts, cats, reading.',
+      pt: 'Workstation, caderno, gatos e leitura.',
     },
     categoria: 'references',
     categoria_label: { en: 'PERSONAL · 05', pt: 'PESSOAL · 05' },
     destaque_home: true,
     proporcao_grid: '1x2',
     midia: { tipo: 'component', visual: 'photo-reel' },
-    link_opcional: '/mosaico#frames',
+    link_opcional: '/mosaico',
   },
   {
     id: 'MSC.03',
@@ -182,13 +182,13 @@ export const mosaicItems: MosaicItem[] = [
       pt: 'Origem & Setup',
     },
     legenda: {
-      en: 'From Caculé (BA) and electrical ops to automation & applied AI.',
-      pt: 'De Caculé (BA) e operações elétricas à automação e IA aplicada.',
+      en: 'Caculé (BA), CachyOS, NixOS, and current reading.',
+      pt: 'Caculé (BA), CachyOS, NixOS e leituras.',
     },
     categoria: 'references',
     categoria_label: { en: 'PERSONAL', pt: 'PESSOAL' },
     destaque_home: false,
-    proporcao_grid: '1x1',
+    proporcao_grid: '1x2',
     midia: { tipo: 'component', visual: 'personal-dossier' },
     link_opcional: '/sobre',
   },
@@ -224,7 +224,7 @@ export const mosaicItems: MosaicItem[] = [
     categoria: 'field-notes',
     categoria_label: { en: 'FIELD NOTES', pt: 'NOTAS DE CAMPO' },
     destaque_home: false,
-    proporcao_grid: '1x1',
+    proporcao_grid: '2x1',
     midia: { tipo: 'component', visual: 'telemetry-grid' },
     link_opcional: '/tese',
   },
