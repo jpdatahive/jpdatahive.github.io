@@ -36,17 +36,17 @@ export const projects: ProjectItem[] = [
       pt: 'Criei o Beekeeper em FastAPI rodando direto no Databricks Apps sobre consultas SQL no Unity Catalog, reunindo quatro ferramentas em um só lugar: (1) consulta em massa de CNPJs — já normalizados, indicando quais estão ou não cadastrados e gerando o arquivo pronto para subir na plataforma (código da loja, usuário, distribuidora e ação); (2) interseção de contratos entre 2 ou mais distribuidoras; (3) exportação em XLSX/CSV de todos os CNPJs ligados a um ID de usuário; e (4) catálogo online pesquisável por SKU, descrição ou EAN.',
     },
     metrica: {
-      en: '1-by-1 (~30s) → thousands at once · 4 self-service modules · 10 support analysts.',
-      pt: '1 a 1 (~30s) → milhares de uma vez · 4 módulos self-service · equipe de 10 analistas.',
+      en: '1-by-1 → thousands at once · 4 self-service modules · 10 support analysts.',
+      pt: '1 a 1 → milhares de uma vez · 4 módulos self-service · 10 analistas de suporte.',
     },
     metrica_destaque: {
       en: '1 → 1000s BATCH · 4 MODULES · 10 ANALYSTS',
       pt: '1 → MILHARES EM LOTE · 4 MÓDULOS · 10 ANALISTAS',
     },
     metrica_label_1: { en: 'Batch Scale', pt: 'Escala em Lote' },
-    metrica_val_1: '1 → 1000s',
+    metrica_val_1: { en: '1 → 1000s', pt: '1 → milhares' },
     metrica_label_2: { en: 'Support Team', pt: 'Equipe de Suporte' },
-    metrica_val_2: '10 analysts',
+    metrica_val_2: { en: '10 analysts', pt: '10 analistas' },
     links: {
       codigo_nda: true,
       estudo_ou_demo: '/projetos/bees-self-service-databricks-app',
@@ -54,7 +54,7 @@ export const projects: ProjectItem[] = [
     estudo: {
       contexto: {
         en: 'A team of 10 support analysts constantly needed to look up store CNPJs in a platform that only allowed one search at a time and required exact punctuation. On top of that, analysts had to copy a specific store code from each result just to add or remove users. Tasks like checking which stores had contracts across multiple distributors, exporting all stores linked to a user, or searching products by description and EAN were either manual or impossible in the platform.',
-        pt: 'Um time de cerca de 10 analistas de suporte precisava consultar CNPJs de lojas o dia todo em uma plataforma que só aceitava busca 1 a 1 e exigia pontuação exata. Além disso, para adicionar ou remover usuários em uma loja, era preciso consultar o CNPJ e copiar manualmente um código específico. Outras rotinas — como cruzar contratos entre distribuidoras, exportar todos os CNPJs de um usuário ou buscar produtos por descrição e EAN — não existiam na plataforma.',
+        pt: 'Um time de 10 analistas de suporte precisava consultar CNPJs de lojas o dia todo em uma plataforma que só aceitava busca 1 a 1 e exigia pontuação exata. Além disso, para adicionar ou remover usuários em uma loja, era preciso consultar o CNPJ e copiar manualmente um código específico. Outras rotinas — como cruzar contratos entre distribuidoras, exportar todos os CNPJs de um usuário ou buscar produtos por descrição e EAN — não existiam na plataforma.',
       },
       fronteira_deterministica: [
         {
@@ -102,10 +102,10 @@ export const projects: ProjectItem[] = [
         },
       },
       resultados: [
-        { valor: '1 → 1000s', rotulo: { en: 'CNPJs per Run', pt: 'CNPJs por Execução' } },
+        { valor: { en: '1 → 1000s', pt: '1 → milhares' }, rotulo: { en: 'CNPJs per Run', pt: 'CNPJs por Execução' } },
         { valor: '4', rotulo: { en: 'Self-Service Modules', pt: 'Módulos Self-Service' } },
         { valor: '10', rotulo: { en: 'Support Analysts', pt: 'Analistas de Suporte' } },
-        { valor: 'LIVE', rotulo: { en: 'Daily Production Use', pt: 'Uso Diário em Produção' } },
+        { valor: { en: 'LIVE', pt: 'NO AR' }, rotulo: { en: 'Daily Production Use', pt: 'Uso Diário em Produção' } },
       ],
       metodologia_eval: {
         amostra: {
@@ -160,7 +160,7 @@ export const projects: ProjectItem[] = [
     tags: ['Python', 'OpenCV', 'PyTesseract', 'Excel'],
     problema: {
       en: 'Automated audit of 2,000+ pruned-tree photos with measurement watermarks using Python, OpenCV, and PyTesseract — exporting readings to Excel to recalculate billing and recover ~R$ 200k.',
-      pt: 'Script em Python, OpenCV e PyTesseract para auditar mais de 2.000 fotos de árvores podadas com marca d’água de medição — extraindo os dados para Excel para recalcular o faturamento e recuperar ~R$ 200 mil.',
+      pt: 'Script em Python, OpenCV e PyTesseract para auditar 2.000+ fotos de árvores podadas com marca d’água de medição — extraindo os dados para Excel para recalcular o faturamento e recuperar ~R$ 200 mil.',
     },
     arquitetura: {
       en: 'I wrote a Python script that iterated through every photo, normalized each image with OpenCV (negative inversion, black-and-white conversion, contrast adjustments) to make the stamp readable, and extracted the raw text with PyTesseract straight into an Excel sheet. After review and billing recalculation, the photos were uploaded to a repository linked directly to each tree and its corrected value.',
@@ -175,9 +175,9 @@ export const projects: ProjectItem[] = [
       pt: '~R$ 200 MIL RECUPERADOS · 2.000+ FOTOS',
     },
     metrica_label_1: { en: 'Billing Recovered', pt: 'Valor Recuperado' },
-    metrica_val_1: '~R$ 200k',
+    metrica_val_1: { en: '~R$ 200k', pt: '~R$ 200 mil' },
     metrica_label_2: { en: 'Photos Audited', pt: 'Fotos Auditadas' },
-    metrica_val_2: '2,000+',
+    metrica_val_2: { en: '2,000+', pt: '2.000+' },
     links: {
       codigo_nda: true,
       estudo_ou_demo: '/projetos/sirtec-ocr-field-audit',
@@ -234,9 +234,9 @@ export const projects: ProjectItem[] = [
         },
       },
       resultados: [
-        { valor: '~R$ 200k', rotulo: { en: 'Billing Recovered', pt: 'Valor Recuperado' } },
-        { valor: '2,000+', rotulo: { en: 'Field Photos Processed', pt: 'Fotos Processadas' } },
-        { valor: '4x / 16m', rotulo: { en: 'Promotions Triggered', pt: 'Promoções em 16 Meses' } },
+        { valor: { en: '~R$ 200k', pt: '~R$ 200 mil' }, rotulo: { en: 'Billing Recovered', pt: 'Valor Recuperado' } },
+        { valor: { en: '2,000+', pt: '2.000+' }, rotulo: { en: 'Field Photos Processed', pt: 'Fotos Processadas' } },
+        { valor: { en: '4x / 16m', pt: '4 em 16m' }, rotulo: { en: 'Promotions Triggered', pt: 'Promoções' } },
       ],
       metodologia_eval: {
         amostra: {
@@ -290,33 +290,33 @@ export const projects: ProjectItem[] = [
     trilha_label: { en: 'PRODUCTION · CLIENT', pt: 'PRODUÇÃO · CLIENTE' },
     tags: ['Python', 'Playwright', 'Power BI', 'Excel'],
     problema: {
-      en: '3+ daily headless Playwright automations reading structured spreadsheets to update statuses and upload evidence in corporate portals — saving ~2h/day (~40h/month), alongside Power BI dashboards.',
-      pt: 'Mais de 3 automações diárias em Python + Playwright headless lendo planilhas estruturadas para atualizar status e anexar evidências em portais corporativos — economizando ~2h/dia (~40h/mês), junto a dashboards em Power BI.',
+      en: '3+ daily headless Playwright automations reading structured spreadsheets to update statuses and upload evidence in corporate portals — saving ~40h/month across the team, alongside Power BI dashboards.',
+      pt: '3+ automações diárias em Python + Playwright em segundo plano (headless) lendo planilhas estruturadas para atualizar status e anexar evidências em portais corporativos — economizando ~40h/mês para a equipe, junto a painéis em Power BI.',
     },
     arquitetura: {
       en: 'I built 3+ headless Python and Playwright automations used in daily operations. Each flow reads a structured spreadsheet, validates the required fields, executes the portal updates row by row, and logs the result of every item — paired with Power BI dashboards for management tracking.',
-      pt: 'Desenvolvi mais de 3 automações em Python com Playwright em modo headless para o dia a dia dos analistas. Cada fluxo lê a planilha estruturada, valida os dados de entrada, executa as alterações de status e uploads de evidência linha a linha e registra o resultado de cada item — em paralelo a dashboards em Power BI.',
+      pt: 'Desenvolvi 3+ automações em Python com Playwright em segundo plano para o dia a dia dos analistas. Cada fluxo lê a planilha estruturada, valida os dados de entrada, executa as alterações de status e uploads de evidência linha a linha e registra o resultado de cada item — em paralelo a painéis em Power BI.',
     },
     metrica: {
-      en: '3+ daily automations · ~2h/day (~40h/month) saved + Power BI dashboards.',
-      pt: '3+ automações diárias · ~2h/dia (~40h/mês) economizadas + dashboards em Power BI.',
+      en: '3+ daily automations · ~40h/month saved across the team + Power BI dashboards.',
+      pt: '3+ automações diárias · ~40h/mês economizadas para a equipe + painéis em Power BI.',
     },
     metrica_destaque: {
-      en: '3+ AUTOMATIONS · ~40H/MO SAVED',
-      pt: '3+ AUTOMAÇÕES · ~40H/MÊS SALVAS',
+      en: '3+ AUTOMATIONS · ~40H/MO TEAM SAVINGS',
+      pt: '3+ AUTOMAÇÕES · ~40H/MÊS P/ EQUIPE',
     },
-    metrica_label_1: { en: 'Time Saved', pt: 'Tempo Economizado' },
-    metrica_val_1: '~40h / mo',
+    metrica_label_1: { en: 'Team Savings', pt: 'Ganho da Equipe' },
+    metrica_val_1: { en: '~40h / mo', pt: '~40h / mês' },
     metrica_label_2: { en: 'Daily Flows', pt: 'Fluxos Diários' },
-    metrica_val_2: '3+ flows',
+    metrica_val_2: { en: '3+ flows', pt: '3+ fluxos' },
     links: {
       codigo_nda: true,
       estudo_ou_demo: '/projetos/enel-portal-automation-suite',
     },
     estudo: {
       contexto: {
-        en: 'Analysts across different daily routines spent around two hours every day updating corporate web portals by hand — taking rows from structured spreadsheets to change statuses, attach evidence files, and fill out repetitive forms.',
-        pt: 'Analistas de diferentes rotinas gastavam cerca de duas horas por dia atualizando portais corporativos manualmente — pegando dados de planilhas estruturadas para alterar status, anexar evidências e preencher telas repetitivas registro por registro.',
+        en: 'Analysts across different daily routines spent roughly 40 hours per month (~2h/day across the team) updating corporate web portals by hand — taking rows from structured spreadsheets to change statuses, attach evidence files, and fill out repetitive forms.',
+        pt: 'Analistas de diferentes rotinas somavam cerca de 40 horas por mês (~2h/dia na equipe) atualizando portais corporativos manualmente — pegando dados de planilhas estruturadas para alterar status, anexar evidências e preencher telas repetitivas registro por registro.',
       },
       fronteira_deterministica: [
         {
@@ -363,13 +363,13 @@ export const projects: ProjectItem[] = [
       },
       resultados: [
         { valor: '3+', rotulo: { en: 'Daily Automations', pt: 'Automações Diárias' } },
-        { valor: '~40h/mo', rotulo: { en: 'Manual Hours Saved', pt: 'Horas Manuais Salvas' } },
+        { valor: { en: '~40h/mo', pt: '~40h/mês' }, rotulo: { en: 'Team Hours Saved', pt: 'Horas Salvas (Equipe)' } },
         { valor: '0 LLMs', rotulo: { en: '100% Deterministic', pt: '100% Determinístico' } },
       ],
       metodologia_eval: {
         amostra: {
-          en: '3+ daily spreadsheet-to-portal automations compared against prior manual analyst work (~2h/day, ~40h/month saved).',
-          pt: 'Mais de 3 automações diárias de planilha para portal comparadas ao tempo manual anterior (~2h/dia, ~40h/mês economizadas).',
+          en: '3+ daily spreadsheet-to-portal automations saving ~40h/month across the team compared to manual work.',
+          pt: '3+ automações diárias de planilha para portal economizando ~40h/mês para a equipe em comparação ao trabalho manual.',
         },
         dataset: {
           en: 'Production spreadsheets executed daily with per-row success/error logs.',
@@ -426,16 +426,16 @@ export const projects: ProjectItem[] = [
     },
     metrica: {
       en: 'CI Test Suite (16 golden cases, 72 pytest tests): 100% routing accuracy · 0% false auto-approvals.',
-      pt: 'Testes automáticos no CI (16 casos golden, 72 testes pytest): 100% de acerto no roteamento · 0% de falso auto-approve.',
+      pt: 'Testes automáticos no CI (16 casos de referência, 72 testes pytest): 100% de acerto no roteamento · 0% de aprovação automática indevida.',
     },
     metrica_destaque: {
       en: '0.0% FALSE APPROVE · 16/16 CI TESTS',
-      pt: '0,0% FALSO APPROVE · 16/16 TESTES CI',
+      pt: '0,0% APROVAÇÃO INDEVIDA · 16/16 TESTES CI',
     },
-    metrica_label_1: { en: 'False Auto-Approve', pt: 'Falso Auto-Approve' },
+    metrica_label_1: { en: 'False Auto-Approve', pt: 'Aprovação Indevida' },
     metrica_val_1: '0.0%',
     metrica_label_2: { en: 'CI Tests (N=16)', pt: 'Testes CI (N=16)' },
-    metrica_val_2: '100.0%',
+    metrica_val_2: { en: '100.0%', pt: '100,0%' },
     links: {
       github: 'https://github.com/jpdatahive/agentic-doc-triage',
       estudo_ou_demo: '/projetos/agentic-doc-triage',
@@ -457,7 +457,7 @@ export const projects: ProjectItem[] = [
         },
         {
           en: 'Closed ERP batches in SQLite to prevent double exports, plus an automated CI test suite (16 golden cases, 72 tests) blocking any false auto-approval.',
-          pt: 'Lotes ERP fechados em SQLite para impedir reexportação duplicada, somados a testes automáticos no CI (16 casos golden, 72 testes) barrando qualquer falso auto-approve.',
+          pt: 'Lotes ERP fechados em SQLite para impedir reexportação duplicada, somados a testes automáticos no CI (16 casos de referência, 72 testes) barrando qualquer aprovação automática indevida.',
         },
       ],
       fronteira_ia: [
@@ -504,15 +504,15 @@ export const projects: ProjectItem[] = [
         },
       },
       resultados: [
-        { valor: '0.0%', rotulo: { en: 'False Auto-Approve', pt: 'Falso Auto-Approve' } },
-        { valor: '16 / 16', rotulo: { en: 'Golden Cases Passed', pt: 'Casos Golden Aprovados' } },
+        { valor: { en: '0.0%', pt: '0,0%' }, rotulo: { en: 'False Auto-Approve', pt: 'Aprovação Indevida' } },
+        { valor: '16 / 16', rotulo: { en: 'Reference Cases Passed', pt: 'Casos de Referência OK' } },
         { valor: '72', rotulo: { en: 'Pytest Automated Tests', pt: 'Testes Pytest' } },
         { valor: 'max=1', rotulo: { en: 'Retry Limit', pt: 'Limite de Retentativa' } },
       ],
       metodologia_eval: {
         amostra: {
           en: 'CI runs 72 pytest tests and 16 golden cases on every push (12 structured PDFs, 2 messy PDFs via recorded cassettes, 1 retry recovery case, and 1 math-hallucination trap), plus an optional live LLM suite.',
-          pt: 'O CI roda 72 testes pytest e 16 casos golden a cada push (12 PDFs estruturados, 2 PDFs desestruturados via cassetes gravados, 1 caso de recuperação em retry e 1 armadilha de erro de conta), além de uma suíte opcional com LLMs ao vivo.',
+          pt: 'O CI roda 72 testes pytest e 16 casos de referência a cada push (12 PDFs estruturados, 2 PDFs desestruturados via cassetes gravados, 1 caso de recuperação em retry e 1 armadilha de erro de conta), além de uma suíte opcional com LLMs ao vivo.',
         },
         dataset: {
           en: 'Reproducible test suite with 12 vendors, 36 SKUs, 12 structured PDFs, and 4 messy unstructured PDFs.',

@@ -124,9 +124,9 @@
     <text x="743" y="462" class="node-detail">Zero linha pulada</text>
     <rect x="1072" y="195" width="308" height="130" rx="4" class="node-ok" />
     <text x="1087" y="221" class="node-title-ok">4A. ~40H/MÊS + POWER BI</text>
-    <text x="1087" y="241" class="node-detail-ok">~2h/dia economizadas</text>
-    <text x="1087" y="259" class="node-detail-ok">3+ automações em uso diário</text>
-    <text x="1087" y="277" class="node-detail-ok">Dashboards gerenciais BI</text>
+    <text x="1087" y="241" class="node-detail-ok">~40h/mês salvas p/ equipe</text>
+    <text x="1087" y="259" class="node-detail-ok">3+ automações no dia a dia</text>
+    <text x="1087" y="277" class="node-detail-ok">Painéis gerenciais em BI</text>
     <rect x="1072" y="380" width="308" height="115" rx="4" class="node-warn" />
     <text x="1087" y="406" class="node-title-red">4B. LOG POR REGISTRO</text>
     <text x="1087" y="426" class="node-detail-red">Status sucesso/erro/linha</text>

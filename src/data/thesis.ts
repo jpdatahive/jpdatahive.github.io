@@ -8,7 +8,7 @@ export interface ThesisPrinciple {
 }
 
 export interface ImpactStat {
-  valor: string;
+  valor: string | LocalizedText;
   rotulo: LocalizedText;
   detalhe: LocalizedText;
 }
@@ -96,18 +96,18 @@ export const thesis = {
       detalhe: { en: 'Sirtec · Production', pt: 'Sirtec · Produção' },
     },
     {
-      valor: '1 → 1000s',
+      valor: { en: '1 → 1000s', pt: '1 → milhares' },
       rotulo: { en: 'Bulk CNPJ Lookups', pt: 'Consultas em Lote' },
       detalhe: { en: 'AB InBev (BEES) · Daily Use', pt: 'AB InBev (BEES) · Uso Diário' },
     },
     {
-      valor: '~40h / mo',
-      rotulo: { en: 'Manual Work Saved', pt: 'Horas Manuais Salvas' },
+      valor: { en: '~40h / mo', pt: '~40h / mês' },
+      rotulo: { en: 'Team Hours Saved', pt: 'Horas Salvas (Equipe)' },
       detalhe: { en: 'Enel · Playwright', pt: 'Enel · Playwright' },
     },
     {
-      valor: '4 in 16m',
-      rotulo: { en: 'Promotions', pt: 'Promoções em 16 Meses' },
+      valor: { en: '4 in 16m', pt: '4 em 16m' },
+      rotulo: { en: 'Promotions', pt: 'Promoções' },
       detalhe: { en: 'PCP → Innovation', pt: 'PCP → Inovação' },
     },
   ] as ImpactStat[],
@@ -165,8 +165,8 @@ export const thesis = {
       tags: ['APPLIED AI', 'DETERMINISM', 'HITL'],
       corpo: [
         {
-          en: "You don't expect precision from a guess, nor flexibility from a rule. Most AI document demos fail in real operations for this exact reason: they ask a probabilistic model to do exact accounting work. A single swapped digit in a CNPJ or a line-item sum off by R$ 0.40 is enough for a finance team to lose trust and go back to manual spreadsheets.",
-          pt: 'Não se espera exatidão de um palpite, nem flexibilidade de uma regra. A maioria das demos de IA falha em operações reais justamente por isso: pede a um modelo probabilístico para fazer trabalho exato de conferência. Basta um dígito trocado em um CNPJ ou uma soma fora por R$ 0,40 para o financeiro perder a confiança e voltar para as planilhas manuais.',
+          en: 'Most AI document demos fail in real operations for one simple reason: they ask a probabilistic model to do exact accounting work. A single swapped digit in a CNPJ or a line-item sum off by R$ 0.40 is enough for a finance team to lose trust and go back to manual spreadsheets.',
+          pt: 'A maioria das demos de IA falha em operações reais por um motivo simples: pede a um modelo probabilístico para fazer trabalho exato de conferência. Basta um dígito trocado em um CNPJ ou uma soma fora por R$ 0,40 para o financeiro perder a confiança e voltar para as planilhas manuais.',
         },
         {
           en: 'The pattern I use separates the two jobs cleanly into three steps. First, traditional code prepares the input and blocks duplicates. Second, the AI model handles only the flexible part: reading messy supplier PDFs with varying layouts and extracting candidate fields. Third, deterministic code takes back control — validating CNPJ check digits, checking line-item math, and matching against real vendor and SKU tables.',

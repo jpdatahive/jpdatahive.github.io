@@ -45,7 +45,7 @@ import { featuredMosaic } from '../data/mosaic';
         </div>
 
         <div class="hero-context font-mono">
-          <span class="hero-ctx-lbl"><BiText en="EXPERIENCE AT:" pt="ATUAÇÃO:" /></span>
+          <span class="hero-ctx-lbl"><BiText en="EXPERIENCE AT:" pt="EXPERIÊNCIA EM:" /></span>
           <span>{profile.clientsStrip}</span>
         </div>
       </div>
@@ -60,7 +60,9 @@ import { featuredMosaic } from '../data/mosaic';
       <div class="impact-strip" aria-label="Measured operational impact">
         {thesis.impactStats.map((stat) => (
           <div class="impact-cell">
-            <span class="impact-val font-display">{stat.valor}</span>
+            <span class="impact-val font-display">
+              {typeof stat.valor === 'string' ? stat.valor : <BiText en={stat.valor.en} pt={stat.valor.pt} />}
+            </span>
             <span class="impact-lbl font-mono">
               <BiText en={stat.rotulo.en} pt={stat.rotulo.pt} />
             </span>

@@ -153,16 +153,16 @@ import BiText from './BiText.astro';
           ],
         },
         pt: {
-          meta: 'OPEN-SOURCE · EVAL CI',
+          meta: 'OPEN-SOURCE · TESTES CI',
           outcomeHeading: 'RESULTADO.PROJETO',
-          outcomeTag: 'EVAL[AGENTE_HITL_CI]',
+          outcomeTag: 'TESTES[AGENTE_HITL]',
           challengeHeading: 'CONTEXTO.SISTEMA',
           challengeTag: 'CONTEXTO[TRIAGEM_ERP]',
           outcome: `{
   "projeto": "Triagem de Documentos com IA (Python / FastAPI)",
   "regras": ["validação CNPJ", "caixa/unidade", "teto SKU"],
   "casos_teste": 16,
-  "falso_auto_approve": 0.00,
+  "aprovacao_indevida": 0.00,
   "revisao": "Fila humana + lotes ERP fechados",
   "status": "APROVADO"
 }`,
@@ -174,8 +174,8 @@ import BiText from './BiText.astro';
 }`,
           bars: [
             { label: 'Testes CI (16/16)', pct: 100, val: '100,0%', color: 'var(--status-bright)' },
-            { label: 'Recall alertas', pct: 100, val: '100,0%', color: 'var(--ink)' },
-            { label: 'Falso approve', pct: 0, val: '0,0%', color: 'var(--accent)' },
+            { label: 'Detecção erros', pct: 100, val: '100,0%', color: 'var(--ink)' },
+            { label: 'Aprovação indevida', pct: 0, val: '0,0%', color: 'var(--accent)' },
           ],
         },
       },
@@ -229,8 +229,8 @@ import BiText from './BiText.astro';
   "chamadas_llm": 0
 }`,
           bars: [
-            { label: 'Escala em lote', pct: 96, val: '1→1000s', color: 'var(--status-bright)' },
-            { label: 'Equipe suporte', pct: 100, val: '10 ops', color: 'var(--ink)' },
+            { label: 'Escala em lote', pct: 96, val: '1→milhares', color: 'var(--status-bright)' },
+            { label: 'Equipe suporte', pct: 100, val: '10 pessoas', color: 'var(--ink)' },
             { label: 'Busca manual', pct: 4, val: '↓ 96%', color: 'var(--accent)' },
           ],
         },
@@ -300,18 +300,18 @@ import BiText from './BiText.astro';
           challengeTag: 'CONTEXT[MANUAL_PORTALS]',
           outcome: `{
   "project": "3+ Headless Playwright Automations + Power BI",
-  "time_saved": "~40 hours/month (~2h/day)",
+  "team_saved": "~40 hours/month (team total)",
   "tracking": "Validation + per-row execution log",
   "llm_calls": 0,
   "status": "DEPLOYED_DAILY_USE"
 }`,
           challenge: `{
-  "routine": "~2h/day updating portals manually",
+  "routine": "updating corporate portals manually from sheets",
   "tasks": ["status updates", "evidence uploads", "forms"],
   "approach": "Headless browser automation from spreadsheets"
 }`,
           bars: [
-            { label: 'Time saved', pct: 85, val: '~40h/mo', color: 'var(--status-bright)' },
+            { label: 'Team savings', pct: 85, val: '~40h/mo', color: 'var(--status-bright)' },
             { label: 'Daily flows', pct: 100, val: '3+ flows', color: 'var(--ink)' },
             { label: 'LLM overhead', pct: 0, val: '0 LLMs', color: 'var(--accent)' },
           ],
@@ -323,19 +323,19 @@ import BiText from './BiText.astro';
           challengeHeading: 'CONTEXTO.ROTINA',
           challengeTag: 'CONTEXTO[PORTAIS]',
           outcome: `{
-  "projeto": "3+ Automações Playwright Headless + Power BI",
-  "tempo_salvo": "~40 horas/mês (~2h/dia)",
+  "projeto": "3+ Automações Playwright (2º plano) + Power BI",
+  "economia_equipe": "~40 horas/mês para a equipe",
   "rastreio": "Validação + log por linha executada",
   "chamadas_llm": 0,
   "status": "PRODUCAO_USO_DIARIO"
 }`,
           challenge: `{
-  "rotina": "~2h/dia atualizando portais manualmente",
+  "rotina": "atualizando portais manualmente a partir de planilhas",
   "tarefas": ["status", "anexar evidências", "formulários"],
-  "abordagem": "Automação headless a partir de planilhas"
+  "abordagem": "Automação em segundo plano a partir de planilhas"
 }`,
           bars: [
-            { label: 'Tempo salvo', pct: 85, val: '~40h/mês', color: 'var(--status-bright)' },
+            { label: 'Ganho da equipe', pct: 85, val: '~40h/mês', color: 'var(--status-bright)' },
             { label: 'Fluxos diários', pct: 100, val: '3+ fluxos', color: 'var(--ink)' },
             { label: 'Custo de LLM', pct: 0, val: '0 LLMs', color: 'var(--accent)' },
           ],

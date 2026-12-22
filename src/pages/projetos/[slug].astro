@@ -117,7 +117,9 @@ const isProd = project.origem === 'production';
     <div class="kpi-strip">
       {project.estudo.resultados.map((res) => (
         <div class="kpi-cell">
-          <span class="kpi-value font-display">{res.valor}</span>
+          <span class="kpi-value font-display">
+            {typeof res.valor === 'string' ? res.valor : <BiText en={res.valor.en} pt={res.valor.pt} />}
+          </span>
           <span class="kpi-label font-mono">
             <BiText en={res.rotulo.en} pt={res.rotulo.pt} />
           </span>
@@ -130,7 +132,7 @@ const isProd = project.origem === 'production';
   {project.estudo.midia && (
     <section class="editorial-container sub-section">
       <span class="sec-k font-mono" style="display:block;margin-bottom:0.85rem;">
-        00 · <BiText en="VISUAL EVIDENCE & ARTIFACT" pt="EVIDÊNCIA VISUAL & ARTEFATO" />
+        00 · <BiText en="DEMO" pt="DEMONSTRAÇÃO" />
       </span>
 
       {project.estudo.midia.disponivel ? (
@@ -233,7 +235,7 @@ const isProd = project.origem === 'production';
 
   <section class="editorial-container sub-section">
     <span class="sec-k font-mono" style="display:block;margin-bottom:0.85rem;">
-      03 · <BiText en="SYSTEM DATAFLOW" pt="FLUXO DO SISTEMA" />
+      03 · <BiText en="ARCHITECTURE" pt="ARQUITETURA" />
     </span>
     {project.estudo.diagrama_svg ? (
       <figure class="diagram-figure">
@@ -413,7 +415,7 @@ const isProd = project.origem === 'production';
       <details class="method-accordion">
         <summary class="method-summary font-mono">
           <span>
-            05 · <BiText en="EVALUATION RIGOR, TRADE-OFFS & LIMITATIONS" pt="METODOLOGIA, TRADE-OFFS & LIMITAÇÕES" />
+            05 · <BiText en="DECISIONS & LIMITATIONS" pt="DECISÕES & LIMITAÇÕES" />
           </span>
           <span class="method-toggle-icon" aria-hidden="true">+</span>
         </summary>
@@ -421,7 +423,7 @@ const isProd = project.origem === 'production';
         <div class="method-body">
           <div class="method-grid">
             <div class="method-card">
-              <p class="method-label font-mono"><BiText en="SCOPE & SAMPLE" pt="ESCOPO & AMOSTRA" /></p>
+              <p class="method-label font-mono"><BiText en="USAGE SCALE" pt="ESCALA DE USO" /></p>
               <p class="body-p">
                 <BiText en={project.estudo.metodologia_eval.amostra.en} pt={project.estudo.metodologia_eval.amostra.pt} />
               </p>
@@ -431,7 +433,7 @@ const isProd = project.origem === 'production';
             </div>
 
             <div class="method-card">
-              <p class="method-label font-mono"><BiText en="KEY ENGINEERING TRADE-OFFS" pt="TRADE-OFFS DE ENGENHARIA" /></p>
+              <p class="method-label font-mono"><BiText en="TECHNICAL DECISIONS" pt="DECISÕES TÉCNICAS" /></p>
               <ul class="clean-list">
                 {project.estudo.metodologia_eval.trade_offs.map((item) => (
                   <li><BiText en={item.en} pt={item.pt} /></li>
@@ -441,7 +443,7 @@ const isProd = project.origem === 'production';
           </div>
 
           <div class="limits-box">
-            <p class="method-label font-mono"><BiText en="KNOWN LIMITATIONS & NEXT STEPS" pt="LIMITAÇÕES CONHECIDAS & PRÓXIMOS PASSOS" /></p>
+            <p class="method-label font-mono"><BiText en="LIMITATIONS" pt="LIMITAÇÕES" /></p>
             <ul class="clean-list">
               {project.estudo.metodologia_eval.limitacoes.map((item) => (
                 <li><BiText en={item.en} pt={item.pt} /></li>
@@ -455,7 +457,7 @@ const isProd = project.origem === 'production';
 
   <section class="editorial-container sub-section">
     <div class="editorial-spine">
-      <span class="sec-k font-mono">06 · <BiText en="FIELD LESSONS" pt="LIÇÕES DE CAMPO" /></span>
+      <span class="sec-k font-mono">06 · <BiText en="WHAT I LEARNED" pt="O QUE APRENDI" /></span>
       <ul class="clean-list">
         {project.estudo.licoes.map((item) => (
           <li><BiText en={item.en} pt={item.pt} /></li>

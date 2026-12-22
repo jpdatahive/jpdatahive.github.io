@@ -51,13 +51,17 @@ const isProd = project.origem === 'production';
 
   <div class="fw-metrics">
     <div class="fw-metric-block">
-      <span class="fw-metric-val font-display">{project.metrica_val_1}</span>
+      <span class="fw-metric-val font-display">
+        {typeof project.metrica_val_1 === 'string' ? project.metrica_val_1 : <BiText en={project.metrica_val_1.en} pt={project.metrica_val_1.pt} />}
+      </span>
       <span class="fw-metric-lbl font-mono">
         <BiText en={project.metrica_label_1.en} pt={project.metrica_label_1.pt} />
       </span>
     </div>
     <div class="fw-metric-sub font-mono">
-      <strong>{project.metrica_val_2}</strong>
+      <strong>
+        {typeof project.metrica_val_2 === 'string' ? project.metrica_val_2 : <BiText en={project.metrica_val_2.en} pt={project.metrica_val_2.pt} />}
+      </strong>
       <span><BiText en={project.metrica_label_2.en} pt={project.metrica_label_2.pt} /></span>
     </div>
   </div>

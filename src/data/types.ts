@@ -4,7 +4,7 @@ export interface LocalizedText {
 }
 
 export interface ProjectMetric {
-  valor: string;
+  valor: string | LocalizedText;
   rotulo: LocalizedText;
 }
 
@@ -79,9 +79,9 @@ export interface ProjectItem {
   metrica: LocalizedText;
   metrica_destaque: LocalizedText;
   metrica_label_1: LocalizedText;
-  metrica_val_1: string;
+  metrica_val_1: string | LocalizedText;
   metrica_label_2: LocalizedText;
-  metrica_val_2: string;
+  metrica_val_2: string | LocalizedText;
   links: {
     github?: string;
     /** true quando o código é privado sob NDA corporativo */
