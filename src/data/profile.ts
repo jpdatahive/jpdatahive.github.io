@@ -14,11 +14,6 @@ export const profile = {
   } as LocalizedText,
   clientsStrip: 'AB INBEV (BEES) · ENEL · SIRTEC',
 
-  availability: {
-    en: 'OPEN TO APPLIED AI, AUTOMATION & DATA ENGINEERING ROLES',
-    pt: 'ABERTO A OPORTUNIDADES EM IA APLICADA, AUTOMAÇÃO & DADOS',
-  } as LocalizedText,
-
   portrait: {
     /** Coloque sua foto editorial em public/assets/portrait.jpg e mude disponivel para true */
     src: '/assets/portrait.jpg',

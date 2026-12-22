@@ -10,10 +10,6 @@ import { profile } from '../data/profile';
 
     <div class="footer-grid">
       <div class="footer-col">
-        <p class="footer-status font-mono">
-          <span class="status-dot" aria-hidden="true"></span>
-          <BiText en={profile.availability.en} pt={profile.availability.pt} />
-        </p>
         <div class="footer-brand-row">
           <JpLogo size={36} variant="header" />
           <div>
@@ -107,17 +103,6 @@ import { profile } from '../data/profile';
     grid-template-columns: 1.45fr 1.15fr 0.85fr;
     gap: 2rem;
     margin-bottom: 2.5rem;
-  }
-
-  .footer-status {
-    margin: 0 0 0.65rem;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    font-size: 0.68rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    color: var(--status);
   }
 
   .footer-brand-row {
