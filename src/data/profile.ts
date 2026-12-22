@@ -39,8 +39,8 @@ export const profile = {
       pt: 'JOÃO PEDRO BONFIM · ENGENHEIRO DE SOFTWARE',
     } as LocalizedText,
     headline: {
-      en: "You don't expect precision from a guess, nor flexibility from a rule.",
-      pt: 'Não se espera exatidão de um palpite, nem flexibilidade de uma regra.',
+      en: 'Deterministic rules where they matter. AI where it adds value.',
+      pt: 'Regras determinísticas onde importam. IA onde gera valor.',
     } as LocalizedText,
     subheadline: {
       en: 'I build tools that support, billing, and field teams use every day, using AI only where it does better than a rule.',
