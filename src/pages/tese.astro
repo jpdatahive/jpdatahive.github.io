@@ -23,7 +23,7 @@ import { projects } from '../data/projects';
     <a href="/#tese">[← <BiText en="BACK TO HOME" pt="VOLTAR À HOME" />]</a>
   </nav>
 
-  <section class="editorial-container">
+  <section class="editorial-container tese-hero">
     <SectionHeader
       index="01"
       eyebrowEn="HOW I BUILD"
@@ -155,6 +155,11 @@ import { projects } from '../data/projects';
 </BaseLayout>
 
 <style>
+  .tese-hero :global(.section-title) {
+    font-size: clamp(1.95rem, 3.5vw, 2.75rem);
+    line-height: 1.0;
+  }
+
   .byline {
     margin: 0;
     font-size: 0.94rem;
