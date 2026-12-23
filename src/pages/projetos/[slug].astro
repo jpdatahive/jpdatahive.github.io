@@ -23,6 +23,8 @@ export interface Props {
 
 const { project, prevProject, nextProject } = Astro.props;
 const isProd = project.origem === 'production';
+const isAudit = project.origem === 'audit';
+const originClass = isProd ? 'origin-production' : isAudit ? 'origin-audit' : 'origin-benchmark';
 const hasAiBoundary = Boolean(project.estudo.fronteira_ia && project.estudo.fronteira_ia.length > 0);
 ---
 
@@ -47,11 +49,13 @@ const hasAiBoundary = Boolean(project.estudo.fronteira_ia && project.estudo.fron
 
   <section class="editorial-container">
     <div class="study-meta font-mono">
-      <span class={`origin-badge ${isProd ? 'origin-production' : 'origin-benchmark'}`}>
+      <span class={`origin-badge ${originClass}`}>
         {isProd ? (
           <BiText en="● PRODUCTION · CLIENT WORK" pt="● PRODUÇÃO · CLIENTE" />
+        ) : isAudit ? (
+          <BiText en="● ONE-OFF AUDIT" pt="● AUDITORIA PONTUAL" />
         ) : (
-          <BiText en="OPEN-SOURCE · BENCHMARK" pt="OPEN-SOURCE · BENCHMARK" />
+          <BiText en="● OPEN-SOURCE · BENCHMARK" pt="● OPEN-SOURCE · BENCHMARK" />
         )}
       </span>
       <span class="stamp-badge">

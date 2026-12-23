@@ -91,11 +91,13 @@ const mlCount = projects.filter((p) => p.trilha === 'decision-ml').length;
             <tr>
               <td><a href={`/projetos/${p.slug}`}><code>{p.slug}</code></a></td>
               <td>
-                <span class={`origin-badge ${p.origem === 'production' ? 'origin-production' : 'origin-benchmark'}`}>
+                <span class={`origin-badge ${p.origem === 'production' ? 'origin-production' : p.origem === 'audit' ? 'origin-audit' : 'origin-benchmark'}`}>
                   {p.origem === 'production' ? (
                     <BiText en="PROD" pt="PROD" />
+                  ) : p.origem === 'audit' ? (
+                    <BiText en="AUDIT" pt="AUDITORIA" />
                   ) : (
-                    <BiText en="BENCH" pt="BENCH" />
+                    <BiText en="OPEN-SOURCE" pt="OPEN-SOURCE" />
                   )}
                 </span>
               </td>

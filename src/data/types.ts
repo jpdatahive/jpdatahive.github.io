@@ -63,7 +63,7 @@ export interface ProjectStudySection {
 export interface ProjectItem {
   id: string;
   slug: string;
-  origem: 'production' | 'benchmark';
+  origem: 'production' | 'audit' | 'benchmark';
   cliente?: string | LocalizedText;
   titulo: LocalizedText;
   destaque_home: boolean;

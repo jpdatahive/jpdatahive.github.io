@@ -141,7 +141,7 @@ export const projects: ProjectItem[] = [
   {
     id: 'PROD.02',
     slug: 'sirtec-ocr-field-audit',
-    origem: 'production',
+    origem: 'audit',
     cliente: 'Sirtec Sistemas Elétricos',
     titulo: {
       en: 'Field Photo OCR Audit (~R$ 200k Recovered)',
@@ -150,10 +150,10 @@ export const projects: ProjectItem[] = [
     destaque_home: true,
     ano: '2024',
     domain: { en: 'Electrical Utility / CV + OCR', pt: 'Setor Elétrico / CV + OCR' },
-    signal: 'green',
-    status: { en: 'PRODUCTION · FINANCE AUDITED', pt: 'PRODUÇÃO · AUDITADO' },
+    signal: 'red',
+    status: { en: 'ONE-OFF AUDIT · FINANCE VERIFIED', pt: 'AUDITORIA PONTUAL · VALIDADO' },
     trilha: 'production',
-    trilha_label: { en: 'PRODUCTION · CLIENT', pt: 'PRODUÇÃO · CLIENTE' },
+    trilha_label: { en: 'ONE-OFF AUDIT', pt: 'AUDITORIA PONTUAL' },
     tags: ['Python', 'OpenCV', 'PyTesseract', 'Excel'],
     problema: {
       en: 'Automated audit of 2,000+ pruned-tree photos with measurement watermarks using Python, OpenCV, and PyTesseract — exporting readings to Excel to recalculate billing and recover ~R$ 200k.',
@@ -405,7 +405,7 @@ export const projects: ProjectItem[] = [
     destaque_home: true,
     ano: '2026',
     domain: { en: 'ERP / Operations', pt: 'ERP / Operações' },
-    signal: 'green',
+    signal: 'gray',
     status: { en: 'OPEN-SOURCE · CI PASS', pt: 'OPEN-SOURCE · CI OK' },
     trilha: 'applied-ai',
     trilha_label: { en: 'APPLIED AI', pt: 'IA APLICADA' },

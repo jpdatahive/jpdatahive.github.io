@@ -11,6 +11,8 @@ const { project, headingLevel = 'h3' } = Astro.props;
 const Heading = headingLevel;
 const studyHref = project.links.estudo_ou_demo || `/projetos/${project.slug}`;
 const isProd = project.origem === 'production';
+const isAudit = project.origem === 'audit';
+const originClass = isProd ? 'origin-production' : isAudit ? 'origin-audit' : 'origin-benchmark';
 ---
 
 <a
@@ -21,11 +23,13 @@ const isProd = project.origem === 'production';
 >
   <div class="fw-main">
     <div class="fw-meta-row font-mono">
-      <span class={`origin-badge ${isProd ? 'origin-production' : 'origin-benchmark'}`}>
+      <span class={`origin-badge ${originClass}`}>
         {isProd ? (
           <BiText en="● PRODUCTION" pt="● PRODUÇÃO" />
+        ) : isAudit ? (
+          <BiText en="● ONE-OFF AUDIT" pt="● AUDITORIA PONTUAL" />
         ) : (
-          <BiText en="OPEN-SOURCE · BENCHMARK" pt="OPEN-SOURCE · BENCHMARK" />
+          <BiText en="● OPEN-SOURCE" pt="● OPEN-SOURCE" />
         )}
       </span>
       <span class="fw-domain">

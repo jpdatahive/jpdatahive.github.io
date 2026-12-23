@@ -347,6 +347,12 @@ code {
   border: 1px solid var(--status-bright);
 }
 
+.origin-audit {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+}
+
 .origin-benchmark {
   color: var(--ink-secondary);
   background: var(--code-bg);
@@ -480,8 +486,14 @@ html[data-theme="dark"] .editorial-photo {
 
 .dot-green { background: var(--status-bright); }
 .dot-red { background: var(--accent); }
+.dot-white { background: #FFFFFF; border: 1px solid var(--ink); }
 .dot-ink { background: var(--ink); }
 .dot-gray { background: var(--gray); }
+
+html[data-theme="dark"] .dot-white {
+  background: #E9E5DA;
+  border-color: rgba(233, 229, 218, 0.55);
+}
 
 /* Editorial Placeholder Frame (for real assets the owner will drop in) */
 .placeholder-frame {

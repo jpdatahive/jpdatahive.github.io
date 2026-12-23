@@ -2,7 +2,7 @@
 import BiText from './BiText.astro';
 
 export interface Props {
-  index: string;
+  index?: string;
   eyebrowEn?: string;
   eyebrowPt?: string;
   titleEn: string;
@@ -14,7 +14,6 @@ export interface Props {
 }
 
 const {
-  index,
   eyebrowEn,
   eyebrowPt,
   titleEn,
@@ -33,14 +32,11 @@ const hasEyebrow = Boolean(eyebrowEn && eyebrowPt);
   <div class="id-section-col">
     {hasEyebrow && (
       <span class="id-section-eyebrow font-mono">
-        <span class="id-section-index">{index}</span>
-        <span>//</span>
         <BiText en={eyebrowEn!} pt={eyebrowPt!} />
       </span>
     )}
 
     <div class="id-section-left">
-      {!hasEyebrow && <span class="id-section-index font-mono">{index}</span>}
       <Heading class="section-title">
         <BiText en={titleEn} pt={titlePt} />
       </Heading>

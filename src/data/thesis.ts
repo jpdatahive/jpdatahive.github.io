@@ -93,7 +93,7 @@ export const thesis = {
     {
       valor: '~R$ 200k',
       rotulo: { en: 'Billing Recovered (OCR)', pt: 'Recuperados em Auditoria' },
-      detalhe: { en: 'Sirtec · Production', pt: 'Sirtec · Produção' },
+      detalhe: { en: 'Sirtec · One-Off Audit', pt: 'Sirtec · Auditoria Pontual' },
     },
     {
       valor: { en: '1 → 1000s', pt: '1 → milhares' },
