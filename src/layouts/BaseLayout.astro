@@ -259,8 +259,10 @@ const personJsonLd = {
         // Scroll spy on Home page
         if (headerEl && headerEl.getAttribute('data-home') === 'true') {
           const sectionMap = [
+            { id: 'tese', navKey: 'tese' },
             { id: 'fieldwork', navKey: 'fieldwork' },
             { id: 'sobre', navKey: 'sobre' },
+            { id: 'mosaico', navKey: 'mosaico' },
           ];
           const sections = sectionMap
             .map((item) => ({ el: document.getElementById(item.id), navKey: item.navKey }))

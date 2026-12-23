@@ -3,10 +3,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import BiText from '../components/BiText.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import DecisionInspector from '../components/DecisionInspector.astro';
+import ThesisVisual from '../components/ThesisVisual.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import MosaicTile from '../components/MosaicTile.astro';
 import { profile } from '../data/profile';
 import { thesis } from '../data/thesis';
 import { featuredProjects, projects } from '../data/projects';
+import { featuredMosaic } from '../data/mosaic';
 ---
 
 <BaseLayout
@@ -78,11 +81,48 @@ import { featuredProjects, projects } from '../data/projects';
   </section>
 
   <!-- ======================================================================
-       01 // PROJECTS (#fieldwork) — 3 Featured Cases (Production + Open-Source)
+       01 // THESIS (#tese) — Pure Thesis + Visual Architecture Demonstration
+       ====================================================================== -->
+  <section id="tese" class="editorial-container home-section section-block">
+    <SectionHeader
+      index="01"
+      titleEn="THESIS"
+      titlePt="TESE"
+      moreHref="/tese"
+      moreLabelEn="Read full thesis →"
+      moreLabelPt="Ler tese completa →"
+    />
+
+    <h3 class="thesis-headline font-display">
+      <BiText
+        en="You don't expect precision from a guess, nor flexibility from a rule."
+        pt="Não se espera exatidão de um palpite, nem flexibilidade de uma regra."
+      />
+    </h3>
+
+    <p class="thesis-p">
+      <BiText en={thesis.byline.en} pt={thesis.byline.pt} />
+    </p>
+
+    <div class="principles-compact">
+      {thesis.principles.map((p) => (
+        <div class="p-compact-item">
+          <span class="p-code font-mono">{p.codigo}</span>
+          <strong class="font-display"><BiText en={p.titulo.en} pt={p.titulo.pt} /></strong>
+          <p><BiText en={p.resumo.en} pt={p.resumo.pt} /></p>
+        </div>
+      ))}
+    </div>
+
+    <ThesisVisual />
+  </section>
+
+  <!-- ======================================================================
+       02 // PROJECTS (#fieldwork) — 3 Featured Cases (Production + Open-Source)
        ====================================================================== -->
   <section id="fieldwork" class="editorial-container home-section section-block">
     <SectionHeader
-      index="01"
+      index="02"
       titleEn="PROJECTS"
       titlePt="PROJETOS"
       moreHref="/fieldwork"
@@ -98,11 +138,11 @@ import { featuredProjects, projects } from '../data/projects';
   </section>
 
   <!-- ======================================================================
-       02 // ABOUT (#sobre) — Concise Track Record & Stack
+       03 // ABOUT (#sobre) — Concise Track Record & Stack
        ====================================================================== -->
   <section id="sobre" class="editorial-container home-section section-block">
     <SectionHeader
-      index="02"
+      index="03"
       titleEn="ABOUT"
       titlePt="SOBRE"
       moreHref="/sobre"
@@ -142,10 +182,25 @@ import { featuredProjects, projects } from '../data/projects';
       <span class="stack-inline-lbl"><BiText en="CORE STACK:" pt="STACK:" /></span>
       <span>Python · FastAPI · Pydantic · Pandas · Databricks Apps &amp; SQL · Applied AI · HITL · OpenCV / OCR · Playwright · Power BI · Linux · Docker · GitHub Actions</span>
     </div>
+  </section>
 
-    <div class="about-more-links font-mono">
-      <a href="/tese">[<BiText en="READ ENGINEERING THESIS →" pt="LER TESE DE ENGENHARIA →" />]</a>
-      <a href="/sobre">[<BiText en="FULL TIMELINE & CV →" pt="TRAJETÓRIA COMPLETA & CV →" />]</a>
+  <!-- ======================================================================
+       04 // MOSAIC (#mosaico)
+       ====================================================================== -->
+  <section id="mosaico" class="editorial-container home-section section-block">
+    <SectionHeader
+      index="04"
+      titleEn="MOSAIC"
+      titlePt="MOSAICO"
+      moreHref="/mosaico"
+      moreLabelEn="View all →"
+      moreLabelPt="Ver tudo →"
+    />
+
+    <div class="bento-grid">
+      {featuredMosaic.map((item) => (
+        <MosaicTile item={item} />
+      ))}
     </div>
   </section>
 </BaseLayout>
@@ -283,6 +338,55 @@ import { featuredProjects, projects } from '../data/projects';
     padding-top: 3rem;
   }
 
+  /* Thesis */
+  .thesis-headline {
+    margin: 0 0 0.6rem;
+    font-size: clamp(1.75rem, 3.1vw, 2.35rem);
+    font-weight: 800;
+    line-height: 1.0;
+    color: var(--ink);
+  }
+
+  .thesis-p {
+    margin: 0 0 1.65rem;
+    font-size: 1rem;
+    line-height: 1.62;
+    color: var(--ink-secondary);
+  }
+
+  .principles-compact {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.4rem;
+  }
+
+  .p-compact-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .p-code {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .p-compact-item strong {
+    display: block;
+    font-weight: 800;
+    font-size: 1.44rem;
+    line-height: 0.98;
+    color: var(--ink);
+  }
+
+  .p-compact-item p {
+    margin: 0;
+    font-size: 0.89rem;
+    line-height: 1.56;
+    color: var(--ink-secondary);
+  }
+
   /* Projects */
   .systems-stack {
     display: flex;
@@ -365,22 +469,12 @@ import { featuredProjects, projects } from '../data/projects';
     margin-right: 0.5rem;
   }
 
-  .about-more-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.15rem;
-    margin-top: 1.1rem;
-    font-size: 0.72rem;
-    font-weight: 600;
-  }
-
-  .about-more-links a {
-    color: var(--ink);
-    transition: color 0.15s ease;
-  }
-
-  .about-more-links a:hover {
-    color: var(--accent);
+  /* Mosaic Bento */
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-flow: dense;
+    gap: 14px;
   }
 
   @media (max-width: 980px) {
@@ -400,6 +494,14 @@ import { featuredProjects, projects } from '../data/projects';
     .impact-cell:nth-child(n + 3) {
       border-top: 1px solid var(--ink);
     }
+
+    .principles-compact {
+      grid-template-columns: 1fr;
+    }
+
+    .bento-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
   }
 
   @media (max-width: 640px) {
@@ -410,6 +512,10 @@ import { featuredProjects, projects } from '../data/projects';
 
     .home-section {
       padding-top: 2.35rem;
+    }
+
+    .bento-grid {
+      grid-template-columns: 1fr;
     }
   }
 </style>
