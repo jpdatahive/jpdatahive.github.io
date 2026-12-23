@@ -1,37 +1,23 @@
 ---
-// Compact Interactive Hero Decision Inspector — 4 Cases, Single-Pane Toggle (Outcome / Challenge),
-// Rich JSON Syntax Highlighting, Smooth Transitions & Auto-Rotation with Pause Controls
+// Compact Interactive Hero Decision Inspector — 4 Cases (Production First),
+// Desktop JSON Readout (Outcome / Context) + Mobile 3-Line Recruiter Brief (Problem / What I Built / Result)
 import BiText from './BiText.astro';
 ---
 
 <div class="inspector-frame" data-inspector-root>
   <div class="inspector-toolbar">
-    <div class="inspector-tabs" role="tablist" aria-label="Featured systems and production case studies">
+    <div class="inspector-tabs" role="tablist" aria-label="Featured production case studies and open-source systems">
       <button
-        id="tab-triage"
+        id="tab-databricks"
         class="inspector-tab is-active"
         role="tab"
         aria-selected="true"
         aria-controls="inspector-panel"
-        data-case="triage"
+        data-case="databricks"
         type="button"
       >
         <span class="tab-idx font-mono">01</span>
-        <span class="tab-label"><BiText en="ERP Triage" pt="Triagem ERP" /></span>
-        <span class="tab-progress" aria-hidden="true"></span>
-      </button>
-      <button
-        id="tab-bees"
-        class="inspector-tab"
-        role="tab"
-        aria-selected="false"
-        aria-controls="inspector-panel"
-        tabindex="-1"
-        data-case="bees"
-        type="button"
-      >
-        <span class="tab-idx font-mono">02</span>
-        <span class="tab-label"><BiText en="Beekeeper" pt="Beekeeper" /></span>
+        <span class="tab-label"><BiText en="Databricks App" pt="App Databricks" /></span>
         <span class="tab-progress" aria-hidden="true"></span>
       </button>
       <button
@@ -44,30 +30,44 @@ import BiText from './BiText.astro';
         data-case="ocr"
         type="button"
       >
-        <span class="tab-idx font-mono">03</span>
+        <span class="tab-idx font-mono">02</span>
         <span class="tab-label"><BiText en="Sirtec OCR" pt="Sirtec OCR" /></span>
         <span class="tab-progress" aria-hidden="true"></span>
       </button>
       <button
-        id="tab-enel"
+        id="tab-rpa"
         class="inspector-tab"
         role="tab"
         aria-selected="false"
         aria-controls="inspector-panel"
         tabindex="-1"
-        data-case="enel"
+        data-case="rpa"
+        type="button"
+      >
+        <span class="tab-idx font-mono">03</span>
+        <span class="tab-label"><BiText en="Portal RPA" pt="RPA Portais" /></span>
+        <span class="tab-progress" aria-hidden="true"></span>
+      </button>
+      <button
+        id="tab-triage"
+        class="inspector-tab"
+        role="tab"
+        aria-selected="false"
+        aria-controls="inspector-panel"
+        tabindex="-1"
+        data-case="triage"
         type="button"
       >
         <span class="tab-idx font-mono">04</span>
-        <span class="tab-label"><BiText en="Enel RPA" pt="Enel RPA" /></span>
+        <span class="tab-label"><BiText en="ERP Triage" pt="Triagem ERP" /></span>
         <span class="tab-progress" aria-hidden="true"></span>
       </button>
     </div>
 
     <div class="inspector-subbar font-mono">
       <div class="inspector-meta" id="inspector-meta">
-        <span class="signal-dot dot-red"></span>
-        <span>OPEN-SOURCE · CI EVAL</span>
+        <span class="signal-dot dot-green"></span>
+        <span>PRODUCTION · GLOBAL B2B (NTT DATA)</span>
       </div>
       <div class="inspector-controls">
         <div class="mode-switch" role="group" aria-label="Toggle JSON view">
@@ -96,21 +96,25 @@ import BiText from './BiText.astro';
     id="inspector-panel"
     class="inspector-body"
     role="tabpanel"
-    aria-labelledby="tab-triage"
+    aria-labelledby="tab-databricks"
     tabindex="0"
   >
     <div class="pane-label font-mono">
-      <span id="inspector-heading">BENCHMARK.OUTCOME</span>
-      <span id="inspector-tag">EVAL[AGENT_HITL_CI]</span>
+      <span id="inspector-heading">DEPLOYED.OUTCOME</span>
+      <span id="inspector-tag">SHIPPED[DATABRICKS_APP]</span>
     </div>
 
     <pre class="code-readout" id="inspector-code"></pre>
 
+    <dl class="mobile-brief" id="inspector-brief"></dl>
+
     <div class="prob-bars" id="inspector-bars"></div>
+
+    <p class="inspector-note font-mono" id="inspector-note" hidden></p>
 
     <div class="inspector-foot font-mono">
       <span class="inspector-counter" id="inspector-counter">01 / 04</span>
-      <a id="inspector-link" href="/projetos/agentic-doc-triage" class="inspector-cta">
+      <a id="inspector-link" href="/projetos/self-service-databricks-app" class="inspector-cta">
         <BiText en="Read case study →" pt="Ler estudo de caso →" />
       </a>
     </div>
@@ -119,77 +123,21 @@ import BiText from './BiText.astro';
 
 <script is:inline>
   (function () {
-    const ORDER = ['triage', 'bees', 'ocr', 'enel'];
+    const ORDER = ['databricks', 'ocr', 'rpa', 'triage'];
     const INTERVAL_MS = 6000;
 
     const CASES = {
-      triage: {
-        dot: 'dot-red',
-        href: '/projetos/agentic-doc-triage',
-        en: {
-          meta: 'OPEN-SOURCE · CI EVAL',
-          outcomeHeading: 'BENCHMARK.OUTCOME',
-          outcomeTag: 'EVAL[AGENT_HITL_CI]',
-          challengeHeading: 'SYSTEM.CONTEXT',
-          challengeTag: 'CONTEXT[ERP_TRIAGE]',
-          outcome: `{
-  "project": "Agentic Document Triage (Python / FastAPI)",
-  "rules": ["CNPJ check", "box-to-unit math", "SKU limits"],
-  "test_cases": 16,
-  "false_auto_approve": 0.00,
-  "review": "Human queue + closed ERP batches",
-  "status": "PASSED"
-}`,
-          challenge: `{
-  "input": ["supplier_invoice.pdf", "purchase_order.pdf"],
-  "goal": "Zero silent errors entering the ERP",
-  "approach": "AI reads messy PDFs -> fixed rules validate",
-  "stack": "FastAPI + HTMX + SQLite"
-}`,
-          bars: [
-            { label: 'CI tests (16/16)', pct: 100, val: '100.0%', color: 'var(--status-bright)' },
-            { label: 'Issue recall', pct: 100, val: '100.0%', color: 'var(--ink)' },
-            { label: 'False approve', pct: 0, val: '0.0%', color: 'var(--accent)' },
-          ],
-        },
-        pt: {
-          meta: 'OPEN-SOURCE · TESTES CI',
-          outcomeHeading: 'RESULTADO.PROJETO',
-          outcomeTag: 'TESTES[AGENTE_HITL]',
-          challengeHeading: 'CONTEXTO.SISTEMA',
-          challengeTag: 'CONTEXTO[TRIAGEM_ERP]',
-          outcome: `{
-  "projeto": "Triagem de Documentos com IA (Python / FastAPI)",
-  "regras": ["validação CNPJ", "caixa/unidade", "teto SKU"],
-  "casos_teste": 16,
-  "aprovacao_indevida": 0.00,
-  "revisao": "Fila humana + lotes ERP fechados",
-  "status": "APROVADO"
-}`,
-          challenge: `{
-  "entrada": ["nota_fiscal.pdf", "pedido_fornecedor.pdf"],
-  "objetivo": "Zero erros silenciosos entrando no ERP",
-  "abordagem": "IA lê o PDF -> código fixo valida tudo",
-  "stack": "FastAPI + HTMX + SQLite"
-}`,
-          bars: [
-            { label: 'Testes CI (16/16)', pct: 100, val: '100,0%', color: 'var(--status-bright)' },
-            { label: 'Detecção erros', pct: 100, val: '100,0%', color: 'var(--ink)' },
-            { label: 'Aprovação indevida', pct: 0, val: '0,0%', color: 'var(--accent)' },
-          ],
-        },
-      },
-      bees: {
+      databricks: {
         dot: 'dot-green',
-        href: '/projetos/bees-self-service-databricks-app',
+        href: '/projetos/self-service-databricks-app',
         en: {
-          meta: 'PRODUCTION · AB INBEV (BEES)',
+          meta: 'PRODUCTION · GLOBAL B2B (NTT DATA)',
           outcomeHeading: 'DEPLOYED.OUTCOME',
-          outcomeTag: 'SHIPPED[BEEKEEPER_APP]',
+          outcomeTag: 'SHIPPED[DATABRICKS_APP]',
           challengeHeading: 'FIELD.CONTEXT',
           challengeTag: 'CONTEXT[OPS_PAIN]',
           outcome: `{
-  "project": "Beekeeper (Databricks App · FastAPI + SQL)",
+  "project": "Self-Service Ops App (Databricks · FastAPI + SQL)",
   "modules": 4,
   "scale": "1-by-1 lookups -> thousands at once",
   "output": "Ready-to-upload file for the platform",
@@ -202,20 +150,26 @@ import BiText from './BiText.astro';
   "solution": "Self-service web app over Databricks SQL",
   "llm_calls": 0
 }`,
+          brief: {
+            problem: '10 support analysts had to look up store CNPJs one by one and manually copy store codes.',
+            built: '4-module FastAPI web app on Databricks Apps over Unity Catalog SQL (batch lookup, contracts, exports, catalog).',
+            result: 'Replaced 1-by-1 lookups with batch runs of thousands of records in daily production use.',
+          },
           bars: [
             { label: 'Batch scale', pct: 96, val: '1→1000s', color: 'var(--status-bright)' },
             { label: 'Support team', pct: 100, val: '10 ops', color: 'var(--ink)' },
             { label: 'Manual lookups', pct: 4, val: '↓ 96%', color: 'var(--accent)' },
           ],
+          note: '',
         },
         pt: {
-          meta: 'PRODUÇÃO · AB INBEV (BEES)',
+          meta: 'PRODUÇÃO · B2B GLOBAL (NTT DATA)',
           outcomeHeading: 'ENTREGA.PRODUÇÃO',
-          outcomeTag: 'ENTREGUE[BEEKEEPER]',
+          outcomeTag: 'ENTREGUE[DATABRICKS_APP]',
           challengeHeading: 'CONTEXTO.OPERAÇÃO',
           challengeTag: 'CONTEXTO[SUPORTE]',
           outcome: `{
-  "projeto": "Beekeeper (Databricks App · FastAPI + SQL)",
+  "projeto": "App Operacional Self-Service (Databricks · FastAPI + SQL)",
   "modulos": 4,
   "escala": "consulta 1 a 1 -> milhares de uma vez",
   "entrega": "arquivo pronto para subir na plataforma",
@@ -228,11 +182,17 @@ import BiText from './BiText.astro';
   "solucao": "App web self-service sobre Databricks SQL",
   "chamadas_llm": 0
 }`,
+          brief: {
+            problem: '10 analistas de suporte precisavam consultar CNPJs um a um e copiar códigos de loja manualmente.',
+            built: 'App web em 4 módulos no Databricks Apps (FastAPI + Unity Catalog SQL) para lote, contratos, exportação e catálogo.',
+            result: 'Substituiu consultas 1 a 1 por lotes de milhares de registros em uso diário em produção.',
+          },
           bars: [
             { label: 'Escala em lote', pct: 96, val: '1→milhares', color: 'var(--status-bright)' },
             { label: 'Equipe suporte', pct: 100, val: '10 pessoas', color: 'var(--ink)' },
             { label: 'Busca manual', pct: 4, val: '↓ 96%', color: 'var(--accent)' },
           ],
+          note: '',
         },
       },
       ocr: {
@@ -257,11 +217,17 @@ import BiText from './BiText.astro';
   "problem": "Impossible to audit 1 year of billing by hand",
   "approach": "Normalize images + extract text to Excel"
 }`,
+          brief: {
+            problem: 'Over 2,000 field photos with measurement watermarks made manual 12-month billing audits impossible.',
+            built: 'Local Python + OpenCV + PyTesseract pipeline exporting readings to Excel linked to an evidence archive.',
+            result: '~R$ 200k recovered (finance-audited) at zero API cost, triggering transfer to Innovation.',
+          },
           bars: [
             { label: 'Photos audited', pct: 100, val: '2,000+', color: 'var(--status-bright)' },
             { label: 'Recovered', pct: 88, val: 'R$200k', color: 'var(--ink)' },
             { label: 'Manual effort', pct: 8, val: '↓ 92%', color: 'var(--accent)' },
           ],
+          note: '',
         },
         pt: {
           meta: 'PRODUÇÃO · SIRTEC',
@@ -282,18 +248,24 @@ import BiText from './BiText.astro';
   "problema": "Inviável auditar 1 ano de podas manualmente",
   "abordagem": "Normalizar imagens + extrair texto p/ Excel"
 }`,
+          brief: {
+            problem: 'Mais de 2.000 fotos de campo com marca d’água de medição tornavam inviável auditar 1 ano de faturamento na mão.',
+            built: 'Pipeline local em Python + OpenCV + PyTesseract exportando leituras para Excel ligado a acervo de evidências.',
+            result: '~R$ 200 mil recuperados (auditados pelo financeiro) a custo zero de API, motivando migração para Inovação.',
+          },
           bars: [
             { label: 'Fotos auditadas', pct: 100, val: '2.000+', color: 'var(--status-bright)' },
             { label: 'Valor recuperado', pct: 88, val: 'R$200k', color: 'var(--ink)' },
             { label: 'Esforço manual', pct: 8, val: '↓ 92%', color: 'var(--accent)' },
           ],
+          note: '',
         },
       },
-      enel: {
+      rpa: {
         dot: 'dot-green',
-        href: '/projetos/enel-portal-automation-suite',
+        href: '/projetos/portal-automation-suite',
         en: {
-          meta: 'PRODUCTION · ENEL',
+          meta: 'PRODUCTION · ENERGY UTILITY (NTT DATA)',
           outcomeHeading: 'DEPLOYED.OUTCOME',
           outcomeTag: 'SHIPPED[PLAYWRIGHT_RPA]',
           challengeHeading: 'FIELD.CONTEXT',
@@ -310,14 +282,20 @@ import BiText from './BiText.astro';
   "tasks": ["status updates", "evidence uploads", "forms"],
   "approach": "Headless browser automation from spreadsheets"
 }`,
+          brief: {
+            problem: 'Analysts spent ~40h/month updating statuses, forms, and evidence uploads manually across corporate portals.',
+            built: '3+ headless Python + Playwright automations with pre-flight input checks, retries, and per-row logs + Power BI.',
+            result: '~40h/month saved for the team in daily production with zero silent skipped rows.',
+          },
           bars: [
             { label: 'Team savings', pct: 85, val: '~40h/mo', color: 'var(--status-bright)' },
             { label: 'Daily flows', pct: 100, val: '3+ flows', color: 'var(--ink)' },
             { label: 'LLM overhead', pct: 0, val: '0 LLMs', color: 'var(--accent)' },
           ],
+          note: '',
         },
         pt: {
-          meta: 'PRODUÇÃO · ENEL',
+          meta: 'PRODUÇÃO · ENERGIA (NTT DATA)',
           outcomeHeading: 'ENTREGA.PRODUÇÃO',
           outcomeTag: 'ENTREGUE[PLAYWRIGHT_RPA]',
           challengeHeading: 'CONTEXTO.ROTINA',
@@ -334,11 +312,85 @@ import BiText from './BiText.astro';
   "tarefas": ["status", "anexar evidências", "formulários"],
   "abordagem": "Automação em segundo plano a partir de planilhas"
 }`,
+          brief: {
+            problem: 'Analistas gastavam ~40h/mês atualizando status, formulários e evidências manualmente em portais corporativos.',
+            built: '3+ automações em Python + Playwright headless com validação prévia, retentativas e log por linha + Power BI.',
+            result: '~40h/mês economizadas para a equipe em uso diário, sem falhas silenciosas por registro.',
+          },
           bars: [
             { label: 'Ganho da equipe', pct: 85, val: '~40h/mês', color: 'var(--status-bright)' },
             { label: 'Fluxos diários', pct: 100, val: '3+ fluxos', color: 'var(--ink)' },
             { label: 'Custo de LLM', pct: 0, val: '0 LLMs', color: 'var(--accent)' },
           ],
+          note: '',
+        },
+      },
+      triage: {
+        dot: 'dot-red',
+        href: '/projetos/agentic-doc-triage',
+        en: {
+          meta: 'OPEN-SOURCE · SYNTHETIC EVAL',
+          outcomeHeading: 'BENCHMARK.OUTCOME',
+          outcomeTag: 'EVAL[OFFLINE_CI_GATE]',
+          challengeHeading: 'SYSTEM.CONTEXT',
+          challengeTag: 'CONTEXT[ERP_TRIAGE]',
+          outcome: `{
+  "project": "Agentic Document Triage (Python / FastAPI)",
+  "rules": ["CNPJ check", "box-to-unit math", "SKU limits"],
+  "pytest_tests": 72,
+  "eval_cases": "16/16 (synthetic sample, no live LLM)",
+  "false_auto_approve": 0.00,
+  "status": "PASSED"
+}`,
+          challenge: `{
+  "input": ["supplier_invoice.pdf", "purchase_order.pdf"],
+  "goal": "Zero silent errors entering the ERP",
+  "approach": "AI reads messy PDFs -> fixed rules validate",
+  "stack": "FastAPI + HTMX + SQLite"
+}`,
+          brief: {
+            problem: 'Supplier PDFs arrive in varying layouts; letting an LLM approve them directly risks silent math and duplicate errors.',
+            built: 'FastAPI + SQLite pipeline isolating LLM extraction from deterministic Python validation and a human review queue.',
+            result: '72 pytest tests + 16/16 eval cases passing (synthetic sample, no live LLM call) with 0% false auto-approvals.',
+          },
+          bars: [
+            { label: 'Eval cases (16/16)', pct: 100, val: '16/16', color: 'var(--status-bright)' },
+            { label: 'Pytest suite', pct: 100, val: '72/72', color: 'var(--ink)' },
+            { label: 'False approve', pct: 0, val: '0.0%', color: 'var(--accent)' },
+          ],
+          note: 'Synthetic sample · offline replay, no live LLM call in CI.',
+        },
+        pt: {
+          meta: 'OPEN-SOURCE · EVAL SINTÉTICO',
+          outcomeHeading: 'RESULTADO.PROJETO',
+          outcomeTag: 'EVAL[CI_OFFLINE]',
+          challengeHeading: 'CONTEXTO.SISTEMA',
+          challengeTag: 'CONTEXTO[TRIAGEM_ERP]',
+          outcome: `{
+  "projeto": "Triagem de Documentos com IA (Python / FastAPI)",
+  "regras": ["validação CNPJ", "caixa/unidade", "teto SKU"],
+  "testes_pytest": 72,
+  "casos_eval": "16/16 (amostra sintética, sem LLM real)",
+  "aprovacao_indevida": 0.00,
+  "status": "APROVADO"
+}`,
+          challenge: `{
+  "entrada": ["nota_fiscal.pdf", "pedido_fornecedor.pdf"],
+  "objetivo": "Zero erros silenciosos entrando no ERP",
+  "abordagem": "IA lê o PDF -> código fixo valida tudo",
+  "stack": "FastAPI + HTMX + SQLite"
+}`,
+          brief: {
+            problem: 'PDFs de fornecedores chegam sem padrão; deixar um LLM aprovar direto gera risco de erros de conta e duplicidades.',
+            built: 'Pipeline FastAPI + SQLite isolando a extração por LLM de regras determinísticas em Python e fila de revisão humana.',
+            result: '72 testes pytest + 16/16 casos de avaliação OK (amostra sintética, sem chamada real a LLM) e 0% aprovação indevida.',
+          },
+          bars: [
+            { label: 'Casos eval (16/16)', pct: 100, val: '16/16', color: 'var(--status-bright)' },
+            { label: 'Testes pytest', pct: 100, val: '72/72', color: 'var(--ink)' },
+            { label: 'Aprov. indevida', pct: 0, val: '0,0%', color: 'var(--accent)' },
+          ],
+          note: 'Amostra sintética · sem chamada real a LLM no CI.',
         },
       },
     };
@@ -387,7 +439,9 @@ import BiText from './BiText.astro';
     const headingEl = document.getElementById('inspector-heading');
     const tagEl = document.getElementById('inspector-tag');
     const codeEl = document.getElementById('inspector-code');
+    const briefEl = document.getElementById('inspector-brief');
     const barsEl = document.getElementById('inspector-bars');
+    const noteEl = document.getElementById('inspector-note');
     const linkEl = document.getElementById('inspector-link');
     const tabs = Array.from(document.querySelectorAll('.inspector-tab'));
     const modeBtns = Array.from(document.querySelectorAll('[data-view-mode]'));
@@ -395,7 +449,7 @@ import BiText from './BiText.astro';
     const reducedMotion =
       window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    let currentKey = 'triage';
+    let currentKey = 'databricks';
     let currentMode = 'outcome';
     let manualPaused = reducedMotion;
     let isHovered = false;
@@ -456,6 +510,17 @@ import BiText from './BiText.astro';
 
       codeEl.innerHTML = highlight(isChallenge ? c.challenge : c.outcome);
 
+      if (briefEl && c.brief) {
+        const labels = lang === 'pt'
+          ? { p: 'PROBLEMA', b: 'O QUE FIZ', r: 'RESULTADO' }
+          : { p: 'PROBLEM', b: 'WHAT I BUILT', r: 'RESULT' };
+        briefEl.innerHTML = `
+          <div class="brief-row"><dt>${labels.p}</dt><dd>${c.brief.problem}</dd></div>
+          <div class="brief-row"><dt>${labels.b}</dt><dd>${c.brief.built}</dd></div>
+          <div class="brief-row is-result"><dt>${labels.r}</dt><dd>${c.brief.result}</dd></div>
+        `;
+      }
+
       barsEl.innerHTML = c.bars
         .map(
           (b) => `
@@ -466,6 +531,16 @@ import BiText from './BiText.astro';
           </div>`
         )
         .join('');
+
+      if (noteEl) {
+        if (c.note) {
+          noteEl.textContent = `* ${c.note}`;
+          noteEl.removeAttribute('hidden');
+        } else {
+          noteEl.textContent = '';
+          noteEl.setAttribute('hidden', '');
+        }
+      }
 
       if (animate) {
         triggerCodeAnimation();
@@ -600,7 +675,7 @@ import BiText from './BiText.astro';
 
     window.addEventListener('jp:lang-change', () => render(currentKey, false));
 
-    render('triage', false);
+    render('databricks', false);
     if (!rafId) {
       rafId = requestAnimationFrame(tick);
     }
@@ -846,6 +921,39 @@ import BiText from './BiText.astro';
     color: var(--tok-punc);
   }
 
+  /* Simplified 3-line recruiter view on mobile */
+  .mobile-brief {
+    display: none;
+    margin: 0;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .mobile-brief :global(.brief-row) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.18rem;
+  }
+
+  .mobile-brief :global(.brief-row dt) {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+
+  .mobile-brief :global(.brief-row.is-result dt) {
+    color: var(--status);
+  }
+
+  .mobile-brief :global(.brief-row dd) {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--ink-body);
+  }
+
   .prob-bars {
     margin-top: 12px;
     padding-top: 10px;
@@ -857,7 +965,7 @@ import BiText from './BiText.astro';
 
   .prob-bars :global(.prob-row) {
     display: grid;
-    grid-template-columns: 112px 1fr 62px;
+    grid-template-columns: 118px 1fr 62px;
     align-items: center;
     gap: 8px;
     font-family: var(--font-mono);
@@ -880,6 +988,13 @@ import BiText from './BiText.astro';
   .prob-bars :global(.prob-val) {
     text-align: right;
     font-weight: 600;
+  }
+
+  .inspector-note {
+    margin: 8px 0 0;
+    font-size: 0.64rem;
+    line-height: 1.45;
+    color: var(--ink-muted);
   }
 
   .inspector-foot {
@@ -910,7 +1025,17 @@ import BiText from './BiText.astro';
     color: var(--accent);
   }
 
-  @media (max-width: 560px) {
+  @media (max-width: 640px) {
+    .mode-switch,
+    .pane-label,
+    .code-readout {
+      display: none;
+    }
+
+    .mobile-brief {
+      display: flex;
+    }
+
     .inspector-tabs {
       grid-template-columns: repeat(2, 1fr);
     }
@@ -924,7 +1049,7 @@ import BiText from './BiText.astro';
     }
 
     .prob-bars :global(.prob-row) {
-      grid-template-columns: 98px 1fr 56px;
+      grid-template-columns: 106px 1fr 56px;
     }
   }
 </style>

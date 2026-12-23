@@ -10,14 +10,14 @@ const { activeSection = 'home' } = Astro.props;
 const isHome = activeSection === 'home';
 
 /**
- * On Home, primary nav smoothly scrolls to in-page sections.
+ * On Home, Projects & About scroll to in-page sections, while Thesis & Mosaic open their dedicated pages.
  * On subpages, primary nav links directly to full subpages for consistent mental model.
  */
 const navItems = [
-  { key: 'tese', href: isHome ? '#tese' : '/tese', en: 'THESIS', pt: 'TESE' },
+  { key: 'tese', href: '/tese', en: 'THESIS', pt: 'TESE' },
   { key: 'fieldwork', href: isHome ? '#fieldwork' : '/fieldwork', en: 'PROJECTS', pt: 'PROJETOS' },
   { key: 'sobre', href: isHome ? '#sobre' : '/sobre', en: 'ABOUT', pt: 'SOBRE' },
-  { key: 'mosaico', href: isHome ? '#mosaico' : '/mosaico', en: 'MOSAIC', pt: 'MOSAICO' },
+  { key: 'mosaico', href: '/mosaico', en: 'MOSAIC', pt: 'MOSAICO' },
 ] as const;
 ---
 

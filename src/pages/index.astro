@@ -3,13 +3,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import BiText from '../components/BiText.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import DecisionInspector from '../components/DecisionInspector.astro';
-import ThesisVisual from '../components/ThesisVisual.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import MosaicTile from '../components/MosaicTile.astro';
 import { profile } from '../data/profile';
 import { thesis } from '../data/thesis';
 import { featuredProjects, projects } from '../data/projects';
-import { featuredMosaic } from '../data/mosaic';
 ---
 
 <BaseLayout
@@ -18,7 +15,7 @@ import { featuredMosaic } from '../data/mosaic';
   activeSection="home"
 >
   <!-- ======================================================================
-       00 // HERO — Headline + CTAs + Live JSON Project Inspector + Impact Strip
+       00 // HERO — Headline + Availability + CTAs + Case Inspector + Metrics
        ====================================================================== -->
   <section class="hero-section">
     <div class="wide-container hero-top-grid">
@@ -35,6 +32,11 @@ import { featuredMosaic } from '../data/mosaic';
           <BiText en={profile.hero.subheadline.en} pt={profile.hero.subheadline.pt} />
         </p>
 
+        <p class="hero-availability font-mono">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span><BiText en={profile.hero.availability.en} pt={profile.hero.availability.pt} /></span>
+        </p>
+
         <div class="hero-actions">
           <a href="/fieldwork" class="btn btn-primary">
             <BiText en={`Explore Projects (${projects.length}) →`} pt={`Ver Projetos (${projects.length}) →`} />
@@ -45,8 +47,8 @@ import { featuredMosaic } from '../data/mosaic';
         </div>
 
         <div class="hero-context font-mono">
-          <span class="hero-ctx-lbl"><BiText en="EXPERIENCE AT:" pt="EXPERIÊNCIA EM:" /></span>
-          <span>{profile.clientsStrip}</span>
+          <span class="hero-ctx-lbl"><BiText en="EXPERIENCE:" pt="EXPERIÊNCIA:" /></span>
+          <span><BiText en={profile.clientsStrip.en} pt={profile.clientsStrip.pt} /></span>
         </div>
       </div>
 
@@ -76,48 +78,11 @@ import { featuredMosaic } from '../data/mosaic';
   </section>
 
   <!-- ======================================================================
-       01 // THESIS (#tese) — Pure Thesis + Visual Architecture Demonstration
-       ====================================================================== -->
-  <section id="tese" class="editorial-container home-section section-block">
-    <SectionHeader
-      index="01"
-      titleEn="THESIS"
-      titlePt="TESE"
-      moreHref="/tese"
-      moreLabelEn="Read full thesis →"
-      moreLabelPt="Ler tese completa →"
-    />
-
-    <h3 class="thesis-headline font-display">
-      <BiText
-        en="You don't expect precision from a guess, nor flexibility from a rule."
-        pt="Não se espera exatidão de um palpite, nem flexibilidade de uma regra."
-      />
-    </h3>
-
-    <p class="thesis-p">
-      <BiText en={thesis.byline.en} pt={thesis.byline.pt} />
-    </p>
-
-    <div class="principles-compact">
-      {thesis.principles.map((p) => (
-        <div class="p-compact-item">
-          <span class="p-code font-mono">{p.codigo}</span>
-          <strong class="font-display"><BiText en={p.titulo.en} pt={p.titulo.pt} /></strong>
-          <p><BiText en={p.resumo.en} pt={p.resumo.pt} /></p>
-        </div>
-      ))}
-    </div>
-
-    <ThesisVisual />
-  </section>
-
-  <!-- ======================================================================
-       02 // FIELDWORK (#fieldwork) — Production Cases + Open-Source Flagships
+       01 // PROJECTS (#fieldwork) — 3 Featured Cases (Production + Open-Source)
        ====================================================================== -->
   <section id="fieldwork" class="editorial-container home-section section-block">
     <SectionHeader
-      index="02"
+      index="01"
       titleEn="PROJECTS"
       titlePt="PROJETOS"
       moreHref="/fieldwork"
@@ -133,11 +98,11 @@ import { featuredMosaic } from '../data/mosaic';
   </section>
 
   <!-- ======================================================================
-       03 // ABOUT (#sobre) — Always-Readable Vertical Timeline (Mobile-First)
+       02 // ABOUT (#sobre) — Concise Track Record & Stack
        ====================================================================== -->
   <section id="sobre" class="editorial-container home-section section-block">
     <SectionHeader
-      index="03"
+      index="02"
       titleEn="ABOUT"
       titlePt="SOBRE"
       moreHref="/sobre"
@@ -149,62 +114,38 @@ import { featuredMosaic } from '../data/mosaic';
       <BiText en={profile.about.shortBio.en} pt={profile.about.shortBio.pt} />
     </p>
 
-    <div class="v-timeline" aria-label="Experience timeline">
+    <div class="compact-timeline" aria-label="Experience highlights">
       {profile.timeline.map((entry) => (
-        <article class={`v-tl-node ${entry.atual ? 'is-current' : ''}`}>
-          <span class="v-tl-dot" aria-hidden="true"></span>
-
-          <div class="v-tl-head">
-            <div class="v-tl-titles">
-              <strong class="v-tl-role font-display">
-                <BiText en={entry.cargo.en} pt={entry.cargo.pt} />
-              </strong>
-              <span class="v-tl-org font-mono">
-                {entry.organizacao} · <BiText en={entry.local.en} pt={entry.local.pt} />
-                {entry.escopo && (
-                  <>
-                    {' · '}
-                    <BiText en={entry.escopo.en} pt={entry.escopo.pt} />
-                  </>
-                )}
-              </span>
-            </div>
-
-            <span class="v-tl-period font-mono">
-              <BiText en={entry.periodo.en} pt={entry.periodo.pt} />
+        <div class={`ct-row ${entry.atual ? 'is-current' : ''}`}>
+          <div class="ct-main">
+            <strong class="ct-role font-display">
+              <BiText en={entry.cargo.en} pt={entry.cargo.pt} />
+            </strong>
+            <span class="ct-org font-mono">
+              {entry.organizacao}
+              {entry.escopo && (
+                <>
+                  {' · '}
+                  <BiText en={entry.escopo.en} pt={entry.escopo.pt} />
+                </>
+              )}
             </span>
           </div>
-
-          <p class="v-tl-summary">
-            <BiText en={entry.resumo.en} pt={entry.resumo.pt} />
-          </p>
-        </article>
+          <span class="ct-period font-mono">
+            <BiText en={entry.periodo.en} pt={entry.periodo.pt} />
+          </span>
+        </div>
       ))}
     </div>
 
     <div class="stack-inline font-mono">
       <span class="stack-inline-lbl"><BiText en="CORE STACK:" pt="STACK:" /></span>
-      <span>Python · FastAPI · Pydantic · Pandas · Databricks Apps &amp; SQL · Agentic AI · HITL · OpenCV / OCR · Playwright · Power BI · Linux · Docker · GitHub Actions</span>
+      <span>Python · FastAPI · Pydantic · Pandas · Databricks Apps &amp; SQL · Applied AI · HITL · OpenCV / OCR · Playwright · Power BI · Linux · Docker · GitHub Actions</span>
     </div>
-  </section>
 
-  <!-- ======================================================================
-       04 // MOSAIC (#mosaico)
-       ====================================================================== -->
-  <section id="mosaico" class="editorial-container home-section section-block">
-    <SectionHeader
-      index="04"
-      titleEn="MOSAIC"
-      titlePt="MOSAICO"
-      moreHref="/mosaico"
-      moreLabelEn="View all →"
-      moreLabelPt="Ver tudo →"
-    />
-
-    <div class="bento-grid">
-      {featuredMosaic.map((item) => (
-        <MosaicTile item={item} />
-      ))}
+    <div class="about-more-links font-mono">
+      <a href="/tese">[<BiText en="READ ENGINEERING THESIS →" pt="LER TESE DE ENGENHARIA →" />]</a>
+      <a href="/sobre">[<BiText en="FULL TIMELINE & CV →" pt="TRAJETÓRIA COMPLETA & CV →" />]</a>
     </div>
   </section>
 </BaseLayout>
@@ -213,10 +154,10 @@ import { featuredMosaic } from '../data/mosaic';
   /* Hero — Headline + Live Project Inspector side-by-side */
   .hero-section {
     padding-top: 2rem;
-    padding-bottom: 1.5rem;
+    padding-bottom: 1.25rem;
     display: flex;
     flex-direction: column;
-    gap: 2.25rem;
+    gap: 2rem;
   }
 
   .hero-top-grid {
@@ -230,7 +171,7 @@ import { featuredMosaic } from '../data/mosaic';
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 1.05rem;
+    gap: 0.95rem;
   }
 
   .hero-eyebrow {
@@ -243,7 +184,7 @@ import { featuredMosaic } from '../data/mosaic';
 
   .hero-title {
     margin: 0;
-    font-size: clamp(2.75rem, 4.8vw, 4.2rem);
+    font-size: clamp(2.65rem, 4.7vw, 4.1rem);
     font-weight: 900;
     line-height: 0.94;
     letter-spacing: 0.01em;
@@ -253,24 +194,37 @@ import { featuredMosaic } from '../data/mosaic';
 
   .hero-sub {
     margin: 0;
-    font-size: 1rem;
-    line-height: 1.58;
+    font-size: 0.98rem;
+    line-height: 1.56;
     color: var(--ink-body);
     width: 100%;
+  }
+
+  .hero-availability {
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.75rem;
+    border: 1px solid var(--line-soft);
+    background: var(--bg-panel);
+    font-size: 0.72rem;
+    line-height: 1.45;
+    color: var(--ink);
   }
 
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.7rem;
-    padding-top: 0.2rem;
+    padding-top: 0.15rem;
   }
 
   .hero-context {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
-    font-size: 0.71rem;
+    font-size: 0.7rem;
     letter-spacing: 0.07em;
     color: var(--ink-muted);
     padding-top: 0.1rem;
@@ -326,165 +280,83 @@ import { featuredMosaic } from '../data/mosaic';
 
   /* Home Sections spacing */
   .home-section {
-    padding-top: 3.5rem;
+    padding-top: 3rem;
   }
 
-  /* Thesis */
-  .thesis-headline {
-    margin: 0 0 0.65rem;
-    font-size: clamp(1.75rem, 3.1vw, 2.35rem);
-    font-weight: 800;
-    line-height: 1.0;
-    color: var(--ink);
-  }
-
-  .thesis-p {
-    margin: 0 0 2rem;
-    font-size: 1.02rem;
-    line-height: 1.65;
-    color: var(--ink-secondary);
-  }
-
-  .principles-compact {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.6rem;
-  }
-
-  .p-compact-item {
-    display: flex;
-    flex-direction: column;
-    gap: 0.45rem;
-  }
-
-  .p-code {
-    font-size: 0.72rem;
-    font-weight: 700;
-    color: var(--accent);
-  }
-
-  .p-compact-item strong {
-    display: block;
-    font-weight: 800;
-    font-size: 1.48rem;
-    line-height: 0.98;
-    color: var(--ink);
-  }
-
-  .p-compact-item p {
-    margin: 0;
-    font-size: 0.9rem;
-    line-height: 1.58;
-    color: var(--ink-secondary);
-  }
-
-  /* Fieldwork */
+  /* Projects */
   .systems-stack {
     display: flex;
     flex-direction: column;
     gap: 14px;
   }
 
-  /* About — Always-Readable Vertical Timeline */
+  /* Compact About */
   .about-bio {
-    margin: 0 0 2rem;
-    font-size: 1rem;
-    line-height: 1.68;
+    margin: 0 0 1.4rem;
+    font-size: 0.98rem;
+    line-height: 1.65;
     color: var(--ink-body);
   }
 
-  .v-timeline {
-    position: relative;
-    margin-left: 7px;
-    padding-left: 28px;
-    border-left: 2px solid var(--line-soft);
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-    margin-bottom: 1.85rem;
-  }
-
-  .v-tl-node {
-    position: relative;
-    padding: 1rem 1.15rem;
+  .compact-timeline {
     border: 1px solid var(--line-soft);
     background: var(--bg-elevated);
-    transition: border-color 0.15s ease;
+    margin-bottom: 1.4rem;
   }
 
-  .v-tl-node:hover {
-    border-color: var(--ink);
-  }
-
-  .v-tl-dot {
-    position: absolute;
-    left: -35px;
-    top: 1.35rem;
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: var(--bg);
-    border: 2px solid var(--ink);
-  }
-
-  .v-tl-node.is-current .v-tl-dot {
-    background: var(--status);
-    border-color: var(--status);
-    box-shadow: 0 0 0 3px var(--status-soft);
-  }
-
-  .v-tl-head {
+  .ct-row {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
     gap: 1rem;
     flex-wrap: wrap;
-    margin-bottom: 0.55rem;
+    padding: 0.85rem 1.1rem;
   }
 
-  .v-tl-titles {
+  .ct-row + .ct-row {
+    border-top: 1px solid var(--line-soft);
+  }
+
+  .ct-row.is-current {
+    border-left: 3px solid var(--status);
+  }
+
+  .ct-main {
     display: flex;
     flex-direction: column;
-    gap: 0.22rem;
+    gap: 0.18rem;
   }
 
-  .v-tl-role {
-    font-size: 1.55rem;
+  .ct-role {
+    font-size: 1.35rem;
     font-weight: 800;
     line-height: 1;
     color: var(--ink);
   }
 
-  .v-tl-org {
-    font-size: 0.72rem;
+  .ct-org {
+    font-size: 0.71rem;
     color: var(--ink-muted);
-    line-height: 1.45;
+    line-height: 1.4;
   }
 
-  .v-tl-period {
-    font-size: 0.72rem;
+  .ct-period {
+    font-size: 0.7rem;
     font-weight: 600;
     color: var(--ink-secondary);
     flex-shrink: 0;
   }
 
-  .v-tl-node.is-current .v-tl-period {
+  .ct-row.is-current .ct-period {
     color: var(--status);
   }
 
-  .v-tl-summary {
-    margin: 0;
-    font-size: 0.93rem;
-    line-height: 1.6;
-    color: var(--ink-body);
-  }
-
   .stack-inline {
-    padding-top: 1.1rem;
+    padding-top: 1rem;
     border-top: 1px solid var(--line-soft);
-    font-size: 0.76rem;
+    font-size: 0.75rem;
     color: var(--ink-secondary);
-    line-height: 1.65;
+    line-height: 1.62;
   }
 
   .stack-inline-lbl {
@@ -493,18 +365,28 @@ import { featuredMosaic } from '../data/mosaic';
     margin-right: 0.5rem;
   }
 
-  /* Mosaic Bento */
-  .bento-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-auto-flow: dense;
-    gap: 14px;
+  .about-more-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.15rem;
+    margin-top: 1.1rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+  }
+
+  .about-more-links a {
+    color: var(--ink);
+    transition: color 0.15s ease;
+  }
+
+  .about-more-links a:hover {
+    color: var(--accent);
   }
 
   @media (max-width: 980px) {
     .hero-top-grid {
       grid-template-columns: 1fr;
-      gap: 1.85rem;
+      gap: 1.65rem;
     }
 
     .impact-strip {
@@ -518,23 +400,16 @@ import { featuredMosaic } from '../data/mosaic';
     .impact-cell:nth-child(n + 3) {
       border-top: 1px solid var(--ink);
     }
-
-    .principles-compact {
-      grid-template-columns: 1fr;
-    }
-
-    .bento-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
   }
 
   @media (max-width: 640px) {
     .hero-section {
-      padding-top: 1.5rem;
+      padding-top: 1.35rem;
+      gap: 1.5rem;
     }
 
-    .bento-grid {
-      grid-template-columns: 1fr;
+    .home-section {
+      padding-top: 2.35rem;
     }
   }
 </style>

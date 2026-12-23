@@ -98,12 +98,12 @@ export const thesis = {
     {
       valor: { en: '1 → 1000s', pt: '1 → milhares' },
       rotulo: { en: 'Bulk CNPJ Lookups', pt: 'Consultas em Lote' },
-      detalhe: { en: 'AB InBev (BEES) · Daily Use', pt: 'AB InBev (BEES) · Uso Diário' },
+      detalhe: { en: 'Enterprise B2B · Daily Use', pt: 'Operação B2B · Uso Diário' },
     },
     {
       valor: { en: '~40h / mo', pt: '~40h / mês' },
       rotulo: { en: 'Team Hours Saved', pt: 'Horas Salvas (Equipe)' },
-      detalhe: { en: 'Enel · Playwright', pt: 'Enel · Playwright' },
+      detalhe: { en: 'Energy Utility · Playwright', pt: 'Setor Elétrico · Playwright' },
     },
     {
       valor: { en: '4 in 16m', pt: '4 em 16m' },
@@ -114,8 +114,8 @@ export const thesis = {
 
   manifestoParagraphs: [
     {
-      en: 'Working directly with operations teams at AB InBev (BEES), Enel, and Sirtec taught me a simple rule: teams adopt tools they can trust. A single silent error in a billing spreadsheet or ERP upload is enough for everyone to go back to doing it by hand.',
-      pt: 'Trabalhando próximo à operação na AB InBev (BEES), Enel e Sirtec, aprendi algo simples: as pessoas só adotam ferramentas em que confiam. Basta um único erro silencioso em uma planilha financeira ou carga de sistema para o time voltar a fazer tudo manualmente.',
+      en: 'Working directly with operations teams at NTT DATA (global B2B and energy utility clients) and Sirtec taught me a simple rule: teams adopt tools they can trust. A single silent error in a billing spreadsheet or ERP upload is enough for everyone to go back to doing it by hand.',
+      pt: 'Trabalhando próximo à operação na NTT DATA (clientes corporativos de B2B e energia) e na Sirtec, aprendi algo simples: as pessoas só adotam ferramentas em que confiam. Basta um único erro silencioso em uma planilha financeira ou carga de sistema para o time voltar a fazer tudo manualmente.',
     },
     {
       en: 'That is why I design systems with clear boundaries. First, solve everything that can be solved with clean SQL, scripts, or browser automation — no AI needed. When unstructured data genuinely requires AI, isolate the model to reading and extracting, and let tested code validate, route, and ask a human whenever something looks off.',

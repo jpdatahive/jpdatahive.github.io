@@ -3,25 +3,28 @@ import type { ProjectItem } from './types';
 /**
  * MODULAR PROJECTS REGISTRY — Production Client Cases + Open-Source Benchmarks
  *
- * - `origem: 'production'`  -> Real enterprise deliveries (NDA-safe architecture & verified operational metrics).
+ * - `origem: 'production'`  -> Real enterprise deliveries (anonymized client details & generalized architecture).
  * - `origem: 'benchmark'`   -> Open-source reference systems backed by executable Python code & automated tests.
  */
 export const projects: ProjectItem[] = [
   // =========================================================================
-  // PRODUCTION CLIENT WORK (REAL DELIVERIES — NDA-SAFE)
+  // PRODUCTION CLIENT WORK (REAL DELIVERIES — ANONYMIZED)
   // =========================================================================
   {
     id: 'PROD.01',
-    slug: 'bees-self-service-databricks-app',
+    slug: 'self-service-databricks-app',
     origem: 'production',
-    cliente: 'AB InBev (BEES) via NTT Data',
+    cliente: {
+      en: 'Global B2B Client · via NTT DATA',
+      pt: 'Cliente Global B2B · via NTT DATA',
+    },
     titulo: {
-      en: 'Beekeeper — Self-Service Operations App',
-      pt: 'Beekeeper — App Operacional Self-Service',
+      en: 'Self-Service Operations App (Databricks)',
+      pt: 'App Operacional Self-Service (Databricks)',
     },
     destaque_home: true,
     ano: '2026',
-    domain: { en: 'Retail Ops / Databricks', pt: 'Operações / Databricks' },
+    domain: { en: 'B2B Ops / Databricks', pt: 'Operações B2B / Databricks' },
     signal: 'green',
     status: { en: 'PRODUCTION · DAILY USE', pt: 'PRODUÇÃO · USO DIÁRIO' },
     trilha: 'production',
@@ -32,8 +35,8 @@ export const projects: ProjectItem[] = [
       pt: 'App web em Databricks Apps usado por 10 analistas de suporte para consultar lojas em lote, cruzar contratos entre distribuidoras, exportar bases por usuário e pesquisar o catálogo de produtos — substituindo consultas manuais feitas uma a uma.',
     },
     arquitetura: {
-      en: 'I built Beekeeper as a FastAPI web app running directly on Databricks Apps over Unity Catalog SQL, organized into four self-service tools: (1) bulk CNPJ lookup that normalizes input, flags registered vs. missing stores, and exports a ready-to-upload file with store code, user, distributor, and action; (2) contract intersection across 2+ selected distributors; (3) full CNPJ export by user ID in XLSX or CSV; and (4) online product catalog search by SKU, description, or EAN.',
-      pt: 'Criei o Beekeeper em FastAPI rodando direto no Databricks Apps sobre consultas SQL no Unity Catalog, reunindo quatro ferramentas em um só lugar: (1) consulta em massa de CNPJs — já normalizados, indicando quais estão ou não cadastrados e gerando o arquivo pronto para subir na plataforma (código da loja, usuário, distribuidora e ação); (2) interseção de contratos entre 2 ou mais distribuidoras; (3) exportação em XLSX/CSV de todos os CNPJs ligados a um ID de usuário; e (4) catálogo online pesquisável por SKU, descrição ou EAN.',
+      en: 'I built this internal FastAPI web app running directly on Databricks Apps over Unity Catalog SQL, organized into four self-service tools: (1) bulk CNPJ lookup that normalizes input, flags registered vs. missing stores, and exports a ready-to-upload file with store code, user, distributor, and action; (2) contract intersection across 2+ selected distributors; (3) full CNPJ export by user ID in XLSX or CSV; and (4) online product catalog search by SKU, description, or EAN.',
+      pt: 'Criei esta aplicação interna em FastAPI rodando direto no Databricks Apps sobre consultas SQL no Unity Catalog, reunindo quatro ferramentas em um só lugar: (1) consulta em massa de CNPJs — já normalizados, indicando quais estão ou não cadastrados e gerando o arquivo pronto para subir na plataforma (código da loja, usuário, distribuidora e ação); (2) interseção de contratos entre 2 ou mais distribuidoras; (3) exportação em XLSX/CSV de todos os CNPJs ligados a um ID de usuário; e (4) catálogo online pesquisável por SKU, descrição ou EAN.',
     },
     metrica: {
       en: '1-by-1 → thousands at once · 4 self-service modules · 10 support analysts.',
@@ -49,7 +52,7 @@ export const projects: ProjectItem[] = [
     metrica_val_2: { en: '10 analysts', pt: '10 analistas' },
     links: {
       codigo_nda: true,
-      estudo_ou_demo: '/projetos/bees-self-service-databricks-app',
+      estudo_ou_demo: '/projetos/self-service-databricks-app',
     },
     estudo: {
       contexto: {
@@ -70,7 +73,7 @@ export const projects: ProjectItem[] = [
           pt: 'Interseção de contratos entre 2 ou mais distribuidoras selecionadas e busca no catálogo online por SKU, descrição ou EAN.',
         },
       ],
-      diagrama_ascii: `[10 Support Analysts · Beekeeper UI (4 Modules)]
+      diagrama_ascii: `[10 Support Analysts · Self-Service Ops UI (4 Modules)]
    ├── 1. Bulk CNPJ Lookup (auto-normalize + registered/missing check)
    ├── 2. Multi-Distributor Contract Intersection (2+ vendors × CNPJs)
    ├── 3. User ID → Full Linked CNPJ Base Export (XLSX / CSV)
@@ -82,17 +85,17 @@ export const projects: ProjectItem[] = [
                          ▼
    [Ready-to-Upload File (Store Code, User, Distributor, Action)]`,
       diagrama_svg: {
-        light: '/assets/projects/bees-databricks-app-architecture-light.svg',
-        dark: '/assets/projects/bees-databricks-app-architecture-dark.svg',
-        ptLight: '/assets/projects/bees-databricks-app-architecture-pt-light.svg',
-        ptDark: '/assets/projects/bees-databricks-app-architecture-pt-dark.svg',
+        light: '/assets/projects/databricks-ops-app-architecture-light.svg',
+        dark: '/assets/projects/databricks-ops-app-architecture-dark.svg',
+        ptLight: '/assets/projects/databricks-ops-app-architecture-pt-light.svg',
+        ptDark: '/assets/projects/databricks-ops-app-architecture-pt-dark.svg',
         alt: {
-          en: 'NDA-safe architecture diagram of Beekeeper: 4-module Databricks App for bulk CNPJ lookups, multi-distributor contract intersection, user-to-CNPJ exports, and product catalog search.',
-          pt: 'Diagrama de arquitetura sanitizado sob NDA do Beekeeper: Databricks App em 4 módulos para consultas em lote de CNPJ, interseção de contratos, exportação por usuário e catálogo de produtos.',
+          en: 'Generalized architecture diagram of the 4-module Databricks App for bulk CNPJ lookups, multi-distributor contract intersection, user-to-CNPJ exports, and product catalog search.',
+          pt: 'Diagrama de arquitetura generalizada do Databricks App em 4 módulos para consultas em lote de CNPJ, interseção de contratos, exportação por usuário e catálogo de produtos.',
         },
         caption: {
-          en: 'Beekeeper Architecture (NDA-Safe) — 4 Self-Service Modules → FastAPI + Databricks SQL → Platform Upload & XLSX/CSV',
-          pt: 'Arquitetura do Beekeeper (NDA-Safe) — 4 Módulos Self-Service → FastAPI + Databricks SQL → Arquivo de Carga & XLSX/CSV',
+          en: 'Generalized Architecture — 4 Self-Service Modules → FastAPI + Databricks SQL → Platform Upload & XLSX/CSV',
+          pt: 'Arquitetura Generalizada — 4 Módulos Self-Service → FastAPI + Databricks SQL → Arquivo de Carga & XLSX/CSV',
         },
       },
       resultados: [
@@ -107,8 +110,8 @@ export const projects: ProjectItem[] = [
           pt: 'Uso diário em produção por uma equipe de 10 analistas de suporte executando consultas em massa, cruzamento de contratos, exportações por usuário e buscas no catálogo.',
         },
         dataset: {
-          en: 'Live Unity Catalog tables (schemas anonymized under client NDA).',
-          pt: 'Tabelas reais no Unity Catalog (schemas sanitizados sob NDA do cliente).',
+          en: 'Internal Unity Catalog tables (client identity, tool name, and schemas omitted for confidentiality).',
+          pt: 'Tabelas internas no Unity Catalog (identidade do cliente, nome da ferramenta e schemas omitidos por confidencialidade).',
         },
         trade_offs: [
           {
@@ -219,12 +222,12 @@ export const projects: ProjectItem[] = [
         ptLight: '/assets/projects/sirtec-ocr-audit-architecture-pt-light.svg',
         ptDark: '/assets/projects/sirtec-ocr-audit-architecture-pt-dark.svg',
         alt: {
-          en: 'NDA-safe architecture diagram of the Sirtec Field Photo OCR Audit pipeline normalizing 2,000+ pruned-tree photos and extracting watermark measurements to Excel and an indexed evidence repository.',
-          pt: 'Diagrama de arquitetura sanitizado sob NDA da auditoria OCR na Sirtec normalizando mais de 2.000 fotos de árvores podadas e extraindo medições para Excel e repositório de evidências.',
+          en: 'Generalized architecture diagram of the Sirtec Field Photo OCR Audit pipeline normalizing 2,000+ pruned-tree photos and extracting watermark measurements to Excel and an indexed evidence repository.',
+          pt: 'Diagrama de arquitetura generalizada da auditoria OCR na Sirtec normalizando mais de 2.000 fotos de árvores podadas e extraindo medições para Excel e repositório de evidências.',
         },
         caption: {
-          en: 'Architecture (NDA-Safe) — 2,000+ Pruned-Tree Photos → OpenCV (Negative/B&W) → PyTesseract to Excel → Evidence Repo (~R$ 200k)',
-          pt: 'Arquitetura (NDA-Safe) — 2.000+ Fotos de Poda → OpenCV (Negativo/P&B) → PyTesseract para Excel → Repositório de Evidências (~R$ 200 mil)',
+          en: 'Generalized Architecture — 2,000+ Pruned-Tree Photos → OpenCV (Negative/B&W) → PyTesseract to Excel → Evidence Repo (~R$ 200k)',
+          pt: 'Arquitetura Generalizada — 2.000+ Fotos de Poda → OpenCV (Negativo/P&B) → PyTesseract para Excel → Repositório de Evidências (~R$ 200 mil)',
         },
       },
       resultados: [
@@ -268,9 +271,12 @@ export const projects: ProjectItem[] = [
   },
   {
     id: 'PROD.03',
-    slug: 'enel-portal-automation-suite',
+    slug: 'portal-automation-suite',
     origem: 'production',
-    cliente: 'Enel via NTT Data',
+    cliente: {
+      en: 'Energy Utility Client · via NTT DATA',
+      pt: 'Concessionária de Energia · via NTT DATA',
+    },
     titulo: {
       en: 'Corporate Portal Automations & BI Dashboards',
       pt: 'Automações de Portais Corporativos & Dashboards BI',
@@ -305,7 +311,7 @@ export const projects: ProjectItem[] = [
     metrica_val_2: { en: '3+ flows', pt: '3+ fluxos' },
     links: {
       codigo_nda: true,
-      estudo_ou_demo: '/projetos/enel-portal-automation-suite',
+      estudo_ou_demo: '/projetos/portal-automation-suite',
     },
     estudo: {
       contexto: {
@@ -336,17 +342,17 @@ export const projects: ProjectItem[] = [
            ▼
    [Power BI Management Dashboards (~40h/mo)]`,
       diagrama_svg: {
-        light: '/assets/projects/enel-portal-automation-architecture-light.svg',
-        dark: '/assets/projects/enel-portal-automation-architecture-dark.svg',
-        ptLight: '/assets/projects/enel-portal-automation-architecture-pt-light.svg',
-        ptDark: '/assets/projects/enel-portal-automation-architecture-pt-dark.svg',
+        light: '/assets/projects/portal-automation-architecture-light.svg',
+        dark: '/assets/projects/portal-automation-architecture-dark.svg',
+        ptLight: '/assets/projects/portal-automation-architecture-pt-light.svg',
+        ptDark: '/assets/projects/portal-automation-architecture-pt-dark.svg',
         alt: {
-          en: 'NDA-safe architecture diagram of 3+ headless Python and Playwright automations executing status updates and evidence uploads from structured spreadsheets.',
-          pt: 'Diagrama de arquitetura sanitizado sob NDA das 3+ automações em Python e Playwright headless executando alterações de status e uploads de evidências a partir de planilhas.',
+          en: 'Generalized architecture diagram of 3+ headless Python and Playwright automations executing status updates and evidence uploads from structured spreadsheets.',
+          pt: 'Diagrama de arquitetura generalizada das 3+ automações em Python e Playwright headless executando alterações de status e uploads de evidências a partir de planilhas.',
         },
         caption: {
-          en: 'Architecture (NDA-Safe) — Structured Spreadsheet → 3+ Headless Playwright Flows → Portal Updates, Per-Row Logs & Power BI',
-          pt: 'Arquitetura (NDA-Safe) — Planilha Estruturada → 3+ Fluxos Playwright Headless → Atualização em Portais, Logs & Power BI',
+          en: 'Generalized Architecture — Structured Spreadsheet → 3+ Headless Playwright Flows → Portal Updates, Per-Row Logs & Power BI',
+          pt: 'Arquitetura Generalizada — Planilha Estruturada → 3+ Fluxos Playwright Headless → Atualização em Portais, Logs & Power BI',
         },
       },
       resultados: [
@@ -413,17 +419,17 @@ export const projects: ProjectItem[] = [
       pt: 'Construído em Python, FastAPI, HTMX e SQLite. O LLM extrai os dados brutos do PDF; em seguida, o código determinístico normaliza campos, converte caixas em unidades, valida CNPJs, cruza com planilhas de fornecedores/SKUs e bloqueia duplicidades. Documentos corretos são aprovados; qualquer divergência cai em uma tela de revisão humana lado a lado antes de gerar lotes ERP imutáveis (CSV/XLSX).',
     },
     metrica: {
-      en: 'CI Test Suite (16 golden cases, 72 pytest tests): 100% routing accuracy · 0% false auto-approvals.',
-      pt: 'Testes automáticos no CI (16 casos de referência, 72 testes pytest): 100% de acerto no roteamento · 0% de aprovação automática indevida.',
+      en: '72 pytest tests + 16/16 synthetic eval cases (offline, no live LLM call) · 0% false auto-approvals.',
+      pt: '72 testes pytest + 16/16 casos de avaliação sintéticos (amostra sintética, sem chamada real a LLM) · 0% de aprovação automática indevida.',
     },
     metrica_destaque: {
-      en: '0.0% FALSE APPROVE · 16/16 CI TESTS',
-      pt: '0,0% APROVAÇÃO INDEVIDA · 16/16 TESTES CI',
+      en: '0.0% FALSE APPROVE · 72 PYTEST · 16/16 SYNTHETIC EVALS (OFFLINE)',
+      pt: '0,0% APROVAÇÃO INDEVIDA · 72 PYTEST · 16/16 EVALS SINTÉTICOS (OFFLINE)',
     },
     metrica_label_1: { en: 'False Auto-Approve', pt: 'Aprovação Indevida' },
     metrica_val_1: '0.0%',
-    metrica_label_2: { en: 'CI Tests (N=16)', pt: 'Testes CI (N=16)' },
-    metrica_val_2: { en: '100.0%', pt: '100,0%' },
+    metrica_label_2: { en: 'Synthetic Sample · No Live LLM', pt: 'Amostra Sintética · Sem LLM Real' },
+    metrica_val_2: { en: '16 evals · 72 tests', pt: '16 evals · 72 testes' },
     links: {
       github: 'https://github.com/jpdatahive/agentic-doc-triage',
       estudo_ou_demo: '/projetos/agentic-doc-triage',
@@ -493,14 +499,14 @@ export const projects: ProjectItem[] = [
       },
       resultados: [
         { valor: { en: '0.0%', pt: '0,0%' }, rotulo: { en: 'False Auto-Approve', pt: 'Aprovação Indevida' } },
-        { valor: '16 / 16', rotulo: { en: 'Reference Cases Passed', pt: 'Casos de Referência OK' } },
-        { valor: '72', rotulo: { en: 'Pytest Automated Tests', pt: 'Testes Pytest' } },
+        { valor: '16 / 16', rotulo: { en: 'Eval Cases (Synthetic · No Live LLM)', pt: 'Casos Eval (Sintético · Sem LLM Real)' } },
+        { valor: '72', rotulo: { en: 'Pytest Automated Tests', pt: 'Testes Automatizados Pytest' } },
         { valor: 'max=1', rotulo: { en: 'Retry Limit', pt: 'Limite de Retentativa' } },
       ],
       metodologia_eval: {
         amostra: {
-          en: 'CI runs 72 pytest tests and 16 golden cases on every push (12 structured PDFs, 2 messy PDFs via recorded cassettes, 1 retry recovery case, and 1 math-hallucination trap), plus an optional live LLM suite.',
-          pt: 'O CI roda 72 testes pytest e 16 casos de referência a cada push (12 PDFs estruturados, 2 PDFs desestruturados via cassetes gravados, 1 caso de recuperação em retry e 1 armadilha de erro de conta), além de uma suíte opcional com LLMs ao vivo.',
+          en: 'CI runs 72 pytest tests and 16 synthetic evaluation cases on every push with no live LLM calls (12 structured PDFs, 2 messy PDFs via recorded cassettes, 1 retry recovery case, and 1 math-hallucination trap), plus an optional live LLM suite.',
+          pt: 'O CI roda 72 testes pytest e 16 casos sintéticos de avaliação a cada push, sem chamada real a LLM (12 PDFs estruturados, 2 PDFs desestruturados via cassetes gravados, 1 caso de recuperação em retry e 1 armadilha de erro de conta), além de uma suíte opcional com LLMs ao vivo.',
         },
         dataset: {
           en: 'Reproducible test suite with 12 vendors, 36 SKUs, 12 structured PDFs, and 4 messy unstructured PDFs.',

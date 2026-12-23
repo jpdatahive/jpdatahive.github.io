@@ -69,8 +69,10 @@ const hasAiBoundary = Boolean(project.estudo.fronteira_ia && project.estudo.fron
 
     {project.cliente && (
       <p class="study-client font-mono">
-        <BiText en="CLIENT / ENVIRONMENT:" pt="CLIENTE / AMBIENTE:" />{' '}
-        <strong>{project.cliente}</strong>
+        <BiText en="ENVIRONMENT:" pt="AMBIENTE:" />{' '}
+        <strong>
+          {typeof project.cliente === 'string' ? project.cliente : <BiText en={project.cliente.en} pt={project.cliente.pt} />}
+        </strong>
       </p>
     )}
 
@@ -82,8 +84,8 @@ const hasAiBoundary = Boolean(project.estudo.fronteira_ia && project.estudo.fron
       {project.links.codigo_nda ? (
         <span class="nda-badge font-mono">
           <BiText
-            en="PRIVATE CLIENT CODE (NDA-SAFE ARCHITECTURE)"
-            pt="CÓDIGO PRIVADO SOB NDA (ARQUITETURA SANITIZADA)"
+            en="PRIVATE CODE · ANONYMIZED ARCHITECTURE"
+            pt="CÓDIGO PRIVADO · ARQUITETURA ANONIMIZADA"
           />
         </span>
       ) : project.links.github ? (

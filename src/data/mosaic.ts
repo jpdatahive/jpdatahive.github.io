@@ -182,8 +182,8 @@ export const mosaicItems: MosaicItem[] = [
       pt: 'Testes Automáticos de IA',
     },
     legenda: {
-      en: 'CI checks ensuring 0% false auto-approval across 16 reference cases.',
-      pt: 'CI garantindo 0% de aprovação automática indevida em 16 casos de referência.',
+      en: 'CI running 72 pytest tests + 16 synthetic eval cases (offline, no live LLM call) with 0% false auto-approval.',
+      pt: 'CI rodando 72 testes pytest + 16 casos de avaliação sintéticos (sem chamada real a LLM) com 0% de aprovação indevida.',
     },
     categoria: 'visual-data',
     categoria_label: { en: 'VISUAL / DATA', pt: 'VISUAL / DADOS' },

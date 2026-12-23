@@ -12,7 +12,10 @@ export const profile = {
     en: 'Applied AI · Automation · Data Apps',
     pt: 'IA Aplicada · Automação · Aplicações de Dados',
   } as LocalizedText,
-  clientsStrip: 'AB INBEV (BEES) · ENEL · SIRTEC',
+  clientsStrip: {
+    en: 'NTT DATA · SIRTEC · ENTERPRISE B2B & ENERGY OPS',
+    pt: 'NTT DATA · SIRTEC · OPERAÇÕES B2B E ENERGIA',
+  } as LocalizedText,
 
   portrait: {
     /** Coloque sua foto editorial em public/assets/portrait.jpg e mude disponivel para true */
@@ -37,6 +40,10 @@ export const profile = {
       en: 'I build tools that support, billing, and field teams use every day, using AI only where it does better than a rule.',
       pt: 'Desenvolvo ferramentas que equipes de suporte, faturamento e campo usam todos os dias, com IA apenas onde ela resolve melhor que uma regra.',
     } as LocalizedText,
+    availability: {
+      en: 'Open to remote roles in Backend, Applied AI, or Forward Deployed Engineering (FDE).',
+      pt: 'Aberto a vagas remotas de Backend, IA Aplicada ou Forward Deployed Engineering (FDE).',
+    } as LocalizedText,
   },
 
   contacts: {
@@ -51,8 +58,8 @@ export const profile = {
 
   about: {
     shortBio: {
-      en: 'I build tools for operations teams: automations, data apps, and AI workflows that remove manual, repetitive work. I currently do this at NTT DATA for AB InBev (BEES), and previously for Enel. I came into tech from the operations side: an automated audit I built as a planning assistant recovered R$ 200k and moved me into the Innovation team.',
-      pt: 'Desenvolvo ferramentas para equipes operacionais: automações, aplicações de dados e fluxos com IA que eliminam trabalho manual e repetitivo. Hoje faço isso na NTT DATA, para a operação da AB InBev (BEES); antes, para a Enel. Cheguei à tecnologia pela própria operação: uma auditoria automatizada que criei como assistente de PCP recuperou R$ 200 mil e me levou para a área de Inovação.',
+      en: 'I build tools for operations teams: automations, data apps, and AI workflows that remove manual, repetitive work. I currently do this at NTT DATA for enterprise B2B and energy utility clients. I came into tech from operations: an automated audit I built as a planning assistant at Sirtec recovered ~R$ 200k and moved me into the Innovation team.',
+      pt: 'Desenvolvo ferramentas para equipes operacionais: automações, aplicações de dados e fluxos com IA que eliminam trabalho manual e repetitivo. Hoje faço isso na NTT DATA para clientes corporativos de operações B2B e do setor elétrico. Cheguei à tecnologia pela própria operação: uma auditoria automatizada que criei como assistente de PCP na Sirtec recuperou ~R$ 200 mil e me levou para a área de Inovação.',
     } as LocalizedText,
     fullBio: [
       {
@@ -60,8 +67,8 @@ export const profile = {
         pt: 'Minha carreira em tecnologia começou fora da TI. Em 2023, como assistente de Planejamento e Controle na Sirtec, prestadora de serviços do setor elétrico, desenvolvi por iniciativa própria uma auditoria automatizada de mais de 2.000 fotos de campo, que recuperou cerca de R$ 200 mil em faturamento. O resultado me levou para a área de Inovação, com quatro promoções em 16 meses.',
       },
       {
-        en: "Since 2025 I've been at NTT DATA, building automations, data apps, and AI workflows for teams at Enel and, currently, AB InBev (BEES). I'm completing a degree in Software Engineering after previous undergraduate studies in Electrical Engineering, and I work remotely from Caculé, Brazil, in English (C2) and Portuguese.",
-        pt: 'Desde 2025 estou na NTT DATA, onde desenvolvo automações, aplicações de dados e fluxos com IA para as equipes da Enel e, hoje, da AB InBev (BEES). Curso Engenharia de Software, após graduação incompleta em Engenharia Elétrica, e trabalho remotamente de Caculé (BA), em português e inglês (C2).',
+        en: "Since 2025 I've been at NTT DATA, building automations, data apps, and AI workflows for enterprise energy utility and global B2B operations clients. I'm completing a degree in Software Engineering after previous undergraduate studies in Electrical Engineering, and I work remotely from Caculé, Brazil, in English (C2) and Portuguese.",
+        pt: 'Desde 2025 estou na NTT DATA, onde desenvolvo automações, aplicações de dados e fluxos com IA para operações corporativas do setor elétrico e de um cliente global B2B. Curso Engenharia de Software, após graduação incompleta em Engenharia Elétrica, e trabalho remotamente de Caculé (BA), em português e inglês (C2).',
       },
     ] as LocalizedText[],
   },
@@ -75,19 +82,19 @@ export const profile = {
         pt: 'Rising Software Engineer',
       },
       escopo: {
-        en: 'Assigned to AB InBev (BEES) as Support Analyst',
-        pt: 'Alocado na AB InBev (BEES) como Analista de Suporte',
+        en: 'Allocated to enterprise B2B support operations',
+        pt: 'Alocado em operações de suporte B2B',
       },
       organizacao: 'NTT DATA',
       local: { en: 'Remote', pt: 'Remoto' },
       resumo: {
-        en: 'Supporting the AB InBev (BEES) operation: built internal Databricks Apps tools (Beekeeper) for 10 analysts and daily AI document-to-spreadsheet workflows.',
-        pt: 'Atuação junto à operação da AB InBev (BEES): desenvolvimento de ferramentas internas em Databricks Apps (Beekeeper) para 10 analistas e fluxos diários com IA.',
+        en: 'Building internal Databricks Apps tools (4 self-service modules for 10 analysts) and daily AI document-to-spreadsheet workflows for a global B2B operations client.',
+        pt: 'Desenvolvimento de aplicação interna em Databricks Apps (4 módulos self-service para 10 analistas) e fluxos diários com IA para um cliente global de operações B2B.',
       },
       destaques: [
         {
-          en: 'Built Beekeeper on Databricks Apps (FastAPI + Databricks SQL) for 10 support analysts — replacing 1-by-1 CNPJ lookups with bulk lookup + ready-to-upload files, multi-distributor contract intersection, user-to-CNPJ exports, and SKU/EAN/description catalog search.',
-          pt: 'Construção do Beekeeper em Databricks Apps (FastAPI + Databricks SQL) para 10 analistas de suporte — substituindo consultas 1 a 1 de CNPJ por consulta em lote com arquivo pronto de carga, interseção de contratos entre distribuidoras, exportação por usuário e catálogo por SKU/EAN/descrição.',
+          en: 'Built an internal 4-module Databricks App (FastAPI + Databricks SQL) for 10 support analysts — replacing 1-by-1 CNPJ lookups with bulk runs + ready-to-upload files, multi-distributor contract intersection, user-to-CNPJ exports, and SKU/EAN/description catalog search.',
+          pt: 'Construção de aplicação interna em 4 módulos no Databricks Apps (FastAPI + Databricks SQL) para 10 analistas de suporte — substituindo consultas 1 a 1 de CNPJ por execuções em lote com arquivo pronto de carga, interseção de contratos entre distribuidoras, exportação por usuário e catálogo por SKU/EAN/descrição.',
         },
         {
           en: 'Built daily AI workflows turning unstructured PDFs and images into standardized, validated spreadsheets.',
@@ -98,24 +105,24 @@ export const profile = {
           pt: 'Atuação ponta a ponta do entendimento do gargalo operacional até a estabilidade em produção (Python, Databricks SQL, Git, CI/CD).',
         },
       ],
-      estudo_slug: 'bees-self-service-databricks-app',
+      estudo_slug: 'self-service-databricks-app',
       destaque_home: true,
     },
     {
       periodo: { en: 'JAN 2025 – APR 2026', pt: 'JAN 2025 – ABR 2026' },
       cargo: {
-        en: 'Process Technician',
-        pt: 'Process Technician',
+        en: 'Data & Automation Analyst (Process Technician)',
+        pt: 'Analista de Dados e Automação (Process Technician)',
       },
       escopo: {
-        en: 'Assigned to Enel as Data Analyst',
-        pt: 'Alocado na Enel como Analista de Dados',
+        en: 'Allocated to energy utility operations',
+        pt: 'Alocado em operações do setor elétrico',
       },
       organizacao: 'NTT DATA',
       local: { en: 'Remote', pt: 'Remoto' },
       resumo: {
-        en: 'Data analysis and portal automation for Enel operations: 3+ daily Playwright workflows (~40h/month saved for the team) and Power BI KPI dashboards.',
-        pt: 'Análise de dados e automação de rotinas para a operação da Enel: 3+ fluxos diários em Playwright (~40h/mês salvas para a equipe) e painéis de KPIs em Power BI.',
+        en: 'Data analysis and portal automation for an energy utility client: 3+ daily Playwright workflows (~40h/month saved for the team) and Power BI KPI dashboards.',
+        pt: 'Análise de dados e automação de rotinas para uma concessionária de energia: 3+ fluxos diários em Playwright (~40h/mês salvas para a equipe) e painéis de KPIs em Power BI.',
       },
       destaques: [
         {
@@ -127,7 +134,7 @@ export const profile = {
           pt: 'Construção e manutenção de painéis em Power BI e Excel centralizando indicadores para acompanhamento gerencial.',
         },
       ],
-      estudo_slug: 'enel-portal-automation-suite',
+      estudo_slug: 'portal-automation-suite',
       destaque_home: true,
     },
     {

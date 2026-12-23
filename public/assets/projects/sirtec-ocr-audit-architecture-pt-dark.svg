@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 680" role="img" aria-labelledby="diagram-title diagram-desc">
   <title id="diagram-title">PROD.02 — Auditoria OCR de Faturamento em Campo (2.000+ Fotos)</title>
-  <desc id="diagram-desc">NDA-safe production architecture for Sirtec: OpenCV normalization (negative, B&amp;W) and local PyTesseract OCR over 2,000+ pruned-tree photos with operator measurement watermarks, exported to Excel for billing recalculation and linked to an indexed evidence repository (~R$ 200k).</desc>
+  <desc id="diagram-desc">Generalized production architecture for Sirtec: OpenCV normalization (negative, B&amp;W) and local PyTesseract OCR over 2,000+ pruned-tree photos with operator measurement watermarks, exported to Excel for billing recalculation and linked to an indexed evidence repository (~R$ 200k).</desc>
 
   <defs>
     <style>
@@ -61,7 +61,7 @@
     <text x="44" y="55" class="title-display">PROD.02 // AUDITORIA OCR DE CAMPO (~R$ 200 MIL)</text>
     <text x="44" y="77" class="sub-mono">SIRTEC SISTEMAS ELÉTRICOS · 2.000+ FOTOS DE PODA · OPENCV (NEG/P&amp;B) -&gt; EXCEL -&gt; REPO EVIDÊNCIAS</text>
     <rect x="1084" y="39" width="312" height="32" rx="3" class="badge-box" />
-    <text x="1240" y="60" text-anchor="middle" class="edge-label">[ NDA-SAFE // AUDITADO ]</text>
+    <text x="1240" y="60" text-anchor="middle" class="edge-label">[ GENERALIZADO // AUDITADO ]</text>
   </g>
 
   <g id="layer-groups">

@@ -18,7 +18,7 @@ export interface ProjectMethodology {
 export interface ProjectMediaPlaceholder {
   titulo: LocalizedText;
   instrucao: LocalizedText;
-  /** Caminho esperado em public/, ex.: '/assets/projects/bees-app.png' (usado como EN Light quando houver variantes) */
+  /** Caminho esperado em public/, ex.: '/assets/projects/ops-app.png' (usado como EN Light quando houver variantes) */
   asset_path: string;
   /** Variante dark EN opcional */
   asset_path_dark?: string;
@@ -64,7 +64,7 @@ export interface ProjectItem {
   id: string;
   slug: string;
   origem: 'production' | 'benchmark';
-  cliente?: string;
+  cliente?: string | LocalizedText;
   titulo: LocalizedText;
   destaque_home: boolean;
   ano: string;

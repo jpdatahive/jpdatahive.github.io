@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 680" role="img" aria-labelledby="diagram-title diagram-desc">
   <title id="diagram-title">PROD.03 — Corporate Web Portal Automation Suite (3+ Headless Playwright Flows)</title>
-  <desc id="diagram-desc">NDA-safe production architecture for Enel: 3+ daily headless Python and Playwright automations reading structured spreadsheets to execute status updates and evidence uploads across corporate portals, saving ~40h/month alongside Power BI dashboards.</desc>
+  <desc id="diagram-desc">Generalized production architecture for an energy utility client via NTT DATA: 3+ daily headless Python and Playwright automations reading structured spreadsheets to execute status updates and evidence uploads across corporate portals, saving ~40h/month alongside Power BI dashboards.</desc>
 
   <defs>
     <style>
@@ -59,7 +59,7 @@
   <g id="header">
     <rect x="20" y="20" width="1400" height="72" class="topbar" />
     <text x="44" y="55" class="title-display">PROD.03 // 3+ HEADLESS PLAYWRIGHT PORTAL AUTOMATIONS</text>
-    <text x="44" y="77" class="sub-mono">ENEL VIA NTT DATA · SPREADSHEET -&gt; STATUS UPDATES &amp; EVIDENCE UPLOADS -&gt; ~40H/MONTH SAVED</text>
+    <text x="44" y="77" class="sub-mono">ENERGY UTILITY CLIENT (VIA NTT DATA) · SPREADSHEET -&gt; PORTAL UPDATES &amp; UPLOADS -&gt; ~40H/MO SAVED</text>
     <rect x="1084" y="39" width="312" height="32" rx="3" class="badge-box" />
     <text x="1240" y="60" text-anchor="middle" class="edge-label">[ 0 LLMS // 3+ DAILY FLOWS ]</text>
   </g>

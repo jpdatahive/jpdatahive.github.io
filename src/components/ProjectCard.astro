@@ -29,7 +29,12 @@ const isProd = project.origem === 'production';
         )}
       </span>
       <span class="fw-domain">
-        {project.cliente ? `${project.cliente} · ` : ''}
+        {project.cliente && (
+          <>
+            {typeof project.cliente === 'string' ? project.cliente : <BiText en={project.cliente.en} pt={project.cliente.pt} />}
+            {' · '}
+          </>
+        )}
         <BiText en={project.domain.en} pt={project.domain.pt} />
       </span>
     </div>
