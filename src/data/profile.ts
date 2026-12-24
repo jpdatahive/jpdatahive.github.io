@@ -40,10 +40,6 @@ export const profile = {
       en: 'I build tools that support, billing, and field teams use every day, using AI only where it does better than a rule.',
       pt: 'Desenvolvo ferramentas que equipes de suporte, faturamento e campo usam todos os dias, com IA apenas onde ela resolve melhor que uma regra.',
     } as LocalizedText,
-    availability: {
-      en: 'Open to remote roles in Backend, Applied AI, or Forward Deployed Engineering (FDE).',
-      pt: 'Aberto a vagas remotas de Backend, IA Aplicada ou Forward Deployed Engineering (FDE).',
-    } as LocalizedText,
   },
 
   contacts: {
